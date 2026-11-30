@@ -1882,7 +1882,7 @@ function fixAlt(){[].slice.call(document.querySelectorAll('details.card')).forEa
  [].slice.call(d.querySelectorAll(':scope>.row')).forEach(function(r){var bt=r.querySelector('button[data-m]'),b=r.querySelector('b');if(!bt||!b)return;
   var k=bt.dataset.m,m=k.split('-'),sub=b.querySelector('.sub'),segs=sub?[].slice.call(sub.querySelectorAll('.wseg')).map(function(x){return x.textContent.replace(/\s*·\s*$/,'').trim()}):[];
   var amt=(sub?b.firstChild.textContent:b.textContent).trim(),v=parseFloat(amt.replace(/[^\d.\-+]/g,''))||0;
-  var used=(segs[0]||'').replace(/^사용\s*/,''),left=(segs[1]||'').replace(/^남음\s*/,'');
+  var used=(segs[0]||'').replace(/^사용\s*/,''),left=(segs[1]||'').replace(/^남음\s*/,'');if(parseFloat(left)<0)left='0';
   var n=document.createElement('button');n.className='mrow'+(k===cym?' cur':'')+(k<nowM?' done':'')+(v>0?' pos':v<0?' neg':' zero');n.dataset.m=k;
   n.onclick=function(){cym=this.dataset.m;sel=null;render();scrollTo(0,0)};
   n.innerHTML='<span class="ml"><b>'+m[0]+'년 '+(+m[1])+'월</b><i class="ast">사용 '+used+'일 · 남음 '+left+'일</i></span><span class="mr"><b>'+amt+'</b><i>적립</i></span>';
@@ -3019,14 +3019,14 @@ function ahStat(y){var a=y.split('-'),Y=+a[0],M=+a[1]-1,s=pd(S.start),e=endD(),r
 function ahCard(){var y=cym,a=y.split('-'),Y=+a[0],mo=+a[1],last=new Date(Y,mo,0).getDate(),st=mstat(y),x=ahStat(y);
  if(!x.days)return '';var pureDay=x.dm===x.days;if(pureDay&&!x.hw.length)return '';
  var acc=st.c-st.w,used=rnd(monthUsed(y)),pos=Math.max(0,acc),rem=Math.max(0,rnd(pos-used)),over=Math.max(0,rnd(used-pos)),ty=ymOf(today()),past=y<ty,A=acc>0?rnd(acc):0;
- var sub=acc>0?'적립 '+A+'일 · 사용 '+used+'일':'이번 달은 적립 없음';if(over)sub='<em class="neg">적립보다 '+over+'일 더 등록</em>';
+ var Ad=acc<0?'−'+rnd(-acc):A,sub=acc!==0?'적립 '+Ad+'일 · 사용 '+used+'일':'이번 달은 적립 없음';if(over)sub='<em class="neg">적립보다 '+over+'일 더 등록</em>';
  var IC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M9.5 14.5l2 2 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  var c1=x.b?(x.d||x.n?['근무 '+(x.d+2*x.n)+'일','보은 '+x.b+'일']:['보은 평일',x.b+'일']):['주간 '+x.d+'일','야간 '+x.n+'일 ×2'];
  var c3=acc>0?(past?['지난 달','소멸됨']:[mo+'/'+last,'지나면 소멸']):(acc===0?['일근과','출근일 같음']:['일근보다',rnd(-acc)+'일 적음']);
  var t=function(lab,num,cap,cls,lf){return '<div class="x8t'+(cls||'')+'"><span>'+lab+'</span><b>'+num+'</b><small'+(lf?' class="lf"':'')+'><span>'+cap.join('<br>')+'</span></small></div>'};
  if(x.hw.length&&!pureDay)c1=c1.concat(['공휴일 근무 '+x.hw.length+'일']);
- var body=pureDay?'<div class="x7w"><div class="x8q x8q2">'+t('공휴일 출근',x.hw.length,[mo+'월 '+x.hw.join('·')+'일','근무 요일과 겹침'])+'<i>=</i>'+t('적립',A,c3,' hi'+(A?'':' z'))+'</div>'
-  :'<div class="x7w"><div class="x8q">'+t('내 출근',rnd(st.c),c1,'',1)+'<i>−</i>'+t('일근 출근',rnd(st.w),[mo+'월 평일','공휴일 제외'])+'<i>=</i>'+t('적립',A,c3,' hi'+(A?'':' z'))+'</div>';
+ var body=pureDay?'<div class="x7w"><div class="x8q x8q2">'+t('공휴일 출근',x.hw.length,[mo+'월 '+x.hw.join('·')+'일','근무 요일과 겹침'])+'<i>=</i>'+t('적립',Ad,c3,' hi'+(A?'':' z'))+'</div>'
+  :'<div class="x7w"><div class="x8q">'+t('내 출근',rnd(st.c),c1,'',1)+'<i>−</i>'+t('일근 출근',rnd(st.w),[mo+'월 평일','공휴일 제외'])+'<i>=</i>'+t('적립',Ad,c3,' hi'+(A?'':' z'))+'</div>';
  if(acc>0)body+='<div class="x7s"><div class="uC"><span>사용</span><div class="x7b"><i style="width:'+Math.min(100,used/acc*100)+'%"></i></div><span class="x7v"><b>'+used+'</b> / '+A+'일</span></div>'
    +(over?'<p class="x7n neg">'+over+'일 넘게 등록했어요 · 연가로 바꾸거나 날짜를 확인하세요</p>':'')+'</div>';
  else if(used)body+='<p class="x7n neg">적립이 없는데 대체휴무 '+used+'일이 등록돼 있어요 · 연가로 바꾸거나 날짜를 확인하세요</p>';
