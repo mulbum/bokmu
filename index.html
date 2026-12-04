@@ -869,6 +869,215 @@ button.p2chip.pct{border:0;font:inherit;font-size:12px;font-weight:700;cursor:po
 .ahc .x8t>small.lf{display:flex;justify-content:center}.ahc .x8t>small.lf>span{display:inline-block;text-align:left}
 .ahc .uC{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px}.ahc .uC>span:first-child{font-size:14px;font-weight:700}.ahc .uC .x7v{min-width:40px;text-align:right}
 .ahc .x8q.x8q2{grid-template-columns:1fr 18px 1fr}
+
+/* ==== 3.8: 복무 카드 마감 · 군적금 카드 ==== */
+html .card.hero{
+ background:
+  radial-gradient(110% 80% at 0% 0%,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 55%),
+  radial-gradient(80% 70% at 100% 100%,rgba(0,40,24,.28) 0%,rgba(0,40,24,0) 70%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+  linear-gradient(150deg,#21a86b 0%,#178e5d 50%,#0d6d46 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.08),0 24px 44px -24px rgba(10,96,60,.7),0 6px 14px -6px rgba(10,96,60,.28)!important;
+ isolation:isolate}
+
+html .card.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+ background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.13) 50%,rgba(255,255,255,0) 62%);background-size:250% 100%;background-position:130% 0;animation:h3sweep 6.5s cubic-bezier(.4,0,.2,1) .3s infinite}
+@keyframes h3sweep{0%{background-position:130% 0}26%{background-position:-30% 0}100%{background-position:-30% 0}}
+html .card.hero>*{position:relative;z-index:1}
+html .hero .place{color:rgba(255,255,255,.85)!important}
+html .hero .badge{background:rgba(255,255,255,.17)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 1px 2px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html .hero .hl.sub{font-variant-numeric:tabular-nums}
+html .hero .track{background:rgba(0,30,18,.22)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 1px 0 rgba(255,255,255,.12)}
+html .hero .fill{background:linear-gradient(90deg,rgba(255,255,255,.72),#fff)!important;box-shadow:0 0 14px rgba(255,255,255,.45)!important;overflow:visible}
+html .hero .fill::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.28),0 2px 6px rgba(0,0,0,.18)}
+html .hero .fill::before{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:rgba(255,255,255,.55);animation:h3pulse 2.2s ease-out infinite}
+@keyframes h3pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+html .hero .dp b{text-shadow:0 2px 16px rgba(0,40,20,.18);font-variant-numeric:tabular-nums;letter-spacing:-.035em!important}
+html .hero .dp b .dpp{font-size:.85em;color:#fff;font-weight:800;opacity:1;margin-right:1px;letter-spacing:-.02em;padding:0}
+html #pctNow{display:inline-flex!important;align-items:center;gap:7px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.92)!important}
+html #pctNow::before{content:"";width:6px;height:6px;border-radius:50%;background:#b9ffd8;box-shadow:0 0 0 3px rgba(185,255,216,.22);animation:h3blink 1.6s ease-in-out infinite}
+@keyframes h3blink{0%,100%{opacity:1}50%{opacity:.35}}
+html .hero .tri{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.07))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html .hero .tri .v{font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,40,20,.12)}
+@media (prefers-reduced-motion:reduce){html .card.hero::before,html .hero .fill::before,html #pctNow::before{animation:none}}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .card.hero{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.04)!important}}
+
+html[data-theme=dark] .card.hero{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(255,255,255,.04)!important}
+html main .card.savc.svc2{background:radial-gradient(90% 70% at 100% 0%,rgba(201,161,74,.11) 0%,rgba(201,161,74,0) 60%),var(--card)!important;color:#0f1412!important;--ink:#0f1412!important;--sub:#69736d!important;
+ box-shadow:0 1px 2px rgba(15,20,18,.04),0 10px 28px rgba(15,20,18,.06),inset 0 0 0 1px rgba(201,161,74,.16)!important}
+html main .card.savc.svc2 .svh b{color:var(--ink)!important}
+html main .card.savc.svc2 .svh b::before{background:linear-gradient(135deg,#e2c271,#b8892c)!important;opacity:1!important}
+html main .card.savc.svc2 .pill{background:#f6eedb!important;color:#8a6516!important;box-shadow:none!important}
+html main .card.savc.svc2 .pill i{color:#b99a55!important}
+html main .card.savc.svc2 .svn{color:var(--sub)!important}
+html main .card.savc.svc2 .npa{color:var(--ink)!important}
+html main .card.savc.svc2 .nps{color:var(--sub)!important}
+html main .card.savc.svc2 .npf{background:linear-gradient(180deg,#fbf8f0 0%,#f7f1e3 100%)!important;box-shadow:inset 0 0 0 1px #efe4c9!important}
+html main .card.savc.svc2 .npf b{color:var(--ink)!important}
+html main .card.savc.svc2 .npf>div+div{border-top-color:#eadfc2!important}
+html main .card.savc.svc2 .npf span{color:var(--sub)!important}
+html main .card.savc.svc2 .npf .npl span{color:var(--ink)!important}
+html main .card.savc.svc2 .npf .npl small{color:var(--sub)!important}
+html main .card.savc.svc2 .npf .npl b{color:#9a6c10!important;font-size:18px!important}
+@media (prefers-color-scheme:dark){
+ html:not([data-theme=light]) main .card.savc.svc2{--sub:#939e98!important;--ink:#f1f5f3!important;color:#f1f5f3!important;background:radial-gradient(90% 70% at 100% 0%,rgba(212,174,90,.09) 0%,rgba(212,174,90,0) 60%),var(--card)!important;box-shadow:inset 0 0 0 1px rgba(212,174,90,.16)!important}
+ html:not([data-theme=light]) main .card.savc.svc2 .pill{background:#2f2715!important;color:#e6c47a!important}
+ html:not([data-theme=light]) main .card.savc.svc2 .npf{background:linear-gradient(180deg,#26221a 0%,#211d15 100%)!important;box-shadow:inset 0 0 0 1px #3a3220!important}
+ html:not([data-theme=light]) main .card.savc.svc2 .npf>div+div{border-top-color:#3a3220!important}
+ html:not([data-theme=light]) main .card.savc.svc2 .npf .npl b{color:#e8c77c!important}
+}
+
+
+ html[data-theme=dark] main .card.savc.svc2{--sub:#939e98!important;--ink:#f1f5f3!important;color:#f1f5f3!important;background:radial-gradient(90% 70% at 100% 0%,rgba(212,174,90,.09) 0%,rgba(212,174,90,0) 60%),var(--card)!important;box-shadow:inset 0 0 0 1px rgba(212,174,90,.16)!important}
+ html[data-theme=dark] main .card.savc.svc2 .pill{background:#2f2715!important;color:#e6c47a!important}
+ html[data-theme=dark] main .card.savc.svc2 .npf{background:linear-gradient(180deg,#26221a 0%,#211d15 100%)!important;box-shadow:inset 0 0 0 1px #3a3220!important}
+ html[data-theme=dark] main .card.savc.svc2 .npf>div+div{border-top-color:#3a3220!important}
+ html[data-theme=dark] main .card.savc.svc2 .npf .npl b{color:#e8c77c!important}
+
+
+html .hero .dp b .dpp{vertical-align:.066em}
+html .hero .dp b .dpm{display:inline-block;width:.3em;height:.1em;border-radius:.05em;background:currentColor;vertical-align:.305em;margin:0 .07em 0 .06em}
+
+/* ==== 3.9: 카드 전체 고급 마감 ==== */
+html main .card:not(.hero):not(.savc):not(.p2in),html main .mentry{background:linear-gradient(180deg,#ffffff 0%,#fbfcfb 100%)!important;box-shadow:0 0 0 1px rgba(16,42,30,.05),0 1px 1px rgba(16,42,30,.03),0 14px 30px -18px rgba(16,42,30,.2)!important}
+html main .card:not(.hero):not(.savc):not(.p2in) .tri,html main .hlt,html main .stat,html main .npc .npf{background:linear-gradient(180deg,#f5f7f6 0%,#eff2f0 100%)!important;box-shadow:inset 0 0 0 1px rgba(16,42,30,.045),inset 0 1px 0 rgba(255,255,255,.9)!important}
+html main .card h2::before,html main .mch h2::before{background:linear-gradient(140deg,#34d58f,#0e8a55)!important;box-shadow:0 0 0 3px rgba(22,160,95,.13)}
+html main .mnav .ghost{background:#fff!important;box-shadow:0 0 0 1px rgba(16,42,30,.07),0 3px 8px -3px rgba(16,42,30,.16)!important}
+html main .hlb,html main .pgb{box-shadow:inset 0 1px 1.5px rgba(0,0,0,.07)}
+html main .hlb b,html main .pgb i{background-image:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0))!important}
+html main .mcd.td .mcn{background:linear-gradient(150deg,#21a86b 0%,#0d6d46 100%)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 14px -6px rgba(10,96,60,.65)!important}
+html main .mamt,html main .npa,html main .lval,html main .tri .v,html main .stat .v{font-variant-numeric:tabular-nums}
+html main .mentry{position:relative}
+@media (prefers-color-scheme:dark){
+ html:not([data-theme=light]) main .card:not(.hero):not(.savc):not(.p2in),html:not([data-theme=light]) main .mentry{background:linear-gradient(180deg,#1b211e 0%,#151a18 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.045)!important}
+ html:not([data-theme=light]) main .card:not(.hero):not(.savc):not(.p2in) .tri,html:not([data-theme=light]) main .hlt,html:not([data-theme=light]) main .stat,html:not([data-theme=light]) main .npc .npf{background:linear-gradient(180deg,#232b27 0%,#1d2421 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.045)!important}
+ html:not([data-theme=light]) main .mnav .ghost{background:#232b27!important;box-shadow:0 0 0 1px rgba(255,255,255,.06)!important}
+ html:not([data-theme=light]) main .hlb,html:not([data-theme=light]) main .pgb{box-shadow:inset 0 1px 1.5px rgba(0,0,0,.3)}
+ html:not([data-theme=light]) main .card h2::before{box-shadow:0 0 0 3px rgba(52,213,143,.14)}
+}
+
+
+ html[data-theme=dark] main .card:not(.hero):not(.savc):not(.p2in),html[data-theme=dark] main .mentry{background:linear-gradient(180deg,#1b211e 0%,#151a18 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.045)!important}
+ html[data-theme=dark] main .card:not(.hero):not(.savc):not(.p2in) .tri,html[data-theme=dark] main .hlt,html[data-theme=dark] main .stat,html[data-theme=dark] main .npc .npf{background:linear-gradient(180deg,#232b27 0%,#1d2421 100%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.045)!important}
+ html[data-theme=dark] main .mnav .ghost{background:#232b27!important;box-shadow:0 0 0 1px rgba(255,255,255,.06)!important}
+ html[data-theme=dark] main .hlb,html[data-theme=dark] main .pgb{box-shadow:inset 0 1px 1.5px rgba(0,0,0,.3)}
+ html[data-theme=dark] main .card h2::before{box-shadow:0 0 0 3px rgba(52,213,143,.14)}
+
+html .hero .dp b .dpm{margin:0 .05em 0 .02em;width:.26em}
+
+/* ==== 3.10: 탭 전체 카드 마감 ==== */
+/* ===== 탭 전체 고급 마감 ===== */
+html main{--hl:rgba(16,42,30,.08);--hl2:rgba(16,42,30,.05);--pan:#fff}
+/* 1. 카드 안 칸: 회색 덩어리 → 얇은 선 흰 칸 */
+html main .card:not(.hero):not(.savc) :is(.p2mini>div,.lt,.tri,.stat,.x8t:not(.hi),.p2pb,.lrf){background:var(--pan)!important;box-shadow:inset 0 0 0 1px var(--hl),0 1px 2px var(--hl2)!important;border:0!important}
+/* 2. 칩·필터·탭 */
+html main :is(.lch,.p2chip,.mtseg button,.mct){border-radius:999px!important}
+html main .lch{background:var(--pan)!important;box-shadow:inset 0 0 0 1px var(--hl)!important}
+html main .lch.on{background:#0f1412!important;color:#fff!important;box-shadow:0 4px 10px -4px rgba(15,20,18,.45)!important}
+html main .mtseg{background:var(--pan)!important;box-shadow:inset 0 0 0 1px var(--hl)!important}
+/* 3. 접는 카드 머리: 화살표를 작은 원 안으로 */
+html main details.card>summary{position:relative}
+html main details.card>summary>:last-child svg,html main details.card>summary .chev{opacity:.7}
+/* 4. 리스트 행: 가는 선 + 여백 */
+html main .mrow{border-radius:14px!important}
+html main .mrow+.mrow{box-shadow:0 -1px 0 var(--hl2)}
+html main .mrow.cur{background:var(--pan)!important;box-shadow:inset 0 0 0 1.5px #0f1412!important}
+/* 5. 입력칸 */
+html main :is(input:not([type=checkbox]):not([type=radio]),select,.dpf){background-color:var(--pan)!important;box-shadow:inset 0 0 0 1px var(--hl)!important;border:0!important}
+/* 6. 주 버튼: 깊이감 */
+html main .btn:not(.line):not(.ghost){background:linear-gradient(180deg,#25b06f 0%,#13894f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 20px -10px rgba(14,120,70,.75)!important}
+/* 7. 월급 그래프 막대 */
+html main .pcb i{background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%)!important}
+html main .pcb.sel i{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #0f1412!important}
+html main .pcr span{border-radius:7px}
+/* 8. 달력 칸 */
+html main .calg .cd{box-shadow:inset 0 0 0 1px var(--hl2)}
+/* 9. 진행 막대: 얇고 정갈하게 */
+html main :is(.lbb,.x7b,.x7r){height:6px!important;border-radius:3px!important}
+/* 10. 숫자 */
+html main :is(.p2big,.mamt,.npa,.lval,.v,b){font-variant-numeric:tabular-nums}
+html main .p2big{letter-spacing:-.04em!important}
+@media (prefers-color-scheme:dark){
+ html:not([data-theme=light]) main{--hl:rgba(255,255,255,.08);--hl2:rgba(255,255,255,.05);--pan:#181e1b}
+ html:not([data-theme=light]) main .lch.on{background:#f1f5f3!important;color:#0f1412!important}
+ html:not([data-theme=light]) main .mrow.cur{box-shadow:inset 0 0 0 1.5px #f1f5f3!important}
+ html:not([data-theme=light]) main .pcb.sel i{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #f1f5f3!important}
+}
+html main .xit{display:inline-flex!important;align-items:center;gap:9px}
+html main .xit::before{display:none!important}
+html main .xic{flex:none;width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--ic);background:color-mix(in srgb,var(--ic) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic) 16%,transparent)}
+html main .xit{font-size:16px!important;font-weight:800!important;color:var(--ink)!important;letter-spacing:-.02em}
+
+
+ html[data-theme=dark] main{--hl:rgba(255,255,255,.08);--hl2:rgba(255,255,255,.05);--pan:#181e1b}
+ html[data-theme=dark] main .lch.on{background:#f1f5f3!important;color:#0f1412!important}
+ html[data-theme=dark] main .mrow.cur{box-shadow:inset 0 0 0 1.5px #f1f5f3!important}
+ html[data-theme=dark] main .pcb.sel i{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #f1f5f3!important}
+html .pcg::before{left:3px!important;top:-2px!important}
+html .pcb.ny::before{left:3px!important;top:-2px!important}
+html .pcg:not([data-y0=""])::after{content:"";position:absolute;left:-.5px;top:14px;bottom:18px;width:1px;background:var(--line)}
+
+html main summary .sms{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html main summary .xit{flex:none}
+
+/* ==== 4.0 ==== */
+/* A. 카테고리 칸 은은한 색 (현황 이번달 · 남은 휴가) */
+html main .card :is(.tri>div,.hlt,.lt):has(:is(.mkd,i)[style*="0891b2"]){--tc:#0891b2}
+html main .card :is(.tri>div,.hlt,.lt):has(:is(.mkd,i)[style*="e5484d"]){--tc:#e5484d}
+html main .card :is(.tri>div,.hlt,.lt):has(:is(.mkd,i)[style*="a855f7"]){--tc:#a855f7}
+html main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]{background:none!important;box-shadow:inset 0 0 0 1px rgba(16,42,30,.08)!important;overflow:hidden;border-radius:16px!important;padding:0!important}
+html main .card:not(.hero) .tri[data-mk]>div{border-radius:0!important;padding:13px 0!important}
+html main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) :is(.tri[data-mk]>div,.hlt,.lt){background:linear-gradient(160deg,color-mix(in srgb,var(--tc,#888) 9%,#fff) 0%,color-mix(in srgb,var(--tc,#888) 3%,#fff) 100%)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc,#888) 16%,transparent)!important}
+html main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]>div{box-shadow:none!important}
+html main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]>div+div{box-shadow:inset 1px 0 0 rgba(16,42,30,.07)!important}
+/* B. 월급 탭 막대·점 */
+html main .p2bar{height:10px!important;gap:3px!important;border-radius:6px!important;overflow:visible!important;background:none!important}
+html main .p2bar i{border-radius:5px!important;background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 70%)!important;box-shadow:0 2px 6px -2px color-mix(in srgb,currentColor 0%,rgba(0,0,0,.18))}
+html main :is(.p2leg,.p2mini,.pcl) i{width:9px!important;height:9px!important;border-radius:3px!important;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 0%,transparent)}
+html main .p2leg>div{padding:9px 0!important}
+html main .p2leg>div+div{box-shadow:0 -1px 0 rgba(16,42,30,.05)}
+/* C. 다가오는 휴가 정렬 */
+html main .card .row:has(.ldot){display:flex!important;align-items:center!important;justify-content:space-between;gap:10px;padding:12px 0!important}
+html main .card .row:has(.ldot)>span{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;line-height:1.3}
+html main .card .row:has(.ldot)>span .sub{margin:0!important;font-size:12.5px;font-weight:500;display:inline-block!important;line-height:20px!important;vertical-align:middle;position:static!important;top:auto!important}
+html main .card .row:has(.ldot) .ldot{margin:0!important;flex:none;align-self:center}
+html main .card .row:has(.ldot)>b{flex:none;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(16,42,30,.06);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(16,42,30,.08);line-height:1;font-variant-numeric:tabular-nums}
+/* D. 달력 메인 칸 */
+html main .card:has(>.calg),html main .card:has(.calg){padding-top:18px}
+html main .calg .dw{font-size:11.5px!important;font-weight:700!important;letter-spacing:.02em;padding-bottom:6px;border-bottom:1px solid rgba(16,42,30,.06);margin-bottom:4px}
+html main .calg .dw:nth-child(1){color:#e5604f!important}html main .calg .dw:nth-child(7){color:#4f7cf3!important}
+html main .calg .cd:not(.lv):not(.tr){background:linear-gradient(180deg,#fbfcfb 0%,#f2f5f3 100%)!important;box-shadow:inset 0 0 0 1px rgba(16,42,30,.06),0 1px 1px rgba(16,42,30,.03)!important}
+html main .calg .cd b{font-weight:800;letter-spacing:-.02em}
+html main .calg .cd u{text-decoration:none;opacity:.85}
+html main .cmt .cjb span{font-size:19px;font-weight:800;letter-spacing:-.03em}
+/* E. 달력 아래 접는 카드 통일 */
+html main details.card>summary.u5{display:flex!important;align-items:center!important;gap:12px}
+html main .u5i,html main summary .mti,html main summary .dhi{flex:none!important;width:38px!important;height:38px!important;border-radius:12px!important;display:flex!important;align-items:center;justify-content:center;color:var(--ic,#16a05f)!important;background:color-mix(in srgb,var(--ic,#16a05f) 11%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic,#16a05f) 15%,transparent)!important}
+html main .u5i svg,html main summary .mti svg,html main summary .dhi svg{width:19px;height:19px}
+html main .u5t,html main summary .mth,html main summary .dht{flex:1;min-width:0;display:flex!important;flex-direction:column;gap:2px}
+html main :is(.u5t,.mth,.dht) b{font-size:15.5px!important;font-weight:800!important;letter-spacing:-.02em;line-height:1.3}
+html main :is(.u5t,.mth,.dht) small{font-size:12.5px!important;color:var(--sub)!important;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+@media (prefers-color-scheme:dark){
+ html:not([data-theme=light]) main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) :is(.tri[data-mk]>div,.hlt,.lt){background:linear-gradient(160deg,color-mix(in srgb,var(--tc,#888) 14%,#181e1b) 0%,color-mix(in srgb,var(--tc,#888) 5%,#181e1b) 100%)!important}
+ html:not([data-theme=light]) main .calg .cd:not(.lv):not(.tr){background:linear-gradient(180deg,#1e2522,#19201d)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)!important}
+ html:not([data-theme=light]) main .calg .dw{border-bottom-color:rgba(255,255,255,.07)}
+ html:not([data-theme=light]) main .card .row:has(.ldot)>b{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+}
+
+html main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.dpf){background-color:#f1f4f2!important;box-shadow:inset 0 0 0 1px rgba(16,42,30,.09),inset 0 1px 2px rgba(16,42,30,.05)!important;border:0!important}
+html main :is(input,select,textarea):focus{box-shadow:inset 0 0 0 1.5px #16a05f,0 0 0 3px rgba(22,160,95,.14)!important;outline:none}
+html main summary.u5 .u5r{flex:none;margin-left:auto;font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.dpf){background-color:#232b27!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+ html:not([data-theme=light]) main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+ html:not([data-theme=light]) main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]>div+div{box-shadow:inset 1px 0 0 rgba(255,255,255,.07)!important}}
+
+
+ html[data-theme=dark] main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) :is(.tri[data-mk]>div,.hlt,.lt){background:linear-gradient(160deg,color-mix(in srgb,var(--tc,#888) 14%,#181e1b) 0%,color-mix(in srgb,var(--tc,#888) 5%,#181e1b) 100%)!important}
+ html[data-theme=dark] main .calg .cd:not(.lv):not(.tr){background:linear-gradient(180deg,#1e2522,#19201d)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)!important}
+ html[data-theme=dark] main .calg .dw{border-bottom-color:rgba(255,255,255,.07)}
+ html[data-theme=dark] main .card .row:has(.ldot)>b{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html[data-theme=dark] main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.dpf){background-color:#232b27!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+ html[data-theme=dark] main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+ html[data-theme=dark] main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]>div+div{box-shadow:inset 1px 0 0 rgba(255,255,255,.07)!important}
 </style>
 </head>
 <body>
@@ -1161,7 +1370,7 @@ home=function(){var s=pd(S.start),e=endD(),t=today();
  +'<div class="hl"><span class="badge">'+ri.r+'</span><b>'+ri.h+'호봉</b><span>· '+won(+S.pay[ri.r]||0)+'</span></div>'
  +'<div class="hl sub">'+fdz(s)+' - '+fdz(e)+' · '+(today()<s?'복무 시작 '+dd(s):'복무 '+ri.n+'개월차')+'</div>'
  +'<div class="track"><div class="fill" id="pctFill" style="width:'+p+'%"></div>'+st+'<div class="train" id="pctTrain" style="left:'+p+'%"></div></div>'
- +'<div class="dp"><b>'+dd(e)+'</b><span id="pctNow">'+p.toFixed(7)+'%</span></div>'
+ +'<div class="dp"><b>'+String(dd(e)).replace(/^D-/,'<span class="dpp">D</span><i class="dpm"></i>').replace(/^D\+/,'<span class="dpp">D+</span>')+'</b><span id="pctNow">'+p.toFixed(7)+'%</span></div>'
  +tri([['총 근무일',days],['현재 근무일',done],['남은 근무일',days-done]])+'</div>'
  +'<div class="card"><div class="mnav"><button class="ghost" onclick="hmShift(-1)" aria-label="이전 달">‹</button><div><div class="sub">'+a[0]+'.'+a[1]+'.01 ~ '+a[0]+'.'+a[1]+'.'+z(m.dim)+'</div><div class="mamt">'+Math.round(m.total).toLocaleString('ko-KR')+'<small>원</small></div><div class="sub">'+m.rank+' · 지급 '+fdw(payDate(hm))+'</div></div><button class="ghost" onclick="hmShift(1)" aria-label="다음 달">›</button></div>'
  +tri([['대체휴무',rnd(lc.o)+'일'],['연가·기타',rnd(lc.a)+'일'],['병가',rnd(lc.s)+'일']])+'</div>'
@@ -1978,7 +2187,7 @@ function heroPages(){var tri=document.querySelector('.hero .tri');if(!tri||tri.c
  requestAnimationFrame(function(){sc.scrollLeft=heroPg*sc.clientWidth;mark()})}
 var _rnHp=render;render=function(){_rnHp.apply(this,arguments);if(tab==='home'){heroPages();if(typeof preDash==='function')preDash()}};
 ;
-APP_DATE='2026.12.02';
+APP_DATE='2026.12.04';
 /* ---- 휴가는 하루에 하나만 (다른 걸 누르면 교체, 같은 걸 다시 누르면 취소) ---- */
 toggleLeave=function(t){var had=S.leaves.some(function(l){return l.date===sel&&l.type===t});S.leaves=S.leaves.filter(function(l){return l.date!==sel});
  if(!had)S.leaves.push({date:sel,type:t,days:HALF.indexOf(t)>=0?0.5:1});save();render()};
@@ -2827,7 +3036,7 @@ function payChart(){var A=payAll();if(!A.list.length)return '';var mx=Math.max.a
  var band='<div class="pcr">'+seg.map(function(g){return '<span style="flex:'+g.n+';--c:'+(RKC[g.k]||'var(--acc)')+'">'+(g.n>=2?g.k:'')+'</span>'}).join('')+'</div>';
  var o=L.filter(function(x){return x.y===ym})[0],a=ym.split('-');
  return '<div class="card p2c pch"><div class="p2h"><span class="p2t">월별 월급</span>'+(ym!==cur?'<button class="p2chip pct" onclick="ym=ymOf(today());render()">이번 달로</button>':'<span class="p2chip ok">막대를 눌러 달 선택</span>')+'</div>'
- +'<div class="pcg" data-y0="'+L[0].y.slice(0,4)+'">'+bars+'</div>'+band
+ +'<div class="pcg" data-y0="'+(L.filter(function(x){return x.y.slice(0,4)===L[0].y.slice(0,4)}).length>=3?L[0].y.slice(0,4):'')+'">'+bars+'</div>'+band
  +'<div class="pcl"><span><i class="got"></i>받은 달</span><span><i></i>받을 달</span><span class="pcn">진급할 때마다 올라가요</span></div></div>'}
 var _payCH=pay;pay=function(){var h=_payCH();if(tab!=='pay'||!pd(S.start))return h;var tmp=document.createElement('div');tmp.innerHTML=h;
  var top=[].slice.call(tmp.children),h1=top.filter(function(e){return e.tagName==='H1'})[0];
@@ -3040,8 +3249,39 @@ var _rnAH=render;render=function(){_rnAH.apply(this,arguments);if(tab!=='cal')re
  var wk=[].filter.call(main.querySelectorAll(':scope>details.shc'),function(x){var b=x.querySelector('summary b');return b&&/월 근무일$/.test(b.textContent)})[0];
  if(wk)wk.insertAdjacentElement('afterend',c);else{var cal=main.querySelector('.calg');cal=cal&&cal.closest('.card');if(cal)cal.insertAdjacentElement('afterend',c);else main.appendChild(c)}};
 
+
+/* ==== 3.10: 카드 제목 아이콘 ==== */
+function xIcons(){if(tab!=='cal'&&tab!=='leaves')return;var I={
+won:'<path d="M4 7l3 10 3-8 2 0 3 8 3-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 11h18M3 14h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+chart:'<path d="M5 19V11M10 19V6M15 19v-5M20 19V9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+cal:'<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+sun:'<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+list:'<path d="M9 7h11M9 12h11M9 17h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="7" r="1.3" fill="currentColor"/><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="5" cy="17" r="1.3" fill="currentColor"/>',
+pig:'<path d="M5 11a6 5 0 0 1 12-1h2v4h-2a6 5 0 0 1-3 3v2h-3v-1.5H9V19H6v-2.5A5 5 0 0 1 5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="14.5" cy="10.5" r="1" fill="currentColor"/>',
+flag:'<path d="M6 21V4M6 4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+clock:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+book:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9h6M9 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'};
+var R=[[/근무분$/,'won','#16a05f'],[/월별 월급$/,'chart','#4f7cf3'],[/복무 기간 전체/,'flag','#c99a06'],[/군적금 만기/,'pig','#c99a06'],[/회차별/,'list','#8b95a1'],
+ [/남은 휴가/,'sun','#e5484d'],[/다가오는 휴가/,'clock','#0891b2'],[/사용한 날/,'cal','#a855f7'],[/휴가 등록/,'plus','#16a05f'],[/규정/,'book','#8b95a1'],
+ [/근무일$/,'cal','#4f7cf3'],[/월별 대체휴무/,'chart','#0891b2'],[/남은 연가/,'sun','#e5484d']];
+document.querySelectorAll('main .card:not(.hero):not(.savc)').forEach(function(c){
+ var t=c.querySelector(':scope>h2,:scope>.p2h .p2t,:scope>summary b,:scope>summary span:first-child,:scope>summary,:scope>.lsh h2,:scope>div>h2');if(t&&t.tagName==='SUMMARY')t=t.querySelector('b,span,h2');if(!t||t.querySelector('.xic')||c.querySelector('.xic'))return;
+ var tx=t.textContent.trim();for(var i=0;i<R.length;i++)if(R[i][0].test(tx)){var sp=document.createElement('span');sp.className='xic';sp.style.setProperty('--ic',R[i][2]);sp.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16">'+I[R[i][1]]+'</svg>';t.insertBefore(sp,t.firstChild);t.classList.add('xit');break}})}
+var _rnXI=render;render=function(){_rnXI.apply(this,arguments);try{xIcons()}catch(e){}};
+
+/* ==== 4.0: 달력 아래 카드 배열 통일 ==== */
+function u5Fix(){if(tab!=='cal')return;var M={'근무일':'#4f7cf3','월별 대체휴무':'#0891b2'};
+document.querySelectorAll('main details.card>summary').forEach(function(s){
+ if(s.classList.contains('dhs')){s.style.setProperty('--ic','#0891b2');return}
+ var mt=s.querySelector('.mti');if(mt){var t=s.textContent;s.style.setProperty('--ic',/노트/.test(t)?'#f08a24':'#16a05f');return}
+ var x=s.querySelector('.xit');if(!x)return;var ic=x.querySelector('.xic'),col=ic?ic.style.getPropertyValue('--ic'):'#888';var title=x.textContent.trim();var sms=s.querySelector('.sms');
+ var sub=sms?'':(/월별 대체휴무/.test(title)?'달마다 적립 · 사용 · 남음':''),rt=sms?sms.textContent:'';
+ s.classList.add('u5');s.style.setProperty('--ic',col);
+ s.innerHTML='<span class="u5i">'+(ic?ic.innerHTML:'')+'</span><span class="u5t"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(rt?'<span class="u5r">'+rt+'</span>':'')})}
+var _rnU5=render;render=function(){_rnU5.apply(this,arguments);try{u5Fix()}catch(e){}};
 phLoad();
-APP_VER='3.7.1';
+APP_VER='4.0';
 
 
 
