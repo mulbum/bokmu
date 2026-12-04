@@ -1078,6 +1078,10 @@ html main summary.u5 .u5r{flex:none;margin-left:auto;font-size:13px;font-weight:
 html[data-theme=dark] main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.dpf){background-color:#232b27!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
  html[data-theme=dark] main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
  html[data-theme=dark] main .card:not(.hero):not(.savc):not(.zz1):not(.zz2) .tri[data-mk]>div+div{box-shadow:inset 1px 0 0 rgba(255,255,255,.07)!important}
+
+html main #mtcard{--ic:#f08a24}html main #cwcard{--ic:#16a05f}html main #ahcard{--ic:#0891b2}
+html main #mtcard>summary,html main #cwcard>summary,html main #ahcard>summary{--ic:inherit}
+html main .calg .cd.lv{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc,#888) 24%,transparent),0 1px 1px rgba(16,42,30,.03)!important}
 </style>
 </head>
 <body>
@@ -3273,8 +3277,8 @@ var _rnXI=render;render=function(){_rnXI.apply(this,arguments);try{xIcons()}catc
 /* ==== 4.0: 달력 아래 카드 배열 통일 ==== */
 function u5Fix(){if(tab!=='cal')return;var M={'근무일':'#4f7cf3','월별 대체휴무':'#0891b2'};
 document.querySelectorAll('main details.card>summary').forEach(function(s){
- if(s.classList.contains('dhs')){s.style.setProperty('--ic','#0891b2');return}
- var mt=s.querySelector('.mti');if(mt){var t=s.textContent;s.style.setProperty('--ic',/노트/.test(t)?'#f08a24':'#16a05f');return}
+ if(s.classList.contains('dhs'))return;
+ var mt=s.querySelector('.mti');if(mt)return;
  var x=s.querySelector('.xit');if(!x)return;var ic=x.querySelector('.xic'),col=ic?ic.style.getPropertyValue('--ic'):'#888';var title=x.textContent.trim();var sms=s.querySelector('.sms');
  var sub=sms?'':(/월별 대체휴무/.test(title)?'달마다 적립 · 사용 · 남음':''),rt=sms?sms.textContent:'';
  s.classList.add('u5');s.style.setProperty('--ic',col);
