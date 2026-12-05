@@ -1106,6 +1106,7 @@ html main .es{display:flex;flex-direction:column;align-items:center;text-align:c
 html main .es .ei{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:6px;position:relative}
 html main .es .ei::after{content:"";position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--c) 32%,var(--card));box-shadow:0 0 0 3px var(--card)}
 html main .es b{font-size:15px;font-weight:800;color:var(--ink)}html main .es small{font-size:12.5px;color:var(--sub);line-height:1.5}
+html .hero .fill::after{width:9px!important;height:9px!important;margin-top:-4.5px!important;right:-4.5px!important;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.2)!important}html .hero .fill::before{width:9px!important;height:9px!important;margin-top:-4.5px!important;right:-4.5px!important;animation-name:kpB!important}@keyframes kpB{0%{transform:scale(1);opacity:.65}100%{transform:scale(3);opacity:0}}
 </style>
 </head>
 <body>
@@ -1907,7 +1908,7 @@ var _lv8=leaves;leaves=function(){var h=_lv8(),s=pd(S.start);if(!s)return h;var 
  var a=h.indexOf('<div class="lnote">'),b=h.indexOf('<div class="card"><div class="lhd">');if(a<0||b<0)return h;
  var endSum=h.lastIndexOf('</div>',b);var mid=h.slice(a,endSum);var warns=(mid.match(/<div class="lwarn">.*?<\/div>/g)||[]).join('');
  return h.slice(0,a)+'<div class="lbw">'+rows+'</div>'+warns+h.slice(endSum,b)+upc+h.slice(b)};
-APP_VER='1.13';var APP_DATE='2026.11.12';
+APP_VER='1.13';var APP_DATE='2026.12.06';
 /* ---- 달력: 이 달 근무일 모아보기 ---- */
 var FULLDAY=function(l){return (+l.days||0)>=1};
 function monthShifts(y){var a=y.split('-'),Y=+a[0],M=+a[1]-1,n=new Date(Y,M+1,0).getDate(),g={0:[],1:[],2:[],3:[],hy:[],tr:[],bo:[]};
@@ -1921,7 +1922,7 @@ function shiftCard(){var g=monthShifts(cym),M=+cym.split('-')[1];
  if(!sumL)return ''; var hl=g.hy.filter(function(o){return o.t}).length;
  return '<details class="card shc"'+(setOpen['근무일']?' open':'')+' ontoggle="setOpen[\'근무일\']=this.open"><summary><b>'+M+'월 근무일</b><span class="sms">'+(sumL||'근무 없음')+'</span></summary>'+body+(hl?'<div class="note">주간·야간·비번 날에 하루짜리 휴가(연가·병가·대체휴무 등)를 쓰면 휴로 옮겨 셌어요. 반가·외출처럼 반나절은 그대로 근무로 쳐요.</div>':'')+'</details>'}
 var _cal3=cal;cal=function(){var h=_cal3();if(!pd(S.start))return h;var k=h.search(/<div class="card"><div class="row"><span>\d+년차 남은 연가/);if(k<0)return h;return h.slice(0,k)+shiftCard()+h.slice(k)};
-APP_VER='1.14';APP_DATE='2026.11.12';
+APP_VER='1.14';APP_DATE='2026.12.06';
 /* ---- 안내 문구 간결화 ---- */
 var TXT=[
 [/^주간·야간·비번 날에 하루짜리 휴가.*$/,'하루 휴가를 쓴 날은 ‘휴’로 셌어요 · 반가는 근무 그대로'],
@@ -1948,7 +1949,7 @@ var TXT=[
 function tidyText(){var app=document.getElementById('app');if(!app||!document.createTreeWalker)return;var w=document.createTreeWalker(app,4,null),n;
  while(n=w.nextNode()){var v=n.nodeValue;if(!v||v.length<8)continue;var t=v.trim();for(var i=0;i<TXT.length;i++){if(TXT[i][0].test(t)){n.nodeValue=t.replace(TXT[i][0],TXT[i][1]);break}}}}
 var _rn7=render;render=function(){_rn7();tidyText()};
-APP_VER='1.15';APP_DATE='2026.11.12';
+APP_VER='1.15';APP_DATE='2026.12.06';
 /* ---- 안내 문구: 너무 줄인 건 보충 ---- */
 TXT=[
 [/^주간·야간·비번 날에 하루짜리 휴가.*$/,'하루짜리 휴가(연가·병가 등)를 쓴 날은 원래 근무 대신 ‘휴’로 셌어요. 반가·외출은 근무로 그대로 둬요.'],
@@ -1972,7 +1973,7 @@ TXT=[
 [/^저장: 공유 화면이 뜨면.*$/,'저장: 공유 화면에서 ‘파일에 저장’ 선택 · 가져오기: 저장해 둔 백업 파일 선택'],
 [/^2년차 연가 (\d+)일은 (\S+)부터 새로 생겨요\..*$/,'2년차 연가 $1일은 $2부터 새로 생겨요. 1년차 연가는 넘어가지 않아요.'],
 [/^앞으로의 달은 지금 설정한 금액과 근무표로 계산해요\..*$/,'앞으로의 달은 지금 설정한 금액으로 계산해요.']];
-APP_VER='1.16';APP_DATE='2026.11.12';
+APP_VER='1.16';APP_DATE='2026.12.06';
 /* ---- 안내 문구: 개조식(간결체) ---- */
 TXT=[
 [/^주간·야간·비번 날에 하루짜리 휴가.*$/,'하루 휴가(연가·병가 등) 쓴 날 → ‘휴’로 집계 · 반가·외출은 근무 유지'],
@@ -2007,7 +2008,7 @@ TXT=[
 [/^이 달은 일근 근무일이 더 많아서 ([\d.]+)일 모자라요\.$/,'평일 근무일이 더 많아 $1일 부족'],
 [/^적립된 대체휴무보다 ([\d.]+)일 더 등록돼 있어요\..*$/,'적립보다 $1일 초과 등록 · 확인 필요'],
 [/^첫 월급은 일한 다음 달에 들어와요\..*$/,'첫 월급은 다음 달 입금 → 첫 달 적금은 가진 돈으로 납입'],[/^근무지를 설정에서 입력하세요$/,'근무지 미입력 · 설정에서 입력'],[/^설정 탭에서 복무 시작일을 입력하세요\..*$/,'설정에서 복무 시작일 입력 → 소집해제일 자동 계산'],[/^설정 탭에서 복무 시작일을 입력하세요\.$/,'설정에서 복무 시작일 입력'],[/^이 달에는 군적금 납입 회차가 없어요\.$/,'이 달 적금 납입 없음'],[/^시작일을 입력하세요$/,'시작일 입력 필요'],[/^복무 시작일을 넣으면 진급일이 자동으로 채워져요\.$/,'복무 시작일 입력 → 진급일 자동 입력'],[/^소집해제 날 전에 한 번 더 넣으면 22회차가 돼요\..*$/,'소집해제 달 추가 납입 · 이자는 붙음 · 매칭지원금은 21회차까지만']];
-APP_VER='1.18';APP_DATE='2026.11.12';
+APP_VER='1.18';APP_DATE='2026.12.06';
 /* ---- 줄바꿈 다듬기: '·' '→' 단위로만 넘어가게 ---- */
 function niceWrap(){var app=document.getElementById('app');if(!app)return;
  app.querySelectorAll('.note,.lnote,.lbs,.lvx,.lwarn,.card>.sub,.sub[style*="margin"]').forEach(function(el){if(el.dataset.nw)return;el.dataset.nw=1;
@@ -2062,7 +2063,7 @@ var _hm14=home;home=function(){var h=_hm14(),s=pd(S.start),e=endD();if(!s||!e)re
  var cur=-1;P.forEach(function(x,i){if(t>=x[1])cur=i});
  var tl='<div class="tl" style="grid-template-columns:repeat('+P.length+',1fr)">'+P.map(function(x,i){var st=i<cur?' done':i===cur?' now':'';return '<div class="tlc'+st+'"><b>'+x[0]+'</b><span>'+sdz(x[1])+'</span></div>'}).join('')+'</div>';
  return h.slice(0,k)+tl+h.slice(k)};
-APP_VER='1.26';APP_DATE='2026.11.14';
+APP_VER='1.26';APP_DATE='2026.12.06';
 /* ---- 홈 현황: 눈금 위치에 맞춘 계급·날짜 (위/아래 번갈아) ---- */
 var _hm15=_hm14;home=function(){var h=_hm15(),s=pd(S.start),e=endD();if(!s||!e)return h;var a=h.indexOf('<div class="track">'),b=h.indexOf('<div class="train"',a);if(a<0||b<0)return h;
  var f=h.indexOf('</div>',h.indexOf('<div class="fill"',a))+6,t=today(),span=e-s;
@@ -2215,7 +2216,7 @@ function heroPages(){var tri=document.querySelector('.hero .tri');if(!tri||tri.c
  requestAnimationFrame(function(){sc.scrollLeft=heroPg*sc.clientWidth;mark()})}
 var _rnHp=render;render=function(){_rnHp.apply(this,arguments);if(tab==='home'){heroPages();if(typeof preDash==='function')preDash()}};
 ;
-APP_DATE='2026.12.05';
+APP_DATE='2026.12.06';
 /* ---- 휴가는 하루에 하나만 (다른 걸 누르면 교체, 같은 걸 다시 누르면 취소) ---- */
 toggleLeave=function(t){var had=S.leaves.some(function(l){return l.date===sel&&l.type===t});S.leaves=S.leaves.filter(function(l){return l.date!==sel});
  if(!had)S.leaves.push({date:sel,type:t,days:HALF.indexOf(t)>=0?0.5:1});save();render()};
