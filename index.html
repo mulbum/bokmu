@@ -1107,6 +1107,7 @@ html main .es .ei{width:56px;height:56px;border-radius:18px;display:flex;align-i
 html main .es .ei::after{content:"";position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--c) 32%,var(--card));box-shadow:0 0 0 3px var(--card)}
 html main .es b{font-size:15px;font-weight:800;color:var(--ink)}html main .es small{font-size:12.5px;color:var(--sub);line-height:1.5}
 html .hero .fill::after{width:9px!important;height:9px!important;margin-top:-4.5px!important;right:-4.5px!important;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.2)!important}html .hero .fill::before{width:9px!important;height:9px!important;margin-top:-4.5px!important;right:-4.5px!important;animation-name:kpB!important}@keyframes kpB{0%{transform:scale(1);opacity:.65}100%{transform:scale(3);opacity:0}}
+.trbx{margin:16px 0 4px}.trh{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 8px;letter-spacing:-.2px}.trbx .cwseg{margin:0 0 8px}.trbx .note.trn{margin:0 0 10px;line-height:1.5}.trbx.trvA{padding:14px;border-radius:16px;background:rgba(22,160,95,.06);box-shadow:inset 0 0 0 1px rgba(22,160,95,.18)}.trbx.trvA+.trp{margin-top:18px}.trbx>:last-child,.trbx>:last-child input{margin-bottom:0!important}.trbx>.g2:last-child>div>input{margin-bottom:0!important}.trbx.trvB{border-top:1px solid var(--line);padding-top:14px}.trbx.trvB+.trp{border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -3328,6 +3329,27 @@ function esFix(){var m=document.querySelector('main');if(!m)return;
  if(tab==='leaves'){[].forEach.call(m.querySelectorAll('.lvempty'),function(e){if(/예정된 휴가/.test(e.textContent))e.outerHTML=esH('#0891b2','clock','다가오는 휴가가 없어요','달력에서 날짜를 눌러 휴가를 등록하면<br>여기서 D-day를 볼 수 있어요')})}
  if(tab==='cal'){var t=m.querySelector('#cwcard .tde');if(t)t.outerHTML=esH('#16a05f','ppl','아직 추가한 동료가 없어요','같이 일하는 요원을 추가하면<br>쉬는 날을 달력에 표시할 수 있어요')}}
 var _rnES=render;render=function(){_rnES.apply(this,arguments);try{esFix()}catch(e){}};
+function trMode(){if(String(S.trainDays)==='0')return 'none';if(S.trMode==='post'||trainLate())return 'post';return 'pre'}
+function trSet(m){var cur=trMode();if(m===cur)return;if(cur!=='none')S.trKeep=+S.trainDays||22;if(cur==='post'&&S.trainStart)S.trKeepStart=S.trainStart;
+ if(m==='none'){S.trainDays=0;S.trMode='none'}
+ else{S.trainDays=+S.trKeep||22;S.trMode=m;
+  if(m==='pre')S.trainStart='';
+  else if(!trainLate())S.trainStart=S.trKeepStart||'';}
+ save();render()}
+var TRV='A';var _tsdTr=trainStartD;trainStartD=function(){if(S.trMode==='post'&&!S.trainStart)return null;return _tsdTr()};
+function trSeg(){var m=trMode(),b=function(k,t){return '<button type="button" class="'+(k===m?'on':'')+'" onclick="trSet(\''+k+'\')">'+t+'</button>'};
+ var h='<div class="trbx trv'+TRV+'"><div class="trh">훈련소</div><div class="cwseg">'+b('pre','입소 후 복무')+b('post','선복무')+b('none','면제')+'</div>';
+ if(m==='pre')h+='<div class="note trn">훈련소를 먼저 다녀온 뒤 복무해요. 수료 다음 날부터 근무표가 시작돼요.</div><div class="g2" style="margin-top:0">'+numIn('td','훈련소 일수',S.trainDays,'S.trainDays=+this.value||22;save();render()').replace('<label','<label style="margin-top:0"')+'<div><label style="margin-top:0">근무 시작일</label><input type="date" readonly tabindex="-1" style="pointer-events:none;color:var(--sub)" value="'+(trainEnd()?dstr(trainEnd()):'')+'"></div></div>';
+ if(m==='post')h+='<div class="note trn">복무하다가 중간에 훈련소에 입소해요. 통지서를 받으면 입소일을 넣어 주세요. 그전까지는 근무표대로 계산해요.</div><div class="g2" style="margin-top:0"><div><label for="tsd" style="margin-top:0">훈련소 입소일</label><input id="tsd" type="date" value="'+(S.trainStart||'')+'" onchange="S.trainStart=this.value;S.trMode=\'post\';save();render()"></div>'+numIn('td','훈련소 일수',S.trainDays,'S.trainDays=+this.value||22;save();render()').replace('<label','<label style="margin-top:0"')+'</div>';
+ if(m==='none')h+='<div class="note trn">기초군사훈련 면제 판정을 받은 경우에만 골라요. 아직 안 다녀왔다면 \'선복무\'를 고르세요.</div>';
+ return h+'</div><div class="trh trp">진급</div>'}
+if(typeof SGRP==='object')SGRP['보은교육']='복무';
+var _stTr=settings;settings=function(){var h=_stTr();
+ var a=h.indexOf('<div class="note">소집해제일(자동 계산)');if(a>=0){var b=h.indexOf('</div>',a)+6;h=h.slice(0,b)+trSeg()+h.slice(b)}
+ var x=h.indexOf('<div class="g2"><div><label for="tsd">훈련소 입소일'),y=h.indexOf('<div class="g2"><div><label for="bs">');if(x>=0&&y>x)h=h.slice(0,x)+h.slice(y);
+ h=h.replace('<h2>훈련소·보은교육</h2>','<h2>보은교육</h2>').replace(/<div class="sub">두 기간 모두 식비와 교통비가 나오지 않고[^<]*<\/div>/,'<div class="sub">이 기간 식비·교통비 미지급 · 기본급은 그대로 · 평일 = 1일 출근으로 대체휴무 계산</div>');
+ return h};
+try{if(!S.trFix1){var _s0=pd(S.start);if(S.trMode==='post'&&_s0&&S.trainStart===dstr(new Date(_s0.getFullYear(),_s0.getMonth()+1,_s0.getDate())))S.trainStart='';S.trFix1=1;save()}}catch(e){}
 phLoad();
 APP_VER='4.0';
 
