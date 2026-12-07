@@ -1108,6 +1108,7 @@ html main .es .ei::after{content:"";position:absolute;right:-4px;top:-4px;width:
 html main .es b{font-size:15px;font-weight:800;color:var(--ink)}html main .es small{font-size:12.5px;color:var(--sub);line-height:1.5}
 html .hero .fill::after{width:9px!important;height:9px!important;margin-top:-4.5px!important;right:-4.5px!important;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 1px 3px rgba(0,0,0,.2)!important}html .hero .fill::before{width:9px!important;height:9px!important;margin-top:-4.5px!important;right:-4.5px!important;animation-name:kpB!important}@keyframes kpB{0%{transform:scale(1);opacity:.65}100%{transform:scale(3);opacity:0}}
 .trbx{margin:16px 0 4px}.trh{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 8px;letter-spacing:-.2px}.trbx .cwseg{margin:0 0 8px}.trbx .note.trn{margin:0 0 10px;line-height:1.5}.trbx.trvA{padding:14px;border-radius:16px;background:rgba(22,160,95,.06);box-shadow:inset 0 0 0 1px rgba(22,160,95,.18)}.trbx.trvA+.trp{margin-top:18px}.trbx>:last-child,.trbx>:last-child input{margin-bottom:0!important}.trbx>.g2:last-child>div>input{margin-bottom:0!important}.trbx.trvB{border-top:1px solid var(--line);padding-top:14px}.trbx.trvB+.trp{border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.cd.cwm2::before{content:"";position:absolute;top:12.5px;right:5.5px;width:5px;height:5px;border-radius:50%;background:#8a9199;background:radial-gradient(circle at 35% 30%,#b4bac0 0%,#8a9199 55%,#737a82 100%);pointer-events:none}
 </style>
 </head>
 <body>
@@ -3212,7 +3213,7 @@ function cwCard(){var M=+cym.slice(5),ym=cym,L=cwL(),offN=0;
   +(rows?'<div class="cwls">'+rows+'</div>':'<div class="tde">동료를 추가한 뒤, 달력에서 날짜를 눌러 쉬는 동료를 체크하세요</div>')
   +'<button class="mka cwad" onclick="cwEdit(-1)">+ 동료 추가</button>'+(rows?'<div class="cwh">쉬는 날은 달력에서 날짜를 눌러 체크해요</div>':'')}
 var _rnCW=render;render=function(){_rnCW.apply(this,arguments);if(tab!=='cal')return;var app=document.getElementById('app');if(!app)return;
- [].forEach.call(app.querySelectorAll('.calg [data-d]'),function(b){if(cwOffOn(b.dataset.d).length)b.classList.add('cwm')});
+ [].forEach.call(app.querySelectorAll('.calg [data-d]'),function(b){var _n=cwOffOn(b.dataset.d).length;if(_n){b.classList.add('cwm');if(_n>1)b.classList.add('cwm2')}});
  var d=document.createElement('details');d.className='card shc mmcard cwcard';d.id='cwcard';if(cwOpen)d.open=true;d.innerHTML=cwCard();d.addEventListener('toggle',function(){cwOpen=d.open});
  var mt=document.getElementById('mtcard');if(mt)mt.parentNode.insertBefore(d,mt);else{var c=app.querySelector(':scope>.card');if(c)c.insertAdjacentElement('afterend',d);else app.appendChild(d)}};
 var _lgCW=legend;legend=function(){var h=_lgCW();if(!cwL().length)return h;return h.replace(/<\/div>$/,'<span class="cwlg"><i></i>동료 쉬는 날</span></div>')};
@@ -3351,7 +3352,7 @@ var _stTr=settings;settings=function(){var h=_stTr();
  return h};
 try{if(!S.trFix1){var _s0=pd(S.start);if(S.trMode==='post'&&_s0&&S.trainStart===dstr(new Date(_s0.getFullYear(),_s0.getMonth()+1,_s0.getDate())))S.trainStart='';S.trFix1=1;save()}}catch(e){}
 phLoad();
-APP_VER='4.0.2';
+APP_VER='4.0.3';
 
 
 
