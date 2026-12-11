@@ -1206,6 +1206,13 @@ html .hero .fill::after{width:9px!important;height:9px!important;margin-top:-4.5
 #wvOv .hlpi span{display:block;font-size:12.8px;line-height:1.45;color:rgba(255,255,255,.62);margin-top:2px}
 #wvOv .hlpi em{font-style:normal;font-weight:800;color:#ffd166}
 #wvOv .hlpi em.orb{color:#7ff3dc}
+#wvOv .hlpm{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:2px 0 8px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+#wvOv .hlpm b{display:block;font-size:14.5px;font-weight:800;color:#fff}
+#wvOv .hlpm span{display:block;font-size:12.5px;color:rgba(255,255,255,.6);margin-top:2px}
+#wvOv .msw{flex:none;width:50px;height:30px;border-radius:15px;border:0;padding:0;background:rgba(255,255,255,.18);position:relative;transition:background .2s}
+#wvOv .msw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+#wvOv .msw.mon{background:#16a05f}
+#wvOv .msw.mon i{transform:translateX(20px)}
 #wvOv .hlpi.off{opacity:.45}
 #wvOv .hlpgo{display:inline-block;margin-top:8px;border:0;border-radius:10px;padding:7px 12px;background:#ffd84d;color:#3a2f00;font-weight:800;font-size:12.5px;font-family:inherit}
 #wvOv .hlpi small{display:block;margin-top:5px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
@@ -3981,9 +3988,10 @@ cv.addEventListener('pointerdown',function(e){
     GM.pend={x:p.x,y:p.y,t:p.t,sy:sy,near:near};GM.vx=0;GM.vy=0;
   }
   ptr={x:p.x,y:p.y,t:performance.now()};
-  boats.forEach(function(boat){if(Math.hypot(p.x-boat.x,p.y-boat.y)<70){GM.pend=null;CO.fl++;coSave();boat.vy=-(520+Math.random()*260);boat.vx=Math.max(-280,Math.min(280,(boat.x-p.x)*7+(Math.random()-.5)*120));boat.va=(Math.random()-.5)*12;boat.air=1;splash(boat.x,surf(boat.x,time,curBase),8,170)}});
+  GM.bf=null;boats.forEach(function(boat){if(Math.hypot(p.x-boat.x,p.y-boat.y)<70){if(GM.pend){GM.bf={b:boat,p:p};return}boatFlip(boat,p)}});
   last=p;cv.setPointerCapture(e.pointerId);
 });
+function boatFlip(boat,p){{CO.fl++;coSave();boat.vy=-(520+Math.random()*260);boat.vx=Math.max(-280,Math.min(280,(boat.x-p.x)*7+(Math.random()-.5)*120));boat.va=(Math.random()-.5)*12;boat.air=1;splash(boat.x,surf(boat.x,time,curBase),8,170)}}
 cv.addEventListener('pointermove',function(e){
   if(MG.hold){var hp0=pos(e);if(Math.hypot(hp0.x-MG.hold.p.x,hp0.y-MG.hold.p.y)>12){MG.hold.p=hp0;mgUp()}}
   if(!last)return;var p=pos(e),dt=Math.max(8,p.t-last.t),vx=(p.x-last.x)/dt*1000,vy=(p.y-last.y)/dt*1000;
@@ -4001,11 +4009,12 @@ var GM={pend:null,vx:0,vy:0,stones:[],shells:[],tg:null,tgT:20+Math.random()*15,
 
 function gmDay(){var d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(CO.dk!==k){CO.dk=k;CO.ds=0;CO.dt=0;CO.dsk=0;CO.dob=0;CO.mgd=0;coSave()}return k}
 function gmGoal(){var k=gmDay();return 4+((k*2654435761)>>>0)%5}
-function gmUp(p){var P=GM.pend;GM.pend=null;if(!P)return;
+function gmUp(p){var P=GM.pend,BF=GM.bf;GM.pend=null;GM.bf=null;if(!P)return;
  var sy=surf(p.x,time,curBase),ax=Math.abs(GM.vx),dur=p.t-P.t,mv=Math.hypot(p.x-P.x,p.y-P.y);
- if(ax>650&&Math.abs(GM.vy)<ax*.75&&p.y>sy-170&&p.y<sy+20&&mv>40){var ox=GM.vx>0?Math.min(P.x,W*.45):Math.max(P.x,W*.55),oy=Math.min((P.y+p.y)/2,surf(ox,time,curBase)-10);gmThrow(ox,Math.max(oy,surf(ox,time,curBase)-120),GM.vx,GM.vy);return}
+ if(!MINI()&&ax>650&&Math.abs(GM.vy)<ax*.75&&p.y>sy-170&&p.y<sy+20&&mv>40){var ox=GM.vx>0?Math.min(P.x,W*.45):Math.max(P.x,W*.55),oy=Math.min((P.y+p.y)/2,surf(ox,time,curBase)-10);gmThrow(ox,Math.max(oy,surf(ox,time,curBase)-120),GM.vx,GM.vy);return}
+ if(BF){boatFlip(BF.b,BF.p);return}
  if(mv<14&&dur<400){if(GM.tg&&!GM.tg.dead){gmFire(P.x,P.y);return}CO.wt++;if(CO.wt%10===0)coSave();poke(P.x,620,60);splash(P.x,P.sy,14,220+Math.min(180,P.near*.4))}}
-function gmThrow(x,y,vx,vy){var s=vx>0?1:-1,ax=Math.abs(vx),q=Math.max(0,1-Math.abs(vy)/ax*2.2),h=Math.max(0,surf(x,time,curBase)-y),hq=Math.max(0,Math.min(1,1-(h-30)/80)),Q=q*hq,sf=Math.max(0,Math.min(1,(ax-700)/900)),N=Math.max(0,Math.round((1+11*Q*Q)*(.45+.55*sf)+(Math.random()*2-1)*.8));
+function gmThrow(x,y,vx,vy){var s=vx>0?1:-1,ax=Math.abs(vx),q=Math.max(0,1-Math.max(0,Math.abs(vy)/ax-.05)*2.4),h=Math.max(0,surf(x,time,curBase)-y),hq=Math.max(0,Math.min(1,1-(h-30)/80)),Q=q*hq,sf=Math.max(0,Math.min(1,(ax-700)/900)),N=Math.max(0,Math.round((1+11*Q*Q)*(.45+.55*sf)+(Math.random()*2-1)*.8));
  GM.stones.push({x:x,y:y,vx:s*Math.max(160,Math.min(330,ax*.2)),vy:Math.max(20,Math.min(300,vy*.2+30)),q:q,n:0,a:0,st:0,sink:0,N:N});GM.cnt={n:0,t:0,done:0}}
 function gmSkipEnd(S0){S0.st=1;CO.skt+=S0.n||0;var n=S0.n,best=CO.sk,g=gmGoal(),ok=n>=g;GM.cnt={n:n,t:0,done:1,best:n>best&&n>=2,ok:ok};
  if(n>best){CO.sk=n;coSave()}
@@ -4026,7 +4035,7 @@ function gmStep(dt,real){
  if(GM.cool>0)GM.cool-=dt;
  /* 표적 등장: 물 위 공간이 있을 때만 */
  var room=curBase-TOP>130;
- if(!GM.tg&&room&&real<100){GM.tgT-=dt;if(GM.tgT<=0){gmDay();var nd=CO.dt;GM.tgT=(nd<10?30+Math.random()*25:nd<20?80+Math.random()*30:nd<30?170+Math.random()*40:360+Math.random()*60);gmSpawn()}}
+ if(!MINI()&&!GM.tg&&room&&real<100){GM.tgT-=dt;if(GM.tgT<=0){gmDay();var nd=CO.dt;GM.tgT=(nd<10?30+Math.random()*25:nd<20?80+Math.random()*30:nd<30?170+Math.random()*40:360+Math.random()*60);gmSpawn()}}
  var T=GM.tg;
  if(T){T.t+=dt;var sy=surf(T.x,time,curBase),y1=surf(T.x-10,time,curBase),y2=surf(T.x+10,time,curBase);
   if(!T.dead){T.x+=T.dir*T.sp*dt;if(T.fy==null){T.fy=sy-4;T.vy=0}T.vy+=((sy-4-T.fy)*70-T.vy*5)*dt;T.fy+=T.vy*dt;T.y=T.fy;T.a+=((Math.atan2(y2-y1,20))-T.a)*.15;if((T.dir>0&&T.x>W+50)||(T.dir<0&&T.x<-50)||!room)GM.tg=null}
@@ -4160,7 +4169,7 @@ function frame(now){if(!alive)return;
     [-12,0,12].forEach(function(px){cx.fillStyle='#bff2ff';cx.beginPath();cx.arc(px,0,3.6,0,7);cx.fill();cx.strokeStyle=c[2];cx.lineWidth=1.4;cx.stroke()});
     cx.fillStyle=c[2];cx.save();cx.translate(-31,0);cx.scale(1,Math.cos(S2.pr*3));cx.fillRect(-2,-8,4,16);cx.restore();cx.restore()}});
   // 물빛 구슬: 잠수함으로 맞혀 터뜨리기 (물속의 별)
-  var nO=subs.length?(deep>420?3:deep>300?2:1):0;
+  var nO=MINI()?0:subs.length?(deep>420?3:deep>300?2:1):0;
   while(orbs.length<nO&&k>=1)orbs.push({x:50+Math.random()*(W-100),fy:Math.random(),ph:Math.random()*6,b:time});
   if(orbs.length>nO)orbs.length=nO;
   for(var oi=orbs.length-1;oi>=0;oi--){var O=orbs[oi],olo=curBase+110,ohi=FL-70,ox=O.x+Math.sin(time*.7+O.ph)*14,oy=olo+O.fy*Math.max(10,ohi-olo)+Math.cos(time*.9+O.ph)*9,oa=Math.min(1,(time-O.b)*1.2),ow=O.r&&time<O.r;if(ow)oa=.2+.45*Math.max(0,Math.min(1,(time-O.b)/(O.r-O.b)));
@@ -4256,7 +4265,7 @@ function frame(now){if(!alive)return;
     cx.fillStyle='rgba(255,255,255,.95)';cx.beginPath();cx.arc(d.x-nx2*.3,d.y-ny2*.3,d.r*.38,0,7);cx.fill()}
   for(var mi2=mists.length-1;mi2>=0;mi2--){var Ms=mists[mi2];Ms.r+=18*dt;Ms.a-=dt*.5;Ms.y+=Ms.vy*dt;if(Ms.a<=0){mists.splice(mi2,1);continue}var mg=cx.createRadialGradient(Ms.x,Ms.y,0,Ms.x,Ms.y,Ms.r);mg.addColorStop(0,'rgba(240,255,252,'+Ms.a+')');mg.addColorStop(1,'rgba(240,255,252,0)');cx.fillStyle=mg;cx.fillRect(Ms.x-Ms.r,Ms.y-Ms.r,Ms.r*2,Ms.r*2)}
   // 하늘의 별 (하늘이 넓을수록 많아짐)
-  var sky=curBase-TOP,nS=sky>300?4:sky>200?3:sky>130?2:sky>80?1:0;
+  var sky=curBase-TOP,nS=MINI()?0:sky>300?4:sky>200?3:sky>130?2:sky>80?1:0;
   gmDay();
   while(stars.length<nS&&k>=1)stars.push({x:40+Math.random()*(W-80),y:TOP+20+Math.random()*Math.max(10,sky-110),ph:Math.random()*6,b:time});
   if(stars.length>nS)stars.length=nS;
@@ -4324,7 +4333,8 @@ function frame(now){if(!alive)return;
   requestAnimationFrame(frame);
 }
 /* ===== 오늘의 편지 ===== */
-var WVS=(typeof WV!=='undefined')?WV:{};function lsSave(){if(typeof wvSave==='function')wvSave()}
+var WVS=(typeof WV!=='undefined')?WV:{};function MINI(){return !!WVS.mini}
+function miniSet(v){WVS.mini=v?1:0;lsSave();if(v){GM.tg=null;NB.sil=null;MG.hold=null;mdQ.length=0}toast(v?'미니멀 모드: 물만 남겨요':'게임 요소를 다시 켰어요')}function lsSave(){if(typeof wvSave==='function')wvSave()}
 var LP={
  MON:['한 주 시작이에요. 천천히 시동 걸어요.','월요일은 원래 길어요.','이번 주도 하루씩만 생각해요.','주말까지 닷새, 금방이에요.','출근길 커피 한 잔 어때요?','월요일만 넘기면 반은 온 거예요.','새 주, 새 칸이 채워지는 중이에요.','이번 주 계획 하나쯤 세워 봐요.','지난주도 잘 버텼어요.','월요일 아침은 누구나 무거워요.','점심 메뉴부터 정하고 시작해요.','이번 주도 무사히 가 봐요.','무리하지 말고 페이스대로 가요.','오늘 할 일만 하면 돼요.','피곤하면 오늘은 일찍 자요.'],
  MID:['벌써 한 주의 가운데예요.','중간 점검, 물 한 잔 마셔요.','어제보다 하루 더 가까워졌어요.','오늘도 평소처럼만 해요.','퇴근하면 좋아하는 걸 하나 해요.','조금 지쳤다면 산책 10분 어때요?','주말이 보이기 시작해요.','오늘 하루도 기록이 하나 쌓여요.','별일 없는 하루가 제일 좋아요.','점심은 든든하게 챙겨요.','몸이 먼저예요. 틈틈이 스트레칭해요.','하루하루가 그래프를 채우고 있어요.','평범하게 지나가면 그걸로 충분해요.','내일이면 또 하루 줄어요.','오늘도 무사히 가 봐요.'],
@@ -4400,10 +4410,11 @@ function hlpRender(){var r=DEMO.p!=null?DEMO.p:pct(Date.now()),sub=r>=pct(MS[2][
  ['✉️','편지','하루 한 번 병이 떠내려와요. 누르면 열리고, 위의 ✉️로 다시 볼 수 있어요.',1],
  ['⚓','정비창','모은 <em>★</em>와 <em class="orb">●</em>로 배, 도색, 깃발, 물살, 잠수함, 바다 생물을 바꿀 수 있어요.',1],
  ['🎖️','훈장','표적 명중, 물수제비, 편지 같은 기록이 쌓이면 훈장을 받아요. 정비창의 훈장 탭에서 볼 수 있어요. 쉬운 것부터 복무 내내 걸리는 것, 숨겨진 것까지 있어요.',1]];
- document.getElementById('wv_hlpL').innerHTML=L.map(function(x){return '<div class="hlpi'+(x[3]?'':' off')+'"><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')}
+ var mi=MINI();if(mi)L=[['⛵','배 튕기기','배를 누르거나 밀면 튀어 올라요.',1],L[1],['🫧','잠수함','병장부터 물속에 잠수함이 떠요. 밀면 움직여요.',sub],L[8],L[9],['⚓','정비창','배, 도색, 깃발, 물살, 잠수함, 바다 생물을 바꿀 수 있어요.',1]];
+ document.getElementById('wv_hlpL').innerHTML='<div class="hlpm"><div><b>미니멀 모드</b><span>별, 게임, 훈장 없이 물만 남겨요</span></div><button class="msw'+(mi?' mon':'')+'" data-a="mini" aria-label="미니멀 모드"><i></i></button></div>'+L.map(function(x){return '<div class="hlpi'+(x[3]?'':' off')+'"><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')}
 function hlpOpen(){hlpRender();document.getElementById('wv_hlp').classList.add('wv-on')}
 function hlpClose(){document.getElementById('wv_hlp').classList.remove('wv-on')}
-document.getElementById('wv_hlpB').onclick=hlpOpen;document.getElementById('wv_hlpL').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a=dive]');if(!b)return;hlpClose();setTimeout(function(){MG.offer()},250)});document.getElementById('wv_hlpX').onclick=hlpClose;document.getElementById('wv_hlpDim').onclick=hlpClose;
+document.getElementById('wv_hlpB').onclick=hlpOpen;document.getElementById('wv_hlpL').addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('[data-a=mini]');if(m){miniSet(!MINI());hlpRender();return}var b=e.target.closest&&e.target.closest('[data-a=dive]');if(!b)return;hlpClose();setTimeout(function(){MG.offer()},250)});document.getElementById('wv_hlpX').onclick=hlpClose;document.getElementById('wv_hlpDim').onclick=hlpClose;
 
 /* ==== 훈장 ==== */
 function mdReal(){return DEMO.p!=null?DEMO.p:pct(Date.now())}
@@ -4421,36 +4432,36 @@ var MD=[
  ['d100','D-100','💯','소집해제 100일 전',function(){return mdLeft()<=100?1:0},null,['#5a2a2a','#f3d3a0','#5a2a2a'],'복무'],
  ['d30','D-30','⏳','소집해제 30일 전',function(){return mdLeft()<=30?1:0},null,['#5a2a2a','#ffd166','#5a2a2a'],'복무'],
  ['done','소집해제','🏁','복무를 마치면',function(){return mdReal()>=100?1:0},null,['#1c1c1c','#ffd166','#c9302c'],'복무'],
- ['days','개근','🪖','물 화면에 들어온 날',function(){return CO.days},[7,50,150],['#3d3d3d','#c9302c','#3d3d3d'],'꾸준함'],
- ['cdm','연속 근무','🔥','며칠 연속으로 들어오기',function(){return CO.cdm},[5,14,45],['#4a2410','#ff8a3d','#4a2410'],'꾸준함'],
- ['let','편지','✉️','읽은 편지',function(){return CO.let},[5,30,100],['#6b4a2b','#f3e3c3','#6b4a2b'],'꾸준함'],
- ['gl','꾸준함','🔁','물수제비 목표 달성',function(){return CO.gl},[3,20,80],['#7a2f2f','#f0d27a','#7a2f2f'],'꾸준함'],
- ['hit','명사수','🎯','표적 명중',function(){return CO.hit},[10,50,200],['#2f5d3a','#e8e2c8','#2f5d3a'],'사격'],
- ['hsm','백발백중','🔫','빗나가지 않고 연속 명중',function(){return CO.hsm},[3,7,15],['#2f3d2f','#ff5a4d','#2f3d2f'],'사격'],
- ['sk','물수제비 달인','🪨','한 번에 튄 최고 횟수',function(){return CO.sk},[5,7,9],['#2c4f7c','#f2f2f2','#2c4f7c'],'사격'],
- ['skt','물결','〰️','물수제비 누적 횟수',function(){return CO.skt},[50,300,1500],['#2c4f7c','#9ad0ec','#2c4f7c'],'사격'],
- ['nbw','해전 승리','⚔️','적함 격침',function(){return CO.nbw},[3,20,60],['#3a1f1f','#e8463a','#3a1f1f'],'사격'],
- ['mgbest','심해 잠수','💣','기뢰 피하기 최고 깊이',function(){return CO.mgbest},[200,500,900],['#0b2230','#ffd84d','#0b2230'],'사격'],
- ['fl','선장','⛵','배 튕기기',function(){return CO.fl},[50,300,1500],['#1f4f6b','#ffffff','#1f4f6b'],'바다'],
- ['wt','파도','🌊','물 만지기',function(){return CO.wt},[100,700,3000],['#0f4c5c','#7ff3dc','#0f4c5c'],'바다'],
- ['tst','별 사냥꾼','⭐','모은 별',function(){return CO.tst},[50,400,1500],['#20304f','#ffd166','#20304f'],'바다'],
- ['met','유성우','🌠','유성우를 본 횟수',function(){return CO.met},[2,15,50],['#2a2350','#b9a7ff','#2a2350'],'바다'],
- ['cl','진주 찾기','🐚','조개 열기 (상병부터)',function(){return CO.cl},[5,40,150],['#5a3d4a','#ffd6e6','#5a3d4a'],'바다'],
- ['sp','잠수함장','🫧','잠수함 밀기 (병장부터)',function(){return CO.sp},[20,150,600],['#3a3a1a','#ffd84d','#3a3a1a'],'바다'],
- ['tob','구슬 수집가','●','모은 구슬 (병장부터)',function(){return CO.tob},[20,150,500],['#123f4a','#7ff3dc','#123f4a'],'바다'],
- ['wh','고래','🐋','고래를 본 횟수',function(){return CO.wh},[1,5,20],['#16344a','#9ad0ec','#16344a'],'바다'],
- ['pt','바다 친구','🐢','바다 생물 쓰다듬기',function(){return CO.pt},[10,80,300],['#24503c','#9be3b5','#24503c'],'바다'],
- ['buy','정비사','⚓','정비창 구매',function(){return CO.buy},[2,8,20],['#26453f','#7ff3dc','#26453f'],'수집'],
+ ['days','개근','🪖','물 화면에 들어온 날',function(){return CO.days},[7,60,150],['#3d3d3d','#c9302c','#3d3d3d'],'꾸준함'],
+ ['cdm','연속 근무','🔥','며칠 연속으로 들어오기',function(){return CO.cdm},[7,21,50],['#4a2410','#ff8a3d','#4a2410'],'꾸준함'],
+ ['let','편지','✉️','읽은 편지',function(){return CO.let},[7,50,100],['#6b4a2b','#f3e3c3','#6b4a2b'],'꾸준함'],
+ ['gl','꾸준함','🔁','물수제비 목표 달성',function(){return CO.gl},[5,40,100],['#7a2f2f','#f0d27a','#7a2f2f'],'꾸준함'],
+ ['hit','명사수','🎯','표적 명중',function(){return CO.hit},[20,150,300],['#2f5d3a','#e8e2c8','#2f5d3a'],'사격'],
+ ['hsm','백발백중','🔫','빗나가지 않고 연속 명중',function(){return CO.hsm},[5,12,25],['#2f3d2f','#ff5a4d','#2f3d2f'],'사격'],
+ ['sk','물수제비 달인','🪨','한 번에 튄 최고 횟수',function(){return CO.sk},[6,8,12],['#2c4f7c','#f2f2f2','#2c4f7c'],'사격'],
+ ['skt','물결','〰️','물수제비 누적 횟수',function(){return CO.skt},[100,800,1600],['#2c4f7c','#9ad0ec','#2c4f7c'],'사격'],
+ ['nbw','해전 승리','⚔️','적함 격침',function(){return CO.nbw},[5,40,120],['#3a1f1f','#e8463a','#3a1f1f'],'사격'],
+ ['mgbest','심해 잠수','💣','기뢰 피하기 최고 깊이',function(){return CO.mgbest},[300,700,1200],['#0b2230','#ffd84d','#0b2230'],'사격'],
+ ['fl','선장','⛵','배 튕기기',function(){return CO.fl},[100,800,2000],['#1f4f6b','#ffffff','#1f4f6b'],'바다'],
+ ['wt','파도','🌊','물 만지기',function(){return CO.wt},[300,2000,5000],['#0f4c5c','#7ff3dc','#0f4c5c'],'바다'],
+ ['tst','별 사냥꾼','⭐','모은 별',function(){return CO.tst},[100,1000,4000],['#20304f','#ffd166','#20304f'],'바다'],
+ ['met','유성우','🌠','유성우를 본 횟수',function(){return CO.met},[3,25,80],['#2a2350','#b9a7ff','#2a2350'],'바다'],
+ ['cl','진주 찾기','🐚','조개 열기 (상병부터)',function(){return CO.cl},[10,80,300],['#5a3d4a','#ffd6e6','#5a3d4a'],'바다'],
+ ['sp','잠수함장','🫧','잠수함 밀기 (병장부터)',function(){return CO.sp},[50,400,1500],['#3a3a1a','#ffd84d','#3a3a1a'],'바다'],
+ ['tob','구슬 수집가','●','모은 구슬 (병장부터)',function(){return CO.tob},[30,300,1000],['#123f4a','#7ff3dc','#123f4a'],'바다'],
+ ['wh','고래','🐋','고래를 본 횟수',function(){return CO.wh},[1,10,30],['#16344a','#9ad0ec','#16344a'],'바다'],
+ ['pt','바다 친구','🐢','바다 생물 쓰다듬기',function(){return CO.pt},[20,150,600],['#24503c','#9be3b5','#24503c'],'바다'],
+ ['buy','정비사','⚓','정비창 구매',function(){return CO.buy},[3,12,30],['#26453f','#7ff3dc','#26453f'],'수집'],
  ['fleet','함대','🚢','배 종류 모두 모으기',function(){var r=mdOwn('boat');return r[0]>=r[1]?1:0},null,['#1f2f45','#c0c8d0','#1f2f45'],'수집'],
  ['zoo','만선','🐬','바다 생물 모두 모으기',function(){var r=mdOwn('pet');return r[0]>=r[1]?1:0},null,['#0f3b4a','#7ff3dc','#0f3b4a'],'수집'],
  ['all','정비창 완판','👑','정비창 전부 모으기',function(){var r=mdOwnAll();return r[0]>=r[1]?1:0},null,['#2a1a40','#ffd166','#2a1a40'],'수집'],
  ['dawn','새벽 근무','🌙','새벽 3~5시에 물 화면 열기',function(){return CO.dawn},null,['#101830','#8fa8ff','#101830'],'숨김',1],
  ['perf','완벽한 하루','💎','하루에 물수제비 5/5, 표적 10/10',function(){return CO.ds>=5&&CO.dt>=10?1:0},null,['#103040','#b9f2ff','#103040'],'숨김',1],
- ['jack','대박','🎰','한 번에 물수제비 10번 이상',function(){return CO.sk>=10?1:0},null,['#40100f','#ffd166','#40100f'],'숨김',1]];
+ ['jack','대박','🎰','한 번에 물수제비 13번',function(){return CO.sk>=13?1:0},null,['#40100f','#ffd166','#40100f'],'숨김',1]];
 MD.forEach(function(m){var k='m_'+m[0];CO[k]=+((typeof c0!=='undefined'&&c0)?c0[k]:0)||0});
 var MDT=['동장','은장','금장'],MDR=[3,10,30],MDO=15,MDH=25,MDG=['복무','꾸준함','사격','바다','수집','숨김'];
 function mdTier(m){var v=+m[4]()||0;if(!m[5])return v?1:0;var t=0;m[5].forEach(function(th,i){if(v>=th)t=i+1});return t}
-var mdQ=[];function mdCheck(){MD.forEach(function(m){var t=mdTier(m),k='m_'+m[0];CO[k]=CO[k]||0;while(CO[k]<t){CO[k]++;var r=m[5]?MDR[CO[k]-1]:(m[8]?MDH:MDO);CO.st+=r;mdQ.push('🎖️ '+m[1]+(m[5]?' '+MDT[CO[k]-1]:'')+' · ★+'+r)}})}
+var mdQ=[];function mdCheck(){if(MINI())return;MD.forEach(function(m){var t=mdTier(m),k='m_'+m[0];CO[k]=CO[k]||0;while(CO[k]<t){CO[k]++;var r=m[5]?MDR[CO[k]-1]:(m[8]?MDH:MDO);CO.st+=r;mdQ.push('🎖️ '+m[1]+(m[5]?' '+MDT[CO[k]-1]:'')+' · ★+'+r)}})}
 function mdToast(){if(!mdQ.length||(typeof alive!=='undefined'&&!alive))return;toast(mdQ.shift());setTimeout(mdToast,2700)}
 var _coS=coSave;coSave=function(){var n=mdQ.length;mdCheck();_coS();if(mdQ.length&&!n)setTimeout(mdToast,1300)};
 (function(){var d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),yk=y.getFullYear()*10000+(y.getMonth()+1)*100+y.getDate();
@@ -4600,7 +4611,7 @@ NB.offer=warOffer;NB.close=nbClose;NB.war=function(){return war};
 })();
 /* 물 화면: 수평선의 적함 그림자 */
 function nbStep(dt,real){var room=curBase-TOP>130;
- if(!NB.sil&&room&&real<100){NB.t-=dt;if(NB.t<=0)NB.sil={x:W+30,t:0}}
+ if(!MINI()&&!NB.sil&&room&&real<100){NB.t-=dt;if(NB.t<=0)NB.sil={x:W+30,t:0}}
  if(NB.sil&&NB.sil.side==null){var bR=bottle.on&&bottle.x>W*.5;NB.sil.side=bR?-1:1;NB.sil.x=bR?-30:W+30}
  var S=NB.sil;if(!S)return;S.t+=dt;if(!room||S.t>60){if(S.t>60)toast('적함이 떠났어요');NB.sil=null;NB.t=600;return}
  if(bottle.on&&Math.abs(bottle.x-(S.side>0?W-72:72))<90&&S.t>1)S.side=-S.side;var tx=S.side>0?W-72:72;S.x+=(tx-S.x)*Math.min(1,dt*.8);var sy0=surf(S.x,time,curBase);if(S.fy==null){S.fy=sy0;S.vy=0}S.vy+=((sy0-S.fy)*55-S.vy*4.5)*dt;S.fy+=S.vy*dt;var y=S.fy;S.ra=(S.ra||0)+((Math.atan2(surf(S.x+14,time,curBase)-surf(S.x-14,time,curBase),28)+Math.max(-.3,Math.min(.3,S.vy*.0015)))-(S.ra||0))*Math.min(1,dt*6);
@@ -4686,7 +4697,7 @@ cv.addEventListener('pointermove',function(e){if(state==='play'&&e.buttons)mn.tx
 MG.offer=mgOffer;MG.mn=function(){return mn};MG.close=mgClose;
 })();
 /* 잠수함 꾹 누르기 → 충전 링 */
-function mgStep(dt){var h=MG.hold;if(!h)return;var S3=h.s,k=Math.min(1,Math.max(0,(time-h.t-.2)/.6));
+function mgStep(dt){var h=MG.hold;if(!h||MINI())return;var S3=h.s,k=Math.min(1,Math.max(0,(time-h.t-.2)/.6));
  if(k>0){cx.save();cx.strokeStyle='rgba(255,230,120,'+(.35+.5*k)+')';cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.arc(S3.x,S3.y,34,-Math.PI/2,-Math.PI/2+k*6.283);cx.stroke();cx.restore()}
  if(k>=1){MG.hold=null;for(var j=0;j<14;j++)bubbles.push(mkB(S3.x,S3.y,true));MG.offer()}}
 function mgUp(){var h=MG.hold;if(!h)return;MG.hold=null;var S3=h.s,p=h.p;CO.sp++;coSave();S3.vx=Math.max(-460,Math.min(460,(S3.x-p.x)*9+(Math.random()-.5)*80));S3.vy=-(260+Math.random()*260)+Math.max(-200,Math.min(200,(S3.y-p.y)*4));S3.va=(Math.random()-.5)*9;for(var j=0;j<8;j++)bubbles.push(mkB(S3.x,S3.y,true))}
@@ -4835,7 +4846,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='4.6.2';APP_DATE='2026.12.11';
+APP_VER='4.7';APP_DATE='2026.12.11';
 
 
 
