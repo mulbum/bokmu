@@ -1195,6 +1195,30 @@ html .hero .fill::after{width:9px!important;height:9px!important;margin-top:-4.5
 #wvOv.wv-lt .wv-env{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.75)}
 #wvOv .wv-anc.wv-pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(127,243,220,.8);animation:ancP 1.6s ease-out infinite}
 @keyframes ancP{from{transform:scale(.9);opacity:1}to{transform:scale(1.45);opacity:0}}
+#wvOv .hlpb{position:fixed;top:calc(env(safe-area-inset-top) + 17px);right:62px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.75);font:800 16px -apple-system,"Noto Sans CJK KR",sans-serif;display:grid;place-items:center;z-index:6;padding:0}
+#wvOv.wv-lt .hlpb{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.7);color:rgba(18,58,88,.75)}
+#wvOv .hlpb2{height:auto;max-height:78%}
+#wvOv .hlpl{overflow:auto;padding:2px 16px 18px;-webkit-overflow-scrolling:touch}
+#wvOv .hlpi{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07)}
+#wvOv .hlpi:first-child{border-top:0}
+#wvOv .hlpi i{flex:none;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-style:normal;font-size:17px}
+#wvOv .hlpi b{display:block;font-size:14.5px;font-weight:800;color:#fff}
+#wvOv .hlpi span{display:block;font-size:12.8px;line-height:1.45;color:rgba(255,255,255,.62);margin-top:2px}
+#wvOv .hlpi em{font-style:normal;font-weight:800;color:#ffd166}
+#wvOv .hlpi em.orb{color:#7ff3dc}
+#wvOv .hlpi.off{opacity:.45}
+#wvOv .md{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);border-radius:14px;padding:0 6px 9px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center}
+#wvOv .md .rb{width:26px;height:22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);margin-top:0}
+#wvOv .md .mc{width:44px;height:44px;margin-top:-6px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 45%),var(--tc);box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.35)}
+#wvOv .md b{font-size:12.5px;font-weight:800;margin-top:6px;line-height:1.25}
+#wvOv .md i{font-style:normal;font-size:11px;color:rgba(255,255,255,.55);margin-top:1px}
+#wvOv .md .mp{width:80%;height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}
+#wvOv .md .mp span{display:block;height:100%;background:#ffd166;border-radius:2px}
+#wvOv .mdg{grid-column:1/-1;font-size:12px;font-weight:800;color:rgba(255,255,255,.55);margin:8px 2px 0}
+#wvOv .md.hid .mc{font-weight:900;color:#ddd}
+#wvOv .md small{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:3px;font-variant-numeric:tabular-nums}
+#wvOv .md.mlk .rb{filter:grayscale(1) brightness(.6)}
+#wvOv .md.mlk .mc{filter:grayscale(1);opacity:.55}
 #wvOv{position:fixed;inset:0;z-index:2147483000;background:#041219;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;opacity:0;transform:scale(1.04);transition:opacity .26s ease,transform .32s cubic-bezier(.2,.8,.2,1)}
 #wvOv.wvin{opacity:1;transform:none}#wvOv.wvout{opacity:0;transform:scale(1.03)}
 #wvOv.wvrv{opacity:1;transform:none;transition:clip-path .72s cubic-bezier(.7,0,.25,1),-webkit-clip-path .72s cubic-bezier(.7,0,.25,1)}#wvOv.wvrv.wvout{opacity:0;transition:opacity .26s}
@@ -3481,7 +3505,7 @@ var _txTab=null,_rnTX=render;render=function(){var ch=(_txTab!==null&&_txTab!==t
 
 /* ---- v4.2 물 게이지 (전체 화면 · 정비창 · 편지) ---- */
 var WV_CSS='';
-var WV_HTML='<canvas class="wvc" id="wv_c"></canvas> <div class="wv-hint" id="wv_hint">화면 곳곳을 만져 보세요</div> <div class="wv-pc" id="wv_pc"><div class="wv-big"><span id="wv_pi">0</span><small id="wv_pd">.0000000</small><span class="wv-u">%</span></div><div class="wv-sub" id="wv_ps"></div></div> <div class="wv-x" id="wv_x">✕</div><button class="wv-anc" id="wv_anc" aria-label="정비창">⚓</button> <div class="wv-shop" id="wv_shop"><div class="wv-shd" id="wv_shDim"></div><div class="wv-shb"><div class="wv-shh"><b>⚓ 정비창</b><span class="wv-cur">★ <em id="wv_shS">0</em></span><span class="wv-cur wv-o">● <em id="wv_shO">0</em></span><button class="wv-shx" id="wv_shX">✕</button></div><div class="wv-tabs" id="wv_shTabs"></div><div class="wv-grid" id="wv_shGrid"></div></div></div> <div class="wv-buy" id="wv_buy"><div class="wv-bx"><canvas id="wv_buyCv" width="240" height="170"></canvas><div class="wv-bn" id="wv_buyN"></div><div class="wv-bp" id="wv_buyP"></div><button class="wv-go" id="wv_buyGo"></button><button class="wv-no" id="wv_buyNo">취소</button></div></div><div class="wv-cel" id="wv_cel"></div><div class="wv-toast" id="wv_toast"></div> <div class="wv-letter" id="wv_letter"><div class="wv-paper" id="wv_lpaper"><div class="wv-lt1" id="wv_lt1">오늘의 편지</div><div class="wv-lem" id="wv_lem"></div><div class="wv-lt2" id="wv_lt2"></div><div class="wv-lhr"></div><div class="wv-lt3" id="wv_lt3"></div><div class="wv-lt4" id="wv_lt4"></div><button id="wv_ltc">닫기</button></div></div><button class="wv-env" id="wv_env" aria-label="오늘의 편지">✉️</button>';
+var WV_HTML='<canvas class="wvc" id="wv_c"></canvas> <div class="wv-hint" id="wv_hint">화면 곳곳을 만져 보세요</div> <div class="wv-pc" id="wv_pc"><div class="wv-big"><span id="wv_pi">0</span><small id="wv_pd">.0000000</small><span class="wv-u">%</span></div><div class="wv-sub" id="wv_ps"></div></div> <div class="wv-x" id="wv_x">✕</div><button class="wv-anc" id="wv_anc" aria-label="정비창">⚓</button> <button class="hlpb" id="wv_hlpB" aria-label="도움말">?</button><div class="wv-shop" id="wv_hlp"><div class="wv-shd" id="wv_hlpDim"></div><div class="wv-shb hlpb2"><div class="wv-shh"><b>여기서 할 수 있는 것</b><button class="wv-shx" id="wv_hlpX">✕</button></div><div class="hlpl" id="wv_hlpL"></div></div></div><div class="wv-shop" id="wv_shop"><div class="wv-shd" id="wv_shDim"></div><div class="wv-shb"><div class="wv-shh"><b>⚓ 정비창</b><span class="wv-cur">★ <em id="wv_shS">0</em></span><span class="wv-cur wv-o">● <em id="wv_shO">0</em></span><button class="wv-shx" id="wv_shX">✕</button></div><div class="wv-tabs" id="wv_shTabs"></div><div class="wv-grid" id="wv_shGrid"></div></div></div> <div class="wv-buy" id="wv_buy"><div class="wv-bx"><canvas id="wv_buyCv" width="240" height="170"></canvas><div class="wv-bn" id="wv_buyN"></div><div class="wv-bp" id="wv_buyP"></div><button class="wv-go" id="wv_buyGo"></button><button class="wv-no" id="wv_buyNo">취소</button></div></div><div class="wv-cel" id="wv_cel"></div><div class="wv-toast" id="wv_toast"></div> <div class="wv-letter" id="wv_letter"><div class="wv-paper" id="wv_lpaper"><div class="wv-lt1" id="wv_lt1">오늘의 편지</div><div class="wv-lem" id="wv_lem"></div><div class="wv-lt2" id="wv_lt2"></div><div class="wv-lhr"></div><div class="wv-lt3" id="wv_lt3"></div><div class="wv-lt4" id="wv_lt4"></div><button id="wv_ltc">닫기</button></div></div><button class="wv-env" id="wv_env" aria-label="오늘의 편지">✉️</button>';
 function wvOpen(org){if(document.getElementById('wvOv'))return;S.wv=S.wv||{};if(!S.wv.opened){S.wv.opened=1;try{save()}catch(e){}var hb=document.querySelector('.wvhint');if(hb)hb.remove()}
 if(!document.getElementById('wvCss')){var st=document.createElement('style');st.id='wvCss';st.textContent=WV_CSS;document.head.appendChild(st)}
 S.wv=S.wv||{};var WV=S.wv;function wvSave(){try{save()}catch(e){}}
@@ -3509,13 +3533,13 @@ var clouds=[];for(var i=0;i<5;i++)clouds.push({x:Math.random(),y:.08+Math.random
 function applyTheme(){ov.classList.toggle('wv-lt',LIGHT);var t=document.getElementById('wv_tg');if(t)t.textContent=LIGHT?'☾':'☀︎'}
 var DEMO={p:null,ev:null};
 var jellies=[],subs=[],orbs=[],meteors=[],metT=0,whale=null,spout=[];
-var CO={st:0,ob:0,cs:0,co:0};var c0=WV.co||{};for(var kk in CO)CO[kk]=+c0[kk]||0;
+var CO={st:0,ob:0,cs:0,co:0,sk:0,hit:0,dk:0,ds:0,dt:0,tst:0,tob:0,met:0,wh:0,let:0,days:0,ld:0,buy:0,fl:0,gl:0,wt:0,sp:0,cl:0,pt:0,skt:0,hs:0,hsm:0,cd:0,cdm:0,dawn:0,mdv:0};var c0=WV.co||{};for(var kk in CO)CO[kk]=+c0[kk]||0;
 function coSave(){WV.co=CO;wvSave()}
 var UNL=[['st',10,'새 깃발 색이 생겼어요'],['st',30,'돛에 줄무늬가 생겼어요'],['st',60,'금빛 돛이 생겼어요'],['ob',10,'잠수함 불빛이 바뀌었어요'],['ob',30,'잠수함에 무늬가 생겼어요']];
-function toast(t){var el=document.getElementById('wv_toast');el.textContent=t;el.classList.add('wv-on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('wv-on')},2600)}
-function gain(k2){var b4=CO[k2];CO[k2]++;UNL.forEach(function(u){if(u[0]===k2&&b4<u[1]&&CO[k2]>=u[1])toast('✨ '+u[2])});
-  if(k2==='st'){CO.cs++;if(CO.cs>=5){CO.cs=0;metT=3.8}}else{CO.co++;if(CO.co>=5){CO.co=0;startWhale()}}coSave()}
-function startWhale(){whale={x:-160,dir:1,t:0,sp:false}}
+function toast(t){var el=document.getElementById('wv_toast');if(!el)return;el.textContent=t;el.classList.add('wv-on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('wv-on')},2600)}
+function gain(k2){var b4=CO[k2];CO[k2]++;if(k2==='st')CO.tst++;else CO.tob++;UNL.forEach(function(u){if(u[0]===k2&&b4<u[1]&&CO[k2]>=u[1])toast('✨ '+u[2])});
+  if(k2==='st'){CO.cs++;if(CO.cs>=5){CO.cs=0;metT=3.8;CO.met++}}else{CO.co++;if(CO.co>=5){CO.co=0;startWhale()}}coSave()}
+function startWhale(){CO.wh++;coSave();whale={x:-160,dir:1,t:0,sp:false}}
 for(var i=0;i<1;i++)jellies.push({x:Math.random(),y:Math.random(),ph:Math.random()*6,vy:0,vx:(Math.random()-.5)*10,c:[[255,150,210],[170,160,255],[120,240,230]][i],kick:0});
 var stars=[],sparks=[],clams=[],weeds=[],rockets=[],confetti=[],bottle={x:-999,on:false},celT=-1,celLine=-1,fwT=0;
 for(var i=0;i<2;i++)clams.push({fx:[.28,.74][i],o:0,t:-9,gold:Math.random()<.2,ph:Math.random()*6});
@@ -3791,7 +3815,7 @@ function buyAsk(cat,it){var C2=CAT[cat],have=C2.c==='s'?CO.st:CO.ob,price=it[2],
   var cv=document.getElementById('wv_buyCv');preview(cat,it[0],cv);document.getElementById('wv_buyN').textContent=it[1];
   document.getElementById('wv_buyP').textContent=cur+' '+price.toLocaleString();var ok=have>=price,bt=document.getElementById('wv_buyGo');
   bt.disabled=!ok;bt.textContent=ok?'구매하고 장착':(C2.c==='s'?'별':'구슬')+'이 '+(price-have).toLocaleString()+'개 부족해요';
-  bt.onclick=function(){if(!ok)return;if(C2.c==='s')CO.st-=price;else CO.ob-=price;coSave();SHOP.own[cat+':'+it[0]]=1;if(cat==='pet')petToggle(it[0]);else SHOP.eq[cat]=it[0];shopSave();syncEQ();m.classList.remove('wv-on');shopRender();toast('⚓ '+it[1]+' 장착 완료')};
+  bt.onclick=function(){if(!ok)return;if(C2.c==='s')CO.st-=price;else CO.ob-=price;CO.buy++;coSave();SHOP.own[cat+':'+it[0]]=1;if(cat==='pet')petToggle(it[0]);else SHOP.eq[cat]=it[0];shopSave();syncEQ();m.classList.remove('wv-on');shopRender();toast('⚓ '+it[1]+' 장착 완료')};
   m.classList.add('wv-on')}
 
 /* ===== 고퀄 배·잠수함 (원점, 오른쪽이 뱃머리, 흘수선 y≈4) ===== */
@@ -3909,37 +3933,115 @@ cv.addEventListener('pointerdown',function(e){
   if(!touched){touched=true;hint.style.opacity=0}
   var near=Math.abs(p.y-sy);
   if(bottle.on&&Math.hypot(p.x-bottle.x,p.y-bottle.y)<40){openLetter();last=p;return}
+  if(GM.tg&&!GM.tg.dead&&Math.hypot(p.x-GM.tg.x,p.y-(GM.tg.y-12))<56){gmFire(p.x,p.y);last=p;return}
   var pet=null;petObjs.forEach(function(o){if(!pet&&Math.hypot(p.x-o.x,p.y-o.y)<(o.k==='whaleshark'?70:40))pet=o});
-  if(pet){var Pk=pet.k;
+  if(pet){var Pk=pet.k;CO.pt++;coSave();
     if(Pk==='turtle'||Pk==='ray'||Pk==='whaleshark'||Pk==='shark'){pet.dir*=-1;pet.sp=3}
     else if(Pk==='seahorse')pet.spin=1;
     else if(Pk==='octopus'){pet.j=1;pet.vy=-260;for(var q=0;q<5;q++)pet.ink.push({x:pet.x+(Math.random()-.5)*20,y:pet.y+(Math.random()-.5)*10,r:6,a:.55})}
     else if((Pk==='dolphin'||Pk==='orca')&&(!pet.j||pet.j===4)){pet.j=3;pet.t=0}
     for(var q=0;q<8;q++)bubbles.push(mkB(pet.x,pet.y,true));last=p;return}
   for(var ji=0;ji<jellies.length;ji++){var J=jellies[ji];if(J.vis&&Math.hypot(p.x-J.px,p.y-J.py)<34){J.vy=-190;J.vx=(J.px-p.x)*2;J.kick=1;burst(J.px,J.py,'rgba('+J.c+',',10,.6);last=p;return}}
-  for(var si3=0;si3<subs.length;si3++){var S3=subs[si3];if(Math.hypot(p.x-S3.x,p.y-S3.y)<48){S3.vx=Math.max(-460,Math.min(460,(S3.x-p.x)*9+(Math.random()-.5)*80));S3.vy=-(260+Math.random()*260)+Math.max(-200,Math.min(200,(S3.y-p.y)*4));S3.va=(Math.random()-.5)*9;for(var j=0;j<8;j++)bubbles.push(mkB(S3.x,S3.y,true));last=p;return}}
-  for(var ci2=0;ci2<clams.length;ci2++){var C=clams[ci2];if(C.vis&&Math.hypot(p.x-C.x,p.y-C.y)<40){if(C.o<.1){C.t=time;burst(C.x,C.y-10,C.gold?'rgba(255,220,120,':'rgba(255,240,250,',18,.8);for(var j=0;j<12;j++)bubbles.push(mkB(C.x+(Math.random()-.5)*20,C.y-10,true))}last=p;return}}
+  for(var si3=0;si3<subs.length;si3++){var S3=subs[si3];if(Math.hypot(p.x-S3.x,p.y-S3.y)<48){CO.sp++;coSave();S3.vx=Math.max(-460,Math.min(460,(S3.x-p.x)*9+(Math.random()-.5)*80));S3.vy=-(260+Math.random()*260)+Math.max(-200,Math.min(200,(S3.y-p.y)*4));S3.va=(Math.random()-.5)*9;for(var j=0;j<8;j++)bubbles.push(mkB(S3.x,S3.y,true));last=p;return}}
+  for(var ci2=0;ci2<clams.length;ci2++){var C=clams[ci2];if(C.vis&&Math.hypot(p.x-C.x,p.y-C.y)<40){if(C.o<.1){C.t=time;CO.cl++;coSave();burst(C.x,C.y-10,C.gold?'rgba(255,220,120,':'rgba(255,240,250,',18,.8);for(var j=0;j<12;j++)bubbles.push(mkB(C.x+(Math.random()-.5)*20,C.y-10,true))}last=p;return}}
   if(p.y>sy){ // 물 속: 아래서 위로 밀어 올리기 + 거품
+    CO.wt++;if(CO.wt%10===0)coSave();
     poke(p.x,-(420+Math.min(420,(p.y-sy)*.8)),70);
     for(var j=0;j<10;j++)bubbles.push(mkB(p.x+(Math.random()-.5)*30,p.y+(Math.random()-.5)*20,true));
     rings.push({x:p.x,y:p.y,r:4,a:.6});
   }else{ // 물 위: 떨어지는 물방울처럼 내리찍기
-    poke(p.x,620,60);splash(p.x,sy,14,220+Math.min(180,near*.4));
+    GM.pend={x:p.x,y:p.y,t:p.t,sy:sy,near:near};GM.vx=0;GM.vy=0;
   }
   ptr={x:p.x,y:p.y,t:performance.now()};
-  boats.forEach(function(boat){if(Math.hypot(p.x-boat.x,p.y-boat.y)<70){boat.vy=-(520+Math.random()*260);boat.vx=Math.max(-280,Math.min(280,(boat.x-p.x)*7+(Math.random()-.5)*120));boat.va=(Math.random()-.5)*12;boat.air=1;splash(boat.x,surf(boat.x,time,curBase),8,170)}});
+  boats.forEach(function(boat){if(Math.hypot(p.x-boat.x,p.y-boat.y)<70){GM.pend=null;CO.fl++;coSave();boat.vy=-(520+Math.random()*260);boat.vx=Math.max(-280,Math.min(280,(boat.x-p.x)*7+(Math.random()-.5)*120));boat.va=(Math.random()-.5)*12;boat.air=1;splash(boat.x,surf(boat.x,time,curBase),8,170)}});
   last=p;cv.setPointerCapture(e.pointerId);
 });
 cv.addEventListener('pointermove',function(e){
   if(!last)return;var p=pos(e),dt=Math.max(8,p.t-last.t),vx=(p.x-last.x)/dt*1000,vy=(p.y-last.y)/dt*1000;
-  var sy=surf(p.x,time,curBase);
+  var sy=surf(p.x,time,curBase);GM.vx=GM.vx*.3+vx*.7;GM.vy=GM.vy*.3+vy*.7;
   if(Math.abs(p.y-sy)<120||p.y>sy){poke(p.x,Math.max(-500,Math.min(500,vy*.35))+Math.abs(vx)*.05,70);
     if(Math.abs(vx)>900&&Math.abs(p.y-sy)<60&&Math.random()<.5)splash(p.x,sy,3,180)}
   boats.forEach(function(boat){if(Math.hypot(p.x-boat.x,p.y-boat.y)<45){boat.vx=Math.max(-700,Math.min(700,vx*.6));boat.vy=Math.min(boat.vy,Math.max(-900,vy*.6)-200);boat.va=vx/120;boat.air=1}});
   subs.forEach(function(S4){if(Math.hypot(p.x-S4.x,p.y-S4.y)<42){S4.vx=Math.max(-650,Math.min(650,vx*.7));S4.vy=Math.max(-650,Math.min(650,vy*.7));S4.va=vx/150}});
   ptr={x:p.x,y:p.y,t:performance.now()};last=p;
 });
-['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){last=null})});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(e){if(n==='pointerup')gmUp(pos(e));else GM.pend=null;last=null})});
+/* ==== 물수제비 · 표적 사격 ==== */
+var GM={pend:null,vx:0,vy:0,stones:[],shells:[],tg:null,tgT:20+Math.random()*15,cnt:null,msg:null,cool:0,booms:[],debris:[]};
+
+function gmDay(){var d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(CO.dk!==k){CO.dk=k;CO.ds=0;CO.dt=0;coSave()}return k}
+function gmGoal(){var k=gmDay();return 4+((k*2654435761)>>>0)%5}
+function gmUp(p){var P=GM.pend;GM.pend=null;if(!P)return;
+ var sy=surf(p.x,time,curBase),ax=Math.abs(GM.vx),dur=p.t-P.t,mv=Math.hypot(p.x-P.x,p.y-P.y);
+ if(ax>650&&Math.abs(GM.vy)<ax*.75&&p.y>sy-170&&p.y<sy+20&&mv>40){var ox=GM.vx>0?Math.min(P.x,W*.45):Math.max(P.x,W*.55),oy=Math.min((P.y+p.y)/2,surf(ox,time,curBase)-10);gmThrow(ox,Math.max(oy,surf(ox,time,curBase)-120),GM.vx,GM.vy);return}
+ if(mv<14&&dur<400){if(GM.tg&&!GM.tg.dead){gmFire(P.x,P.y);return}CO.wt++;if(CO.wt%10===0)coSave();poke(P.x,620,60);splash(P.x,P.sy,14,220+Math.min(180,P.near*.4))}}
+function gmThrow(x,y,vx,vy){var s=vx>0?1:-1,ax=Math.abs(vx),q=Math.max(0,1-Math.max(0,vy)/ax*1.4);
+ GM.stones.push({x:x,y:y,vx:s*Math.max(160,Math.min(330,ax*.2)),vy:Math.max(20,Math.min(300,vy*.2+30)),q:q,n:0,a:0,st:0,sink:0});GM.cnt={n:0,t:0,done:0}}
+function gmSkipEnd(S0){S0.st=1;CO.skt+=S0.n||0;var n=S0.n,best=CO.sk,g=gmGoal(),ok=n>=g;GM.cnt={n:n,t:0,done:1,best:n>best&&n>=2,ok:ok};
+ if(n>best){CO.sk=n;coSave()}
+ if(ok)CO.gl++;if(ok&&CO.ds<5){CO.ds++;coSave();gain('st');toast('목표 달성 · ★+1 (오늘 '+CO.ds+'/5)')}
+ else if(ok)toast('목표 달성 · 오늘 별은 다 받았어요')
+ else if(n>best&&n>=2)toast('물수제비 신기록 '+n+'번')}
+function gmBoat(){if(!boats.length)return null;var b=boats[0];boats.forEach(function(x){if(x.sc>b.sc)b=x});return b}
+function gmFire(tx,ty){if(GM.cool>0)return;var b=gmBoat();if(!b)return;GM.cool=.45;
+ var x0=b.x+(tx>b.x?14:-14),y0=b.y-16,T=.5+Math.hypot(tx-x0,ty-y0)/1500,g=900,TG=GM.tg;if(TG&&!TG.dead&&Math.hypot(tx-TG.x,ty-(TG.y-10))<56){var hA=60+Math.abs(tx-x0)*.25;GM.shells.push({aim:1,x0:x0,y0:y0,u:0,T:T,hA:hA,x:x0,y:y0,tr:[]});b.vx+=(TG.x>b.x?-1:1)*90;poke(b.x,160,40);for(var i=0;i<10;i++)sparks.push({x:x0,y:y0,vx:(TG.x>b.x?1:-1)*(80+Math.random()*160),vy:-30-Math.random()*80,l:.45,c:'rgba(255,200,110,',g:40});return}
+ GM.shells.push({x:x0,y:y0,vx:(tx-x0)/T,vy:(ty-y0)/T-.5*g*T,g:g,tr:[]});
+ b.vx+=(tx>b.x?-1:1)*90;b.va+=(tx>b.x?-1:1)*1.2;poke(b.x,160,40);
+ for(var i=0;i<10;i++)sparks.push({x:x0,y:y0,vx:(tx>b.x?1:-1)*(80+Math.random()*160),vy:-30-Math.random()*80,l:.45,c:'rgba(255,200,110,',g:40});
+ for(var i=0;i<4;i++)mists.push({x:x0,y:y0,r:5+Math.random()*5,a:.5,vy:-15-Math.random()*20})}
+function gmCol(x,y,big){var n=big?34:18;for(var j=0;j<n;j++){var a=-Math.PI/2+(Math.random()-.5)*(big?.55:.7),s=(big?520:380)*(.55+Math.random()*.6);drops.push({x:x+(Math.random()-.5)*10,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:1+Math.random()*3.2,life:1})}
+ for(var m=0;m<(big?6:3);m++)mists.push({x:x+(Math.random()-.5)*20,y:y-10-Math.random()*30,r:8+Math.random()*10,a:.4,vy:-40-Math.random()*50});poke(x,big?900:520,big?60:45);rings.push({x:x,y:y,r:6,a:.6})}
+function gmSpawn(){var d=Math.random()<.5?1:-1;GM.tg={x:d>0?-40:W+40,dir:d,sp:26+Math.random()*16,ph:Math.random()*6,a:0,dead:0,sinkY:0,t:0}}
+function gmStep(dt,real){
+ if(GM.cool>0)GM.cool-=dt;
+ /* 표적 등장: 물 위 공간이 있을 때만 */
+ var room=curBase-TOP>130;
+ if(!GM.tg&&room&&real<100){GM.tgT-=dt;if(GM.tgT<=0){GM.tgT=30+Math.random()*25;gmSpawn()}}
+ var T=GM.tg;
+ if(T){T.t+=dt;var sy=surf(T.x,time,curBase),y1=surf(T.x-10,time,curBase),y2=surf(T.x+10,time,curBase);
+  if(!T.dead){T.x+=T.dir*T.sp*dt;T.y=sy-4+Math.sin(time*2+T.ph)*1.5;T.a+=((Math.atan2(y2-y1,20))-T.a)*.15;if((T.dir>0&&T.x>W+50)||(T.dir<0&&T.x<-50)||!room)GM.tg=null}
+  else{T.sinkY+=40*dt;T.a+=T.dir*1.4*dt;T.y=sy-4+T.sinkY;if(T.sinkY>70)GM.tg=null}
+  if(GM.tg){cx.save();cx.translate(T.x,T.y);cx.rotate(T.a);if(T.dead)cx.globalAlpha=Math.max(0,1-T.sinkY/70);
+   // 표적 부표: 원통 + 빨강/흰 띠 + 깃발
+   cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(0,6,15,3.5,0,0,7);cx.fill();
+   var bg=cx.createLinearGradient(-12,0,12,0);bg.addColorStop(0,'#c93a2c');bg.addColorStop(.45,'#ff6a4d');bg.addColorStop(1,'#a52a20');
+   cx.fillStyle=bg;cx.beginPath();cx.moveTo(-12,4);cx.lineTo(-10,-18);cx.lineTo(10,-18);cx.lineTo(12,4);cx.closePath();cx.fill();
+   cx.fillStyle='#f4f4f0';cx.fillRect(-11.2,-11,22.4,5);
+   cx.fillStyle='rgba(255,255,255,.25)';cx.fillRect(-7,-18,3,22);
+   cx.strokeStyle='#3a3a3a';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(0,-18);cx.lineTo(0,-34);cx.stroke();
+   cx.fillStyle='#ffcc2e';cx.beginPath();cx.moveTo(0,-34);cx.lineTo(12,-30);cx.lineTo(0,-26);cx.closePath();cx.fill();
+   cx.restore()}}
+ /* 포탄 */
+ for(var i=GM.shells.length-1;i>=0;i--){var s=GM.shells[i],px0=s.x,py0=s.y;if(s.aim){var TA=GM.tg;if(!TA||TA.dead){s.aim=0;s.vx=(s.x-(s.lx||s.x))/dt||0;s.vy=(s.y-(s.ly||s.y))/dt||0;s.g=900}else{s.lx=s.x;s.ly=s.y;s.u=Math.min(1,s.u+dt/s.T);var U=s.u;s.x=s.x0+(TA.x-s.x0)*U;s.y=s.y0+(TA.y-10-s.y0)*U-s.hA*4*U*(1-U);if(U>=1){px0=s.x;py0=s.y}}}else{s.vy+=s.g*dt;s.x+=s.vx*dt;s.y+=s.vy*dt}s.tr.push([s.x,s.y]);if(s.tr.length>7)s.tr.shift();
+  var T2=GM.tg,hd=9e9;if(T2&&!T2.dead){var sx=s.x-px0,sy2=s.y-py0,L2=sx*sx+sy2*sy2||1,u=Math.max(0,Math.min(1,((T2.x-px0)*sx+(T2.y-10-py0)*sy2)/L2));hd=Math.hypot(px0+sx*u-T2.x,py0+sy2*u-(T2.y-10))}if(T2&&!T2.dead&&hd<22){T2.dead=1;CO.hit++;CO.hs++;if(CO.hs>CO.hsm)CO.hsm=CO.hs;gmDay();if(CO.dt<10){CO.dt++;coSave();gain('st');toast('명중! ★+1 (오늘 '+CO.dt+'/10)')}else{coSave();toast('명중! 오늘 별은 다 받았어요')}
+   for(var j=0;j<40;j++){var a=Math.random()*6.283,v=80+Math.random()*260;sparks.push({x:T2.x,y:T2.y-10,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:.9,c:j%3?'rgba(255,170,60,':'rgba(255,240,180,',g:260})}
+   for(var j=0;j<7;j++)GM.debris.push({x:T2.x,y:T2.y-10,vx:(Math.random()-.5)*300,vy:-200-Math.random()*240,a:0,va:(Math.random()-.5)*14,c:j%2?'#d8463a':'#eeeeea',w:3+Math.random()*4});
+   GM.booms.push({x:T2.x,y:T2.y-10,t:0});gmCol(T2.x,surf(T2.x,time,curBase),1);GM.shells.splice(i,1);continue}
+  var ss=surf(s.x,time,curBase);if(!s.aim&&s.vy>0&&s.y>=ss){gmCol(s.x,ss,0);CO.hs=0;coSave();GM.shells.splice(i,1);continue}
+  if(s.x<-40||s.x>W+40||s.y>H){GM.shells.splice(i,1);continue}
+  cx.strokeStyle=LIGHT?'rgba(80,90,100,.35)':'rgba(220,230,240,.3)';cx.lineWidth=2;cx.lineCap='round';cx.beginPath();s.tr.forEach(function(q,k){k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.stroke();
+  cx.fillStyle=LIGHT?'#3b4148':'#e8edf2';cx.beginPath();cx.arc(s.x,s.y,2.6,0,7);cx.fill()}
+ for(var i=GM.booms.length-1;i>=0;i--){var B=GM.booms[i];B.t+=dt;if(B.t>.45){GM.booms.splice(i,1);continue}var r=10+B.t*90,a=1-B.t/.45;
+  var bg2=cx.createRadialGradient(B.x,B.y,0,B.x,B.y,r);bg2.addColorStop(0,'rgba(255,250,220,'+a+')');bg2.addColorStop(.4,'rgba(255,170,60,'+a*.8+')');bg2.addColorStop(1,'rgba(255,120,40,0)');cx.fillStyle=bg2;cx.beginPath();cx.arc(B.x,B.y,r,0,7);cx.fill()}
+ for(var i=GM.debris.length-1;i>=0;i--){var D=GM.debris[i];D.vy+=900*dt;D.x+=D.vx*dt;D.y+=D.vy*dt;D.a+=D.va*dt;if(D.y>surf(D.x,time,curBase)&&D.vy>0){splash(D.x,surf(D.x,time,curBase),3,90);GM.debris.splice(i,1);continue}
+  cx.save();cx.translate(D.x,D.y);cx.rotate(D.a);cx.fillStyle=D.c;cx.fillRect(-D.w/2,-1.5,D.w,3);cx.restore()}
+ /* 물수제비 돌 */
+ for(var i=GM.stones.length-1;i>=0;i--){var S0=GM.stones[i];
+  if(S0.sink){S0.y+=55*dt;S0.x+=S0.vx*.1*dt;S0.sink-=dt;if(Math.random()<dt*6)bubbles.push(mkB(S0.x,S0.y,false));if(S0.sink<=0){GM.stones.splice(i,1);continue}}
+  else{S0.vy+=1100*dt;S0.x+=S0.vx*dt;S0.y+=S0.vy*dt;S0.a+=S0.vx*.04*dt;var ss=surf(S0.x,time,curBase);
+   if(S0.vy>0&&S0.y>=ss-2){var ax=Math.abs(S0.vx),ang=Math.atan2(S0.vy,ax);
+    if(ax>120&&ang<.82){S0.n++;GM.cnt={n:S0.n,t:0,done:0};S0.y=ss-2;S0.vy=-(S0.vy*.4+ax*.22)*(.84+.16*S0.q);S0.vx*=.9;
+     poke(S0.x,140,26);rings.push({x:S0.x,y:ss,r:3,a:.55});for(var j=0;j<5;j++){var a2=-Math.PI/2+(S0.vx>0?.5:-.5)+(Math.random()-.5)*.6,s2=90+Math.random()*110;drops.push({x:S0.x,y:ss,vx:Math.cos(a2)*s2,vy:Math.sin(a2)*s2,r:.8+Math.random()*1.6,life:1})}}
+    else{splash(S0.x,ss,9,170);poke(S0.x,320,30);S0.sink=1.6;S0.y=ss+4;gmSkipEnd(S0)}}
+   if(!S0.sink&&(S0.x<-20||S0.x>W+20)){/* 화면 밖: 남은 물수제비를 계산 */var vx=Math.abs(S0.vx),vy=Math.abs(S0.vy);for(var k=0;k<20;k++){var ang2=Math.atan2(vy,vx);if(vx>120&&ang2<.82){S0.n++;vy=(vy*.4+vx*.22)*(.84+.16*S0.q);vx*=.9}else break}gmSkipEnd(S0);GM.stones.splice(i,1);continue}}
+  cx.save();cx.translate(S0.x,S0.y);cx.rotate(S0.a);var sg=cx.createLinearGradient(0,-4,0,4);sg.addColorStop(0,LIGHT?'#9aa3a8':'#b9c2c7');sg.addColorStop(1,LIGHT?'#5c6469':'#7d868b');cx.fillStyle=sg;cx.beginPath();cx.ellipse(0,0,6.5,3.6,0,0,7);cx.fill();cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.ellipse(-1.5,-1.4,3,1,0,0,7);cx.fill();cx.restore()}
+ /* 횟수 표시 */
+ var C=GM.cnt;if(C){C.t+=dt;var life=C.done?2.4:3,al=Math.max(0,Math.min(1,(life-C.t)/.6));if(C.t>life)GM.cnt=null;else if(C.n>0||C.done){
+  var cy=Math.max(TOP+70,Math.min(curBase-60,TOP+140)),pop=1+Math.max(0,.25-C.t)*1.2;cx.save();cx.textAlign='center';cx.globalAlpha=al;cx.translate(W/2,cy);cx.scale(pop,pop);
+  cx.font='900 44px -apple-system,"Noto Sans CJK KR",sans-serif';cx.fillStyle=ink(.92,false);cx.fillText(C.n+'번',0,0);
+  cx.font='700 13px -apple-system,"Noto Sans CJK KR",sans-serif';cx.fillStyle=ink(.6,false);cx.fillText(C.done?(C.ok?'목표 달성':C.best?'신기록':'오늘 목표 '+gmGoal()+'번'):'목표 '+gmGoal()+'번',0,22)
+  cx.restore()}}
+}
 function mkB(x,y,burst){return {x:x,y:y,r:burst?1.5+Math.random()*3.5:1+Math.random()*2.6,sp:burst?90+Math.random()*120:22+Math.random()*45,ph:Math.random()*6,a:.12+Math.random()*.3}}
 // 렌더
 var pcEl=document.getElementById('wv_pc'),pi=document.getElementById('wv_pi'),pdE=document.getElementById('wv_pd'),ps=document.getElementById('wv_ps');
@@ -4171,6 +4273,7 @@ function frame(now){if(!alive)return;
       cx.fillStyle='rgba(255,255,255,.18)';cx.beginPath();cx.moveTo(100,8);cx.bezierCurveTo(60,26,10,28,-30,18);cx.bezierCurveTo(10,20,60,16,100,8);cx.fill();
       cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(78,-6,2.4,0,7);cx.fill();cx.restore()}}
   for(var qi=spout.length-1;qi>=0;qi--){var P2=spout[qi];P2.vy+=700*dt;P2.x+=P2.vx*dt;P2.y+=P2.vy*dt;P2.l-=dt*.7;if(P2.l<=0||(P2.vy>0&&P2.y>surf(P2.x,time,curBase))){spout.splice(qi,1);continue}cx.fillStyle='rgba(225,255,250,'+P2.l*.9+')';cx.beginPath();cx.arc(P2.x,P2.y,2.2,0,7);cx.fill()}
+  gmStep(dt,real);
   // 진급 라인
   cx.textAlign='right';
   var LYS=MS.map(function(m){var p=pct(m[2]),y=Math.max(yOf(p),TOP);return {y:y,ly:p>=100?y+30:y-26}});
@@ -4242,7 +4345,7 @@ function makeLetter(){var t=lDay(new Date()),tm=new Date(t.getFullYear(),t.getMo
 function showLetter(Lt){document.getElementById('wv_lpaper').classList.toggle('wv-sp',!!Lt.sp);document.getElementById('wv_lt1').textContent=Lt.title;document.getElementById('wv_lem').textContent=Lt.e;document.getElementById('wv_lt2').innerHTML=Lt.m;
   document.getElementById('wv_lt3').innerHTML=[Lt.s,Lt.c].filter(Boolean).join('<br>');document.getElementById('wv_lt4').textContent=Lt.foot;document.getElementById('wv_letter').classList.add('wv-on')}
 function envUp(){var e=document.getElementById('wv_env');if(!e)return;var t=new Date().toISOString().slice(0,10),L=WVS.letter;e.style.display=(L&&L.day===lDay(new Date()).toISOString().slice(0,10))?'grid':'none'}
-function openLetter(){bottle.on=false;burst(bottle.x,bottle.y,'rgba(255,245,200,',24,1);WV.bottle=dayKey();wvSave();if(DEMO.ev==='letter')DEMO.ev=null;
+function openLetter(){bottle.on=false;CO.let++;coSave();burst(bottle.x,bottle.y,'rgba(255,245,200,',24,1);WV.bottle=dayKey();wvSave();if(DEMO.ev==='letter')DEMO.ev=null;
   var Lt=makeLetter();WVS.letter=Lt;lsSave();showLetter(Lt);envUp()}
 document.getElementById('wv_ltc').onclick=function(){document.getElementById('wv_letter').classList.remove('wv-on')};
 document.getElementById('wv_env').onclick=function(){if(WVS.letter)showLetter(WVS.letter)};
@@ -4250,10 +4353,86 @@ function celebrate(t,line){var c=document.getElementById('wv_cel');c.textContent
   for(var i=0;i<90;i++)confetti.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vy:40+Math.random()*80,ph:Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*8,c:['#ffd24a','#7ff3dc','#ff8fb5','#9cc8ff','#fff'][Math.random()*5|0]});
   setTimeout(function(){c.classList.remove('wv-on')},4200)}
 (function(){var tk=new Date();MS.forEach(function(m,i){var d=m[2];if(d.getFullYear()===tk.getFullYear()&&d.getMonth()===tk.getMonth()&&d.getDate()===tk.getDate())setTimeout(function(){celebrate(i===3?'🎉 소집해제를 축하합니다!':'🎉 '+m[0]+' 진급을 축하해요!',i)},2000)})})();
+
+function hlpRender(){var r=DEMO.p!=null?DEMO.p:pct(Date.now()),sub=r>=pct(MS[2][2]),cl=r>=pct(MS[1][2]);gmDay();
+ var L=[['⛵','배 튕기기','배를 누르거나 밀면 튀어 올라요. 하늘의 별을 맞히면 <em>★</em>을 받아요.',1],
+ ['💧','물 만지기','물속을 누르면 물이 솟고, 물 위를 누르면 물방울이 떨어져요.',1],
+ ['🪨','물수제비','수면 바로 위를 옆으로 빠르게 그어요. 오늘 목표 <em>'+gmGoal()+'번</em> 이상이면 <em>★1</em> · 오늘 '+CO.ds+'/5',1],
+ ['🎯','표적 사격','가끔 떠내려오는 표적을 탭하면 배가 쏴요. 명중하면 <em>★1</em> · 오늘 '+CO.dt+'/10',1],
+ ['🌠','유성우','별을 5개 모을 때마다 유성우가 내려요.',1],
+ ['🫧','잠수함','병장부터 물속에 잠수함이 생겨요. 밀어서 물빛 구슬을 맞히면 <em class="orb">●</em>을 받아요. 구슬 5개마다 고래가 지나가요.'+'',sub],
+ ['🐚','조개','상병부터 바닥에 조개가 생겨요. 누르면 열려요.'+'',cl],
+ ['✉️','편지','하루 한 번 병이 떠내려와요. 누르면 열리고, 위의 ✉️로 다시 볼 수 있어요.',1],
+ ['⚓','정비창','모은 <em>★</em>와 <em class="orb">●</em>로 배, 도색, 깃발, 물살, 잠수함, 바다 생물을 바꿀 수 있어요.',1],
+ ['🎖️','훈장','표적 명중, 물수제비, 편지 같은 기록이 쌓이면 훈장을 받아요. 정비창의 훈장 탭에서 볼 수 있어요. 쉬운 것부터 복무 내내 걸리는 것, 숨겨진 것까지 있어요.',1]];
+ document.getElementById('wv_hlpL').innerHTML=L.map(function(x){return '<div class="hlpi'+(x[3]?'':' off')+'"><i>'+x[0]+'</i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join('')}
+function hlpOpen(){hlpRender();document.getElementById('wv_hlp').classList.add('wv-on')}
+function hlpClose(){document.getElementById('wv_hlp').classList.remove('wv-on')}
+document.getElementById('wv_hlpB').onclick=hlpOpen;document.getElementById('wv_hlpX').onclick=hlpClose;document.getElementById('wv_hlpDim').onclick=hlpClose;
+
+/* ==== 훈장 ==== */
+function mdReal(){return DEMO.p!=null?DEMO.p:pct(Date.now())}
+function mdLeft(){var T=(END-START)/864e5;return Math.ceil((100-mdReal())/100*T)}
+function mdOwn(cat){var n=0,a=CAT[cat].it;a.forEach(function(it){if(owned(cat,it[0],it[2]))n++});return [n,a.length]}
+function mdOwnAll(){var n=0,t=0;TABS.forEach(function(c){if(c==='medal')return;var r=mdOwn(c);n+=r[0];t+=r[1]});return [n,t]}
+/* [id, 이름, 아이콘, 설명, 값함수, [동,은,금] 또는 null(한 번), 리본색, 분류, 숨김] */
+var MD=[
+ ['r1','일병 진급','🎖️','일병이 되면',function(){return mdReal()>=pct(MS[0][2])?1:0},null,['#3b4a3b','#c9b77a','#3b4a3b'],'복무'],
+ ['r2','상병 진급','🎖️','상병이 되면',function(){return mdReal()>=pct(MS[1][2])?1:0},null,['#3b4a3b','#d9c38a','#3b4a3b'],'복무'],
+ ['r3','병장 진급','🎖️','병장이 되면',function(){return mdReal()>=pct(MS[2][2])?1:0},null,['#3b4a3b','#f0d27a','#3b4a3b'],'복무'],
+ ['p25','4분의 1','◔','복무율 25%',function(){return mdReal()>=25?1:0},null,['#2e3f55','#9fb6d0','#2e3f55'],'복무'],
+ ['p50','반환점','◑','복무율 50%',function(){return mdReal()>=50?1:0},null,['#2e3f55','#b8cde4','#2e3f55'],'복무'],
+ ['p75','4분의 3','◕','복무율 75%',function(){return mdReal()>=75?1:0},null,['#2e3f55','#d4e4f5','#2e3f55'],'복무'],
+ ['d100','D-100','💯','소집해제 100일 전',function(){return mdLeft()<=100?1:0},null,['#5a2a2a','#f3d3a0','#5a2a2a'],'복무'],
+ ['d30','D-30','⏳','소집해제 30일 전',function(){return mdLeft()<=30?1:0},null,['#5a2a2a','#ffd166','#5a2a2a'],'복무'],
+ ['done','소집해제','🏁','복무를 마치면',function(){return mdReal()>=100?1:0},null,['#1c1c1c','#ffd166','#c9302c'],'복무'],
+ ['days','개근','🪖','물 화면에 들어온 날',function(){return CO.days},[7,50,150],['#3d3d3d','#c9302c','#3d3d3d'],'꾸준함'],
+ ['cdm','연속 근무','🔥','며칠 연속으로 들어오기',function(){return CO.cdm},[5,14,45],['#4a2410','#ff8a3d','#4a2410'],'꾸준함'],
+ ['let','편지','✉️','읽은 편지',function(){return CO.let},[5,30,100],['#6b4a2b','#f3e3c3','#6b4a2b'],'꾸준함'],
+ ['gl','꾸준함','🔁','물수제비 목표 달성',function(){return CO.gl},[3,20,80],['#7a2f2f','#f0d27a','#7a2f2f'],'꾸준함'],
+ ['hit','명사수','🎯','표적 명중',function(){return CO.hit},[10,50,200],['#2f5d3a','#e8e2c8','#2f5d3a'],'사격'],
+ ['hsm','백발백중','🔫','빗나가지 않고 연속 명중',function(){return CO.hsm},[3,7,15],['#2f3d2f','#ff5a4d','#2f3d2f'],'사격'],
+ ['sk','물수제비 달인','🪨','한 번에 튄 최고 횟수',function(){return CO.sk},[5,7,9],['#2c4f7c','#f2f2f2','#2c4f7c'],'사격'],
+ ['skt','물결','〰️','물수제비 누적 횟수',function(){return CO.skt},[50,300,1500],['#2c4f7c','#9ad0ec','#2c4f7c'],'사격'],
+ ['fl','선장','⛵','배 튕기기',function(){return CO.fl},[50,300,1500],['#1f4f6b','#ffffff','#1f4f6b'],'바다'],
+ ['wt','파도','🌊','물 만지기',function(){return CO.wt},[100,700,3000],['#0f4c5c','#7ff3dc','#0f4c5c'],'바다'],
+ ['tst','별 사냥꾼','⭐','모은 별',function(){return CO.tst},[50,400,1500],['#20304f','#ffd166','#20304f'],'바다'],
+ ['met','유성우','🌠','유성우를 본 횟수',function(){return CO.met},[2,15,50],['#2a2350','#b9a7ff','#2a2350'],'바다'],
+ ['cl','진주 찾기','🐚','조개 열기 (상병부터)',function(){return CO.cl},[5,40,150],['#5a3d4a','#ffd6e6','#5a3d4a'],'바다'],
+ ['sp','잠수함장','🫧','잠수함 밀기 (병장부터)',function(){return CO.sp},[20,150,600],['#3a3a1a','#ffd84d','#3a3a1a'],'바다'],
+ ['tob','구슬 수집가','●','모은 구슬 (병장부터)',function(){return CO.tob},[20,150,500],['#123f4a','#7ff3dc','#123f4a'],'바다'],
+ ['wh','고래','🐋','고래를 본 횟수',function(){return CO.wh},[1,5,20],['#16344a','#9ad0ec','#16344a'],'바다'],
+ ['pt','바다 친구','🐢','바다 생물 쓰다듬기',function(){return CO.pt},[10,80,300],['#24503c','#9be3b5','#24503c'],'바다'],
+ ['buy','정비사','⚓','정비창 구매',function(){return CO.buy},[2,8,20],['#26453f','#7ff3dc','#26453f'],'수집'],
+ ['fleet','함대','🚢','배 종류 모두 모으기',function(){var r=mdOwn('boat');return r[0]>=r[1]?1:0},null,['#1f2f45','#c0c8d0','#1f2f45'],'수집'],
+ ['zoo','만선','🐬','바다 생물 모두 모으기',function(){var r=mdOwn('pet');return r[0]>=r[1]?1:0},null,['#0f3b4a','#7ff3dc','#0f3b4a'],'수집'],
+ ['all','정비창 완판','👑','정비창 전부 모으기',function(){var r=mdOwnAll();return r[0]>=r[1]?1:0},null,['#2a1a40','#ffd166','#2a1a40'],'수집'],
+ ['dawn','새벽 근무','🌙','새벽 3~5시에 물 화면 열기',function(){return CO.dawn},null,['#101830','#8fa8ff','#101830'],'숨김',1],
+ ['perf','완벽한 하루','💎','하루에 물수제비 5/5, 표적 10/10',function(){return CO.ds>=5&&CO.dt>=10?1:0},null,['#103040','#b9f2ff','#103040'],'숨김',1],
+ ['jack','대박','🎰','한 번에 물수제비 10번 이상',function(){return CO.sk>=10?1:0},null,['#40100f','#ffd166','#40100f'],'숨김',1]];
+var MDT=['동장','은장','금장'],MDR=[3,10,30],MDO=15,MDH=25,MDG=['복무','꾸준함','사격','바다','수집','숨김'];
+function mdTier(m){var v=+m[4]()||0;if(!m[5])return v?1:0;var t=0;m[5].forEach(function(th,i){if(v>=th)t=i+1});return t}
+var mdQ=[];function mdCheck(){MD.forEach(function(m){var t=mdTier(m),k='m_'+m[0];CO[k]=CO[k]||0;while(CO[k]<t){CO[k]++;var r=m[5]?MDR[CO[k]-1]:(m[8]?MDH:MDO);CO.st+=r;mdQ.push('🎖️ '+m[1]+(m[5]?' '+MDT[CO[k]-1]:'')+' · ★+'+r)}})}
+function mdToast(){if(!mdQ.length||(typeof alive!=='undefined'&&!alive))return;toast(mdQ.shift());setTimeout(mdToast,2700)}
+var _coS=coSave;coSave=function(){var n=mdQ.length;mdCheck();_coS();if(mdQ.length&&!n)setTimeout(mdToast,1300)};
+(function(){var d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),yk=y.getFullYear()*10000+(y.getMonth()+1)*100+y.getDate();
+ if(CO.ld!==k){CO.cd=CO.ld===yk?CO.cd+1:1;if(CO.cd>CO.cdm)CO.cdm=CO.cd;CO.ld=k;CO.days++}var h=d.getHours();if(h>=3&&h<5)CO.dawn=1;coSave()})();
+var mdIv=setInterval(function(){if(typeof alive!=='undefined'&&!alive){clearInterval(mdIv);return}if(document.visibilityState!=='hidden'){var n=mdQ.length;mdCheck();if(mdQ.length&&!n){_coS();mdToast()}}},4000);
+function mdHTML(){var got=MD.filter(function(m){return (CO['m_'+m[0]]||0)>0}).length;
+ var h='<div class="wv-pnote">받은 훈장 <b>'+got+' / '+MD.length+'</b> · 동 ★3 · 은 ★10 · 금 ★30</div>';
+ MDG.forEach(function(g){h+='<div class="mdg">'+g+'</div>';MD.forEach(function(m){if(m[7]!==g)return;var t=CO['m_'+m[0]]||0,c=m[6],one=!m[5],hid=m[8]&&!t;
+  var v=+m[4]()||0,nx=one?1:m[5][Math.min(2,t)],full=one?t>=1:t>=3,pc=full?100:Math.min(100,v/nx*100);
+  var tc=one?(t?(m[8]?'#b18cff':'#ffd166'):'#5a6670'):['#5a6670','#cd8b56','#c9d3dc','#ffd166'][t];
+  h+='<div class="md'+(t?'':' mlk')+(hid?' hid':'')+'"><div class="rb" style="background:'+(hid?'#333':'linear-gradient(90deg,'+c[0]+' 0 30%,'+c[1]+' 30% 70%,'+c[2]+' 70%)')+'"></div><div class="mc" style="--tc:'+tc+'">'+(hid?'?':m[2])+'</div><b>'+(hid?'숨겨진 훈장':m[1])+'</b><i>'+(hid?'조건 비공개':t?(one?(m[8]?'숨김':'특별'):MDT[t-1]):m[3])+'</i>'+
+   (one?'':'<div class="mp"><span style="width:'+pc+'%"></span></div><small>'+(full?'완료':v.toLocaleString()+' / '+nx.toLocaleString())+'</small>')+(one&&t&&!hid?'<small>'+m[3]+'</small>':'')+'</div>'})});
+ return h}
+TABS.push('medal');CAT.medal={t:'훈장',c:'s',it:[]};
+var _shR=shopRender;shopRender=function(){if(shopTab!=='medal')return _shR();document.getElementById('wv_shS').textContent=CO.st.toLocaleString();document.getElementById('wv_shO').textContent=CO.ob.toLocaleString();
+ document.getElementById('wv_shTabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t+'" class="'+(t===shopTab?'wv-on':'')+'">'+CAT[t].t+'</button>'}).join('');document.getElementById('wv_shGrid').innerHTML=mdHTML()};
 document.getElementById('wv_anc').onclick=shopOpen;document.getElementById('wv_shX').onclick=shopClose;document.getElementById('wv_shDim').onclick=shopClose;
 document.getElementById('wv_buyNo').onclick=function(){document.getElementById('wv_buy').classList.remove('wv-on')};
 document.getElementById('wv_shTabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;shopTab=b.dataset.t;shopRender()};
-if(!WVS.shopSeen)document.getElementById('wv_anc').classList.add('wv-pulse');if(window.WV_DEBUG){WV_DEBUG.ml=makeLetter;WV_DEBUG.ol=openLetter}envUp();applyTheme();requestAnimationFrame(frame);
+if(!WVS.shopSeen)document.getElementById('wv_anc').classList.add('wv-pulse');if(window.WV_DEBUG){WV_DEBUG.ml=makeLetter;WV_DEBUG.ol=openLetter;WV_DEBUG.gm=GM;WV_DEBUG.co=CO;WV_DEBUG.sp=gmSpawn;WV_DEBUG.fire=function(x,y){GM.cool=0;gmFire(x,y)};WV_DEBUG.end=gmSkipEnd;WV_DEBUG.goal=gmGoal;WV_DEBUG.sf=function(x){return surf(x,time,curBase)};WV_DEBUG.bt=function(){return boats.map(function(b){return [b.x|0,b.y|0]})};WV_DEBUG.bo=function(){return [bottle.on,bottle.x|0]}}envUp();applyTheme();requestAnimationFrame(frame);
 
 }
 
@@ -4394,7 +4573,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='4.3';APP_DATE='2026.12.11';
+APP_VER='4.4';APP_DATE='2026.12.11';
 
 
 
