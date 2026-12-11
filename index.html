@@ -4172,9 +4172,11 @@ function frame(now){if(!alive)return;
   for(var qi=spout.length-1;qi>=0;qi--){var P2=spout[qi];P2.vy+=700*dt;P2.x+=P2.vx*dt;P2.y+=P2.vy*dt;P2.l-=dt*.7;if(P2.l<=0||(P2.vy>0&&P2.y>surf(P2.x,time,curBase))){spout.splice(qi,1);continue}cx.fillStyle='rgba(225,255,250,'+P2.l*.9+')';cx.beginPath();cx.arc(P2.x,P2.y,2.2,0,7);cx.fill()}
   // 진급 라인
   cx.textAlign='right';
+  var LYS=MS.map(function(m){var p=pct(m[2]),y=Math.max(yOf(p),TOP);return {y:y,ly:p>=100?y+30:y-26}});
+  for(var li=LYS.length-2;li>=0;li--){for(var lj=li+1;lj<LYS.length;lj++){if(Math.abs(LYS[li].ly-LYS[lj].ly)<40){LYS[li].ly=Math.max(LYS[li].ly,LYS[lj].ly)+40;if(LYS[li].ly<LYS[li].y+30)LYS[li].ly=LYS[li].y+30}}}
   MS.forEach(function(m,ix){var p=pct(m[2]),y=Math.max(yOf(p),TOP),done=p<=real,under=y>curBase;
     cx.save();cx.setLineDash(done?[]:[5,5]);cx.strokeStyle=done?ink(under?.45:.5,under):ink(.32,under);cx.lineWidth=1.2;cx.beginPath();cx.moveTo(56,y);cx.lineTo(W,y);cx.stroke();cx.restore();
-    var ly=p>=100?y+30:y-26,lu=ly-10>surf(W-60,time,curBase);
+    var ly=LYS[ix].ly,lu=ly-10>surf(W-60,time,curBase);
     cx.font='900 18px -apple-system,"Noto Sans CJK KR",sans-serif';cx.fillStyle=done?ink(1,lu):ink(.62,lu);cx.fillText(m[0],W-22,ly);
     cx.font='600 11.5px -apple-system,"Noto Sans CJK KR",sans-serif';cx.fillStyle=done?ink(.8,lu):ink(.5,lu);cx.fillText(m[1]+' · '+(p>=100?'100':p.toFixed(1))+'%',W-22,ly+17)});
   cx.textAlign='left';
@@ -4322,7 +4324,7 @@ function tfBlock(){var p=tfPath(),b=function(k,t){return '<button type="button" 
  return h}
 function tfResult(){var p=tfPath(),c=tfCalc(),f=pd(S.endFix),e=endD();
  var h='<div class="tfres"><div class="tfk">소집해제일<span class="tfchip'+(f?' ok':'')+'">'+(f?'통지 날짜':'자동 계산')+'</span></div><div class="tfv">'+(e?fdz(e):'시작일을 입력하세요')+'</div>';
- if(c&&c.err)h+='<div class="tff">이전 복무 날짜를 넣으면 남은 기간을 계산해요.</div>';
+ if(c&&c.err)h+='<div class="tff">'+(f?'이전 복무 날짜도 넣어 주세요. 월급 계급 계산에 쓰여요.':'이전 복무 날짜를 넣으면 남은 기간을 계산해요.')+'</div>';
  else if(c)h+='<div class="tff">('+c.P+' − '+c.sv+') ÷ '+c.P+' × '+c.Q+' = '+c.r+'일</div>';
  if(p==='tr')h+='<div class="tff">병무청 통지 날짜와 다르면 아래에 넣어 주세요.</div>';
  h+='</div><label for="tfx">통지받은 소집해제일</label><input id="tfx" type="date" value="'+(S.endFix||'')+'" onchange="S.endFix=this.value;save();render()">';
@@ -4338,13 +4340,27 @@ var _stTF=settings;settings=function(){var h=_stTF(),p=tfPath(),k=h.indexOf('<di
  var k2=k+'<div class="card"><h2>복무 기간</h2>'.length;h=h.slice(0,k2)+tfBlock()+h.slice(k2);
  var a=h.indexOf('<div class="note">소집해제일(자동 계산)',k);if(a>=0){var a2=h.indexOf('</div>',a)+6;h=h.slice(0,a)+tfResult()+h.slice(a2)}
  if(p!=='sb'){h=h.replace('>복무 시작일</label>','>사회복무 소집일</label>');
-  var m=h.indexOf('<div><label for="mo">');if(m>=0){var m2=h.indexOf('</div>',m)+6;h=h.slice(0,m)+'<div><label>남은 복무</label><input type="text" readonly tabindex="-1" style="pointer-events:none;color:var(--sub)" value="'+(function(){var c=tfCalc();return c&&!c.err?c.r+'일':'-'})()+'"></div>'+h.slice(m2)}
+  var m=h.indexOf('<div><label for="mo">');if(m>=0){var m2=h.indexOf('</div>',m)+6;h=h.slice(0,m)+'<div><label>남은 복무</label><input type="text" readonly tabindex="-1" style="pointer-events:none;color:var(--sub)" value="'+(function(){var c=tfCalc(),f=pd(S.endFix),s0=pd(S.start);if(f&&s0)return (tfDays(s0,f)+1)+'일';return c&&!c.err?c.r+'일':'-'})()+'"></div>'+h.slice(m2)}
   var t=h.indexOf('<div class="trbx');if(t>=0){var t2=h.indexOf('<div class="trh trp">진급</div>',t);if(t2>t)h=h.slice(0,t)+tfTrBox()+h.slice(t2+'<div class="trh trp">진급</div>'.length)}}
  if(p==='hy'){var s=h.indexOf('<div class="card"><h2>군적금');if(s>=0){var s2=h.indexOf('<div class="card">',s+10);if(s2<0)s2=h.length;var ins='<div class="ahd"><b>현역 때 든 적금</b></div><div class="g2" style="margin-top:0">'+numIn('tfsp','납입한 원금',+S.pvSav||0,'S.pvSav=Math.max(0,+this.value||0);save();render()')+tfDate('tfsd','그 적금 만기일','pvSavEnd')+'</div><div class="note">만기일은 복무 형태가 바뀌어도 그대로예요. 해지는 은행 지점에서 해요.</div>';h=h.slice(0,s2-6)+ins+h.slice(s2-6)}}
  return h};
 var _stTF2=settings;settings=function(){var h=_stTF2();if(tfPath()==='sb')return h;var a=h.indexOf('<label class="chk" style="margin-top:12px"><input type="checkbox" '),b2=a<0?-1:h.indexOf('S.sav22',a);if(a>=0&&b2>=0&&b2-a<120){var c=h.indexOf('</label>',a);var d=h.indexOf('</div>',c);if(c>0&&d>0&&h.slice(c,c+30).indexOf('note')>=0)h=h.slice(0,a)+h.slice(d+6)}return h};
 var _rsTF=rsvCard;rsvCard=function(){if(tfTrDone()&&String(S.trainDays)==='0'){var k=S.trainDays;S.trainDays=22;try{return _rsTF()}finally{S.trainDays=k}}return _rsTF()};
 var _rnTFL=render;render=function(){_rnTFL.apply(this,arguments);try{if(tab!=='home')return;var L=document.querySelectorAll('#app .hero .track .stu');if(L.length<2)return;var a=L[L.length-2],z=L[L.length-1];if(z.textContent==='소집해제'&&a.getBoundingClientRect().right+4>z.getBoundingClientRect().left)z.textContent='해제'}catch(e){}};
+
+/* 전환자 보수 구간: 영 제62조② — (사회복무 의무복무기간 − 산출된 복무기간)을 계급별 보수 기준 기간에 합산 */
+function tfCredit(){var c=tfCalc();return c&&!c.err?Math.max(0,c.Q-c.r):0}
+function tfVStart(){var s=pd(S.start),c=tfCredit();if(!s)return null;return c?new Date(s.getFullYear(),s.getMonth(),s.getDate()-c):s}
+var _pdTF=promoD;promoD=function(k){if(S.promo[k]||!tfCredit())return _pdTF(k);var v=tfVStart();return new Date(v.getFullYear(),v.getMonth()+{'일병':2,'상병':8,'병장':14}[k],1)};
+var _apTF=autoPromo;autoPromo=function(k){if(!tfCredit())return _apTF(k);var v=tfVStart();return new Date(v.getFullYear(),v.getMonth()+{'일병':2,'상병':8,'병장':14}[k],1)};
+var _stTF3=settings;settings=function(){var h=_stTF3(),c=tfCredit();if(!c)return h;
+ h=h.replace(/ · (3|9|15)개월째 1일<\/div>/g,' · 이전 복무 환산</div>');
+ var a=h.indexOf('<div class="trh trp">진급</div>');if(a>=0){var b=h.indexOf('<div class="note">',a);if(b>0){var e=h.indexOf('</div>',b);h=h.slice(0,b)+'<div class="note">이전 복무를 '+c+'일로 환산해 월급 계급에 더했어요(병역법 시행령 제62조). 실제와 다르면 날짜만 바꾸세요.'+h.slice(e)}}
+ return h};
+var _rnTFL2=render;render=function(){_rnTFL2.apply(this,arguments);try{if(tab!=='home')return;var tr=document.querySelector('#app .hero .track');if(!tr)return;var L=tr.querySelectorAll('.stu'),D=tr.querySelectorAll('.std');if(L.length<2)return;
+ var ov=function(a,z){return a&&z&&a.getBoundingClientRect().right+6>z.getBoundingClientRect().left};var n=L.length;
+ if(ov(L[n-2],L[n-1])||ov(D[n-2],D[n-1])){L[n-1].style.visibility='hidden';if(D[n-1])D[n-1].style.visibility='hidden'}}catch(e){}};
+(function(){var P=CanvasRenderingContext2D.prototype,E=P.ellipse;if(E&&!P._elFix){P.ellipse=function(x,y,a,b,r,s0,e0,cc){return E.call(this,x,y,a>0?a:0,b>0?b:0,r,s0,e0,cc)};P._elFix=1}var A=P.arc;if(A&&!P._arFix){P.arc=function(x,y,r,s0,e0,cc){return A.call(this,x,y,r>0?r:0,s0,e0,cc)};P._arFix=1}})();
 var _dcTF=dpClearOk;dpClearOk=function(inp){return _dcTF(inp)||/S\.(endFix|pvIn|pvOut|pvSavEnd)\b/.test(inp.getAttribute('onchange')||'')};
 function tfPv(){var c=tfCalc();return c&&!c.err?c.sv:0}
 /* 홈 전체 병역 표기 제거 */
