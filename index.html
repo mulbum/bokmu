@@ -1215,6 +1215,7 @@ html.wv-lock,html.wv-lock body{overflow:hidden!important}
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 .tfseg{margin:0 0 4px}.tfone{margin-top:0}.tfres{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--soft)}.tfk{font-size:12.5px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:6px}.tfv{font-size:24px;font-weight:900;letter-spacing:-.4px;margin-top:2px;font-variant-numeric:tabular-nums}.tff{font-size:12px;color:var(--sub);margin-top:4px;font-variant-numeric:tabular-nums}.tfchip{font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;background:var(--line);color:var(--sub)}.tfchip.ok{background:rgba(22,160,95,.14);color:#16a05f}.tfw{color:var(--warn)!important}.tfdone{font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:6px}.tmi.pv>i{background:var(--sub);box-shadow:none;opacity:.55}.hero .tfpv{margin-top:-2px;font-size:12.5px}
+html main .tfreq .dpf.dpf[data-for]{box-shadow:inset 0 0 0 1.5px rgba(214,74,52,.6)!important}#tfm{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,16,12,0);transition:background .2s}#tfm.on{background:rgba(8,16,12,.42)}#tfm .tfmc{width:100%;max-width:320px;background:var(--card);color:var(--ink);border-radius:22px;padding:22px 20px 16px;box-shadow:0 20px 50px -12px rgba(0,0,0,.45);transform:scale(.94);opacity:0;transition:transform .22s cubic-bezier(.32,.72,0,1),opacity .2s}#tfm.on .tfmc{transform:none;opacity:1}#tfm b{display:block;font-size:17px;font-weight:800;letter-spacing:-.2px}#tfm p{margin:8px 0 18px;font-size:14px;line-height:1.5;color:var(--sub)}#tfm small{display:block;margin-top:8px;font-size:12.5px;opacity:.85}.tfck{margin-top:12px}.tfmb{display:flex;gap:8px}.tfmb button{flex:1;border:0;font:inherit;font-size:15px;font-weight:800;padding:12px 0;border-radius:14px;cursor:pointer}.tfmb .ghost{background:var(--tile,rgba(0,0,0,.06));color:var(--sub)}.tfmb .pri{background:#16a05f;color:#fff}
 </style>
 </head>
 <body>
@@ -3756,7 +3757,7 @@ var CAT={
  wake:{t:'물살',c:'s',it:[['foam','물보라',0],['engine','엔진 물살',30],['smoke','연막',50],['ember','불꽃',80],['neon','네온',110],['bolt','번개',150]]},
  sub:{t:'잠수함',c:'o',it:[['yellow','노랑',0],['military','군용 회색',15],['camo','위장무늬',30],['black','매트 블랙',40],['orange','탐사정',60],['stealth','스텔스',90],['chrome','크롬',150]]},
  light:{t:'불빛',c:'o',it:[['sun','햇빛',0],['white','서치라이트',10],['red','적색 전술등',20],['green','야간투시',30],['blue','청색 LED',30]]},
- pet:{t:'바다 생물',c:'s',it:[['turtle','바다거북',300],['ray','가오리',400],['dolphin','돌고래',550],['shark','상어',700],['orca','범고래',900],['whaleshark','고래상어',1200]]}};
+ pet:{t:'바다 생물',c:'s',it:[['turtle','바다거북',300],['ray','가오리',400],['dolphin','돌고래',550],['shark','상어',600],['whaleshark','고래상어',600],['orca','범고래',700]]}};
 var TABS=['boat','paint','flag','wake','sub','light','pet'];
 var SHOP={own:{},eq:{boat:'paper',paint:'base',flag:'green',wake:'foam',sub:'yellow',light:'sun',pets:[]}};
 try{var s0=WV.shop||null;if(s0){SHOP.own=s0.own||{};for(var k0 in s0.eq)SHOP.eq[k0]=s0.eq[k0];if(SHOP.eq.pet){SHOP.eq.pets=[SHOP.eq.pet];delete SHOP.eq.pet}}}catch(e){}
@@ -4302,7 +4303,7 @@ if(!WVS.shopSeen)document.getElementById('wv_anc').classList.add('wv-pulse');if(
 function tfPath(){return S.path==='hy'||S.path==='tr'?S.path:'sb'}
 function tfAddM(d,m){return new Date(d.getFullYear(),d.getMonth()+m,d.getDate())}
 function tfDays(a,b){return Math.round((b-a)/864e5)}
-function tfCalc(){var p=tfPath(),st=pd(S.start);if(p==='sb'||!st)return null;
+function tfCalc(){var p=tfPath(),st=pd(S.start);if(p==='sb'||!st)return null;if(S.pvUnknown)return {err:1,unk:1};
  var a=pd(S.pvIn),b=pd(S.pvOut),m=p==='hy'?(+S.pvBr||18):(+S.pvKind||23);if(!a||!b||b<=a)return {err:1};
  var P=tfDays(a,tfAddM(a,m)),Q=tfDays(st,tfAddM(st,21)),sv=Math.min(P,tfDays(a,b)),r=Math.floor((P-sv)/P*Q);
  return {P:P,Q:Q,sv:sv,r:r,m:m,a:a,b:b,end:new Date(st.getFullYear(),st.getMonth(),st.getDate()+r-1)}}
@@ -4318,16 +4319,17 @@ function tfDate(id,lab,key){return '<div><label for="'+id+'">'+lab+'</label><inp
 function tfSel(id,lab,key,opts,def){var v=+S[key]||def;return '<div><label for="'+id+'">'+lab+'</label><select id="'+id+'" onchange="S.'+key+'=+this.value;save();render()">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(+o[0]===v?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'}
 function tfBlock(){var p=tfPath(),b=function(k,t){return '<button type="button" class="'+(k===p?'on':'')+'" onclick="tfSet(\''+k+'\')">'+t+'</button>'};
  var h='<div class="trh" style="margin-top:0">복무 형태</div><div class="cwseg tfseg">'+b('sb','처음부터')+b('hy','현역에서')+b('tr','산업·전문연')+'</div>';
- if(p==='hy')h+='<div class="g2" style="margin-top:0">'+tfSel('tfbr','이전 군','pvBr',[[18,'육군·해병'],[20,'해군'],[21,'공군']],18)+tfDate('tfin','현역 입영일','pvIn')+'</div><div class="g2">'+tfDate('tfout','현역 전역일','pvOut')+'<div></div></div>';
- if(p==='tr'){h+=tfSel('tfk','이전 복무','pvKind',[[23,'산업기능요원 · 보충역 대상 23개월'],[34,'산업기능요원 · 현역 대상 34개월'],[36,'전문연구요원 36개월']],23).replace('<div>','<div class="tfone">')+'<div class="g2">'+tfDate('tfin','편입일','pvIn')+tfDate('tfout','편입취소일','pvOut')+'</div>';
+ var U=!!S.pvUnknown,ck='<label class="chk tfck"><input type="checkbox"'+(U?' checked':'')+' onchange="S.pvUnknown=this.checked?1:0;save();render()"> 이전 복무 날짜를 몰라요</label>';
+ if(p==='hy')h+=(U?'':'<div class="g2" style="margin-top:0">'+tfSel('tfbr','이전 군','pvBr',[[18,'육군·해병'],[20,'해군'],[21,'공군']],18)+tfDate('tfin','현역 입영일','pvIn')+'</div><div class="g2">'+tfDate('tfout','현역 전역일','pvOut')+'<div></div></div>')+ck;
+ if(p==='tr'){h+=tfSel('tfk','이전 복무','pvKind',[[23,'산업기능요원 · 보충역 대상 23개월'],[34,'산업기능요원 · 현역 대상 34개월'],[36,'전문연구요원 36개월']],23).replace('<div>','<div class="tfone">')+(U?'':'<div class="g2">'+tfDate('tfin','편입일','pvIn')+tfDate('tfout','편입취소일','pvOut')+'</div>')+ck;
   if((+S.pvKind||23)===34)h+='<div class="note tfw">현역 대상이었다면 원칙적으로 현역으로 돌아가요. 남은 기간이 6개월 미만일 때만 사회복무요원이 될 수 있어요.</div>'}
  return h}
 function tfResult(){var p=tfPath(),c=tfCalc(),f=pd(S.endFix),e=endD();
- var h='<div class="tfres"><div class="tfk">소집해제일<span class="tfchip'+(f?' ok':'')+'">'+(f?'통지 날짜':'자동 계산')+'</span></div><div class="tfv">'+(e?fdz(e):'시작일을 입력하세요')+'</div>';
- if(c&&c.err)h+='<div class="tff">'+(f?'이전 복무 날짜도 넣어 주세요. 월급 계급 계산에 쓰여요.':'이전 복무 날짜를 넣으면 남은 기간을 계산해요.')+'</div>';
- else if(c)h+='<div class="tff">('+c.P+' − '+c.sv+') ÷ '+c.P+' × '+c.Q+' = '+c.r+'일</div>';
- if(p==='tr')h+='<div class="tff">병무청 통지 날짜와 다르면 아래에 넣어 주세요.</div>';
- h+='</div><label for="tfx">통지받은 소집해제일</label><input id="tfx" type="date" value="'+(S.endFix||'')+'" onchange="S.endFix=this.value;save();render()">';
+ var h='<div class="tfres"><div class="tfk">소집해제일<span class="tfchip'+(f?' ok':'')+'">'+(f?'통지 날짜':S.pvUnknown&&p!=='sb'?'입력 필요':'자동 계산')+'</span></div><div class="tfv">'+(S.pvUnknown&&p!=='sb'&&!f?'-':e?fdz(e):'시작일을 입력하세요')+'</div>';
+ 
+ if(c&&!c.err)h+='<div class="tff">('+c.P+' − '+c.sv+') ÷ '+c.P+' × '+c.Q+' = '+c.r+'일</div>';
+ if(S.pvUnknown)h+='<div class="tff">'+(f?'소집해제일로 이전 복무를 거꾸로 계산해 월급 계급에 반영했어요.':'아래에 통지받은 소집해제일을 넣어 주세요.')+'</div>';else if(p==='tr')h+='<div class="tff">병무청 통지 날짜와 다르면 아래에 넣어 주세요.</div>';
+ h+='</div><div class="tfxw"><label for="tfx">통지받은 소집해제일</label><input id="tfx" type="date" value="'+(S.endFix||'')+'" onchange="S.endFix=this.value;save();render()"></div>';
  return h}
 function tfTrBox(){var p=tfPath();
  if(p==='hy')return '<div class="trbx trvA"><div class="trh">훈련소</div><div class="tfdone">현역 때 이수<span class="tfchip ok">다시 안 가요</span></div><div class="note trn" style="margin-bottom:0">근무표는 소집일부터 바로 시작해요.</div></div><div class="trh trp">진급</div>';
@@ -4340,7 +4342,7 @@ var _stTF=settings;settings=function(){var h=_stTF(),p=tfPath(),k=h.indexOf('<di
  var k2=k+'<div class="card"><h2>복무 기간</h2>'.length;h=h.slice(0,k2)+tfBlock()+h.slice(k2);
  var a=h.indexOf('<div class="note">소집해제일(자동 계산)',k);if(a>=0){var a2=h.indexOf('</div>',a)+6;h=h.slice(0,a)+tfResult()+h.slice(a2)}
  if(p!=='sb'){h=h.replace('>복무 시작일</label>','>사회복무 소집일</label>');
-  var m=h.indexOf('<div><label for="mo">');if(m>=0){var m2=h.indexOf('</div>',m)+6;h=h.slice(0,m)+'<div><label>남은 복무</label><input type="text" readonly tabindex="-1" style="pointer-events:none;color:var(--sub)" value="'+(function(){var c=tfCalc(),f=pd(S.endFix),s0=pd(S.start);if(f&&s0)return (tfDays(s0,f)+1)+'일';return c&&!c.err?c.r+'일':'-'})()+'"></div>'+h.slice(m2)}
+  var m=h.indexOf('<div><label for="mo">');if(m>=0){var m2=h.indexOf('</div>',m)+6;var cc=tfCalc();h=h.slice(0,m)+(cc&&!cc.err?'<div><label>남은 복무</label><input type="text" readonly tabindex="-1" style="pointer-events:none;color:var(--sub)" value="'+cc.r+'일"></div>':'<div></div>')+h.slice(m2)}
   var t=h.indexOf('<div class="trbx');if(t>=0){var t2=h.indexOf('<div class="trh trp">진급</div>',t);if(t2>t)h=h.slice(0,t)+tfTrBox()+h.slice(t2+'<div class="trh trp">진급</div>'.length)}}
  if(p==='hy'){var s=h.indexOf('<div class="card"><h2>군적금');if(s>=0){var s2=h.indexOf('<div class="card">',s+10);if(s2<0)s2=h.length;var ins='<div class="ahd"><b>현역 때 든 적금</b></div><div class="g2" style="margin-top:0">'+numIn('tfsp','납입한 원금',+S.pvSav||0,'S.pvSav=Math.max(0,+this.value||0);save();render()')+tfDate('tfsd','그 적금 만기일','pvSavEnd')+'</div><div class="note">만기일은 복무 형태가 바뀌어도 그대로예요. 해지는 은행 지점에서 해요.</div>';h=h.slice(0,s2-6)+ins+h.slice(s2-6)}}
  return h};
@@ -4349,7 +4351,7 @@ var _rsTF=rsvCard;rsvCard=function(){if(tfTrDone()&&String(S.trainDays)==='0'){v
 var _rnTFL=render;render=function(){_rnTFL.apply(this,arguments);try{if(tab!=='home')return;var L=document.querySelectorAll('#app .hero .track .stu');if(L.length<2)return;var a=L[L.length-2],z=L[L.length-1];if(z.textContent==='소집해제'&&a.getBoundingClientRect().right+4>z.getBoundingClientRect().left)z.textContent='해제'}catch(e){}};
 
 /* 전환자 보수 구간: 영 제62조② — (사회복무 의무복무기간 − 산출된 복무기간)을 계급별 보수 기준 기간에 합산 */
-function tfCredit(){var c=tfCalc();return c&&!c.err?Math.max(0,c.Q-c.r):0}
+function tfCredit(){var c=tfCalc();if(c&&!c.err)return Math.max(0,c.Q-c.r);if(c&&c.unk){var st=pd(S.start),f=pd(S.endFix);if(st&&f&&f>st){var Q=tfDays(st,tfAddM(st,21)),r=tfDays(st,f)+1;return Math.max(0,Q-r)}}return 0}
 function tfVStart(){var s=pd(S.start),c=tfCredit();if(!s)return null;return c?new Date(s.getFullYear(),s.getMonth(),s.getDate()-c):s}
 var _pdTF=promoD;promoD=function(k){if(S.promo[k]||!tfCredit())return _pdTF(k);var v=tfVStart();return new Date(v.getFullYear(),v.getMonth()+{'일병':2,'상병':8,'병장':14}[k],1)};
 var _apTF=autoPromo;autoPromo=function(k){if(!tfCredit())return _apTF(k);var v=tfVStart();return new Date(v.getFullYear(),v.getMonth()+{'일병':2,'상병':8,'병장':14}[k],1)};
@@ -4361,6 +4363,27 @@ var _rnTFL2=render;render=function(){_rnTFL2.apply(this,arguments);try{if(tab!==
  var ov=function(a,z){return a&&z&&a.getBoundingClientRect().right+6>z.getBoundingClientRect().left};var n=L.length;
  if(ov(L[n-2],L[n-1])||ov(D[n-2],D[n-1])){L[n-1].style.visibility='hidden';if(D[n-1])D[n-1].style.visibility='hidden'}}catch(e){}};
 (function(){var P=CanvasRenderingContext2D.prototype,E=P.ellipse;if(E&&!P._elFix){P.ellipse=function(x,y,a,b,r,s0,e0,cc){return E.call(this,x,y,a>0?a:0,b>0?b:0,r,s0,e0,cc)};P._elFix=1}var A=P.arc;if(A&&!P._arFix){P.arc=function(x,y,r,s0,e0,cc){return A.call(this,x,y,r>0?r:0,s0,e0,cc)};P._arFix=1}})();
+
+/* 필수 입력: 이전 복무 날짜 */
+function tfReq(){var p=tfPath();
+ if(!pd(S.start))return {t:(p==='sb'?'복무 시작일':'소집일')+'을 입력해 주세요',m:'이 날짜가 있어야 근무일과 월급을 계산할 수 있어요.',f:'s'};
+ if(p==='sb')return null;
+ if(S.pvUnknown){if(!pd(S.endFix))return {t:'소집해제일을 입력해 주세요',m:'이전 복무 날짜를 모르면 병무청에서 통지받은 소집해제일이 꼭 필요해요.',f:'tfx'};return null}
+ var a=pd(S.pvIn),b=pd(S.pvOut),hy=p==='hy';
+ if(a&&b&&b<=a)return {t:'날짜를 확인해 주세요',m:(hy?'현역 전역일':'편입취소일')+'이 '+(hy?'입영일':'편입일')+'보다 늦어야 해요.',f:'tfout'};
+ if(!a||!b)return {t:'이전 복무 날짜를 입력해 주세요',m:(hy?'현역 입영일과 전역일':'편입일과 편입취소일')+'이 있어야 소집해제일과 월급 계급을 계산할 수 있어요.',s:'모르면 ‘이전 복무 날짜를 몰라요’를 체크하고 소집해제일만 넣어도 돼요.',f:a?'tfout':'tfin'};
+ return null}
+function tfMissing(){return !!tfReq()}
+function tfAlert(){if(document.getElementById('tfm'))return;var r=tfReq();if(!r)return;
+ var d=document.createElement('div');d.id='tfm';d.innerHTML='<div class="tfmc" role="alertdialog" aria-modal="true"><b>'+r.t+'</b><p>'+r.m+(r.s?'<small>'+r.s+'</small>':'')+'</p><div class="tfmb"><button type="button" class="ghost" onclick="tfmClose(0)">닫기</button><button type="button" class="pri" onclick="tfmClose(1)">입력하기</button></div></div>';
+ document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')})}
+function tfmClose(go){var d=document.getElementById('tfm');if(d){d.classList.remove('on');setTimeout(function(){d.remove()},200)}
+ if(go){var r=tfReq();if(tab!=='settings'){tab='settings';render()}setTimeout(function(){var id=r&&r.f==='s'?'s0':(r&&r.f)||'tfin',e=document.getElementById(id)||document.querySelector('[data-for="'+id+'"]');if(e&&e.style.display==='none'&&e.nextElementSibling)e=e.nextElementSibling;if(e){var c=e.closest('.card');if(c&&c.classList.contains('closed'))c.classList.remove('closed');e.scrollIntoView({block:'center',behavior:'smooth'})}},80)}}
+var _tfPrevTab=null,_tfBoot=0;var _rnTFM=render;render=function(){var from=_tfPrevTab;_rnTFM.apply(this,arguments);_tfPrevTab=tab;
+ try{var r=tfReq();if(r){if(tab==='settings'){var k={tfin:'pvIn',tfout:'pvOut',tfx:'endFix',s0:'start'};Object.keys(k).forEach(function(id){var e=document.getElementById(id);if(!e)return;var w=e.closest('div');if(w&&(!S[k[id]]||id===r.f))w.classList.add('tfreq')})}
+  if(from&&from!==tab&&tab!=='settings')tfAlert();
+  else if(!_tfBoot&&tab!=='settings'&&tfPath()!=='sb'){_tfBoot=1;setTimeout(tfAlert,700)}}
+  _tfBoot=1}catch(e){}};
 var _dcTF=dpClearOk;dpClearOk=function(inp){return _dcTF(inp)||/S\.(endFix|pvIn|pvOut|pvSavEnd)\b/.test(inp.getAttribute('onchange')||'')};
 function tfPv(){var c=tfCalc();return c&&!c.err?c.sv:0}
 /* 홈 전체 병역 표기 제거 */
