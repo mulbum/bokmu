@@ -1207,6 +1207,7 @@ html .hero .fill::after{width:9px!important;height:9px!important;margin-top:-4.5
 #wvOv .hlpi em{font-style:normal;font-weight:800;color:#ffd166}
 #wvOv .hlpi em.orb{color:#7ff3dc}
 #wvOv .hlpi.off{opacity:.45}
+#wvOv .hlpi small{display:block;margin-top:5px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
 #wvOv .md{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);border-radius:14px;padding:0 6px 9px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center}
 #wvOv .md .rb{width:26px;height:22px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);margin-top:0}
 #wvOv .md .mc{width:44px;height:44px;margin-top:-6px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 45%),var(--tc);box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.35)}
@@ -3533,7 +3534,7 @@ var clouds=[];for(var i=0;i<5;i++)clouds.push({x:Math.random(),y:.08+Math.random
 function applyTheme(){ov.classList.toggle('wv-lt',LIGHT);var t=document.getElementById('wv_tg');if(t)t.textContent=LIGHT?'☾':'☀︎'}
 var DEMO={p:null,ev:null};
 var jellies=[],subs=[],orbs=[],meteors=[],metT=0,whale=null,spout=[];
-var CO={st:0,ob:0,cs:0,co:0,sk:0,hit:0,dk:0,ds:0,dt:0,tst:0,tob:0,met:0,wh:0,let:0,days:0,ld:0,buy:0,fl:0,gl:0,wt:0,sp:0,cl:0,pt:0,skt:0,hs:0,hsm:0,cd:0,cdm:0,dawn:0,mdv:0};var c0=WV.co||{};for(var kk in CO)CO[kk]=+c0[kk]||0;
+var CO={st:0,ob:0,cs:0,co:0,sk:0,hit:0,dk:0,ds:0,dt:0,dsk:0,dob:0,tst:0,tob:0,met:0,wh:0,let:0,days:0,ld:0,buy:0,fl:0,gl:0,wt:0,sp:0,cl:0,pt:0,skt:0,hs:0,hsm:0,cd:0,cdm:0,dawn:0,mdv:0};var c0=WV.co||{};for(var kk in CO)CO[kk]=+c0[kk]||0;
 function coSave(){WV.co=CO;wvSave()}
 var UNL=[['st',10,'새 깃발 색이 생겼어요'],['st',30,'돛에 줄무늬가 생겼어요'],['st',60,'금빛 돛이 생겼어요'],['ob',10,'잠수함 불빛이 바뀌었어요'],['ob',30,'잠수함에 무늬가 생겼어요']];
 function toast(t){var el=document.getElementById('wv_toast');if(!el)return;el.textContent=t;el.classList.add('wv-on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('wv-on')},2600)}
@@ -3969,7 +3970,7 @@ cv.addEventListener('pointermove',function(e){
 /* ==== 물수제비 · 표적 사격 ==== */
 var GM={pend:null,vx:0,vy:0,stones:[],shells:[],tg:null,tgT:20+Math.random()*15,cnt:null,msg:null,cool:0,booms:[],debris:[]};
 
-function gmDay(){var d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(CO.dk!==k){CO.dk=k;CO.ds=0;CO.dt=0;coSave()}return k}
+function gmDay(){var d=new Date(),k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(CO.dk!==k){CO.dk=k;CO.ds=0;CO.dt=0;CO.dsk=0;CO.dob=0;coSave()}return k}
 function gmGoal(){var k=gmDay();return 4+((k*2654435761)>>>0)%5}
 function gmUp(p){var P=GM.pend;GM.pend=null;if(!P)return;
  var sy=surf(p.x,time,curBase),ax=Math.abs(GM.vx),dur=p.t-P.t,mv=Math.hypot(p.x-P.x,p.y-P.y);
@@ -3996,7 +3997,7 @@ function gmStep(dt,real){
  if(GM.cool>0)GM.cool-=dt;
  /* 표적 등장: 물 위 공간이 있을 때만 */
  var room=curBase-TOP>130;
- if(!GM.tg&&room&&real<100){GM.tgT-=dt;if(GM.tgT<=0){GM.tgT=30+Math.random()*25;gmSpawn()}}
+ if(!GM.tg&&room&&real<100){GM.tgT-=dt;if(GM.tgT<=0){gmDay();var nd=CO.dt;GM.tgT=(nd<10?30+Math.random()*25:nd<20?80+Math.random()*30:nd<30?170+Math.random()*40:360+Math.random()*60);gmSpawn()}}
  var T=GM.tg;
  if(T){T.t+=dt;var sy=surf(T.x,time,curBase),y1=surf(T.x-10,time,curBase),y2=surf(T.x+10,time,curBase);
   if(!T.dead){T.x+=T.dir*T.sp*dt;T.y=sy-4+Math.sin(time*2+T.ph)*1.5;T.a+=((Math.atan2(y2-y1,20))-T.a)*.15;if((T.dir>0&&T.x>W+50)||(T.dir<0&&T.x<-50)||!room)GM.tg=null}
@@ -4013,7 +4014,7 @@ function gmStep(dt,real){
    cx.restore()}}
  /* 포탄 */
  for(var i=GM.shells.length-1;i>=0;i--){var s=GM.shells[i],px0=s.x,py0=s.y;if(s.aim){var TA=GM.tg;if(!TA||TA.dead){s.aim=0;s.vx=(s.x-(s.lx||s.x))/dt||0;s.vy=(s.y-(s.ly||s.y))/dt||0;s.g=900}else{s.lx=s.x;s.ly=s.y;s.u=Math.min(1,s.u+dt/s.T);var U=s.u;s.x=s.x0+(TA.x-s.x0)*U;s.y=s.y0+(TA.y-10-s.y0)*U-s.hA*4*U*(1-U);if(U>=1){px0=s.x;py0=s.y}}}else{s.vy+=s.g*dt;s.x+=s.vx*dt;s.y+=s.vy*dt}s.tr.push([s.x,s.y]);if(s.tr.length>7)s.tr.shift();
-  var T2=GM.tg,hd=9e9;if(T2&&!T2.dead){var sx=s.x-px0,sy2=s.y-py0,L2=sx*sx+sy2*sy2||1,u=Math.max(0,Math.min(1,((T2.x-px0)*sx+(T2.y-10-py0)*sy2)/L2));hd=Math.hypot(px0+sx*u-T2.x,py0+sy2*u-(T2.y-10))}if(T2&&!T2.dead&&hd<22){T2.dead=1;CO.hit++;CO.hs++;if(CO.hs>CO.hsm)CO.hsm=CO.hs;gmDay();if(CO.dt<10){CO.dt++;coSave();gain('st');toast('명중! ★+1 (오늘 '+CO.dt+'/10)')}else{coSave();toast('명중! 오늘 별은 다 받았어요')}
+  var T2=GM.tg,hd=9e9;if(T2&&!T2.dead){var sx=s.x-px0,sy2=s.y-py0,L2=sx*sx+sy2*sy2||1,u=Math.max(0,Math.min(1,((T2.x-px0)*sx+(T2.y-10-py0)*sy2)/L2));hd=Math.hypot(px0+sx*u-T2.x,py0+sy2*u-(T2.y-10))}if(T2&&!T2.dead&&hd<22){T2.dead=1;CO.hit++;CO.hs++;if(CO.hs>CO.hsm)CO.hsm=CO.hs;gmDay();CO.dt++;coSave();gain('st');toast('명중! ★+1')
    for(var j=0;j<40;j++){var a=Math.random()*6.283,v=80+Math.random()*260;sparks.push({x:T2.x,y:T2.y-10,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,l:.9,c:j%3?'rgba(255,170,60,':'rgba(255,240,180,',g:260})}
    for(var j=0;j<7;j++)GM.debris.push({x:T2.x,y:T2.y-10,vx:(Math.random()-.5)*300,vy:-200-Math.random()*240,a:0,va:(Math.random()-.5)*14,c:j%2?'#d8463a':'#eeeeea',w:3+Math.random()*4});
    GM.booms.push({x:T2.x,y:T2.y-10,t:0});gmCol(T2.x,surf(T2.x,time,curBase),1);GM.shells.splice(i,1);continue}
@@ -4133,8 +4134,8 @@ function frame(now){if(!alive)return;
   var nO=subs.length?(deep>420?3:deep>300?2:1):0;
   while(orbs.length<nO&&k>=1)orbs.push({x:50+Math.random()*(W-100),fy:Math.random(),ph:Math.random()*6,b:time});
   if(orbs.length>nO)orbs.length=nO;
-  for(var oi=orbs.length-1;oi>=0;oi--){var O=orbs[oi],olo=curBase+110,ohi=FL-70,ox=O.x+Math.sin(time*.7+O.ph)*14,oy=olo+O.fy*Math.max(10,ohi-olo)+Math.cos(time*.9+O.ph)*9,oa=Math.min(1,(time-O.b)*1.2);
-    if(subs.some(function(S5){return Math.hypot(S5.x-ox,S5.y-oy)<32})){burst(ox,oy,'rgba(160,255,240,',18+CO.co*8,1+CO.co*.15);gain('ob');rings.push({x:ox,y:oy,r:6,a:.8});for(var q=0;q<8;q++)bubbles.push(mkB(ox,oy,true));orbs.splice(oi,1);continue}
+  for(var oi=orbs.length-1;oi>=0;oi--){var O=orbs[oi],olo=curBase+110,ohi=FL-70,ox=O.x+Math.sin(time*.7+O.ph)*14,oy=olo+O.fy*Math.max(10,ohi-olo)+Math.cos(time*.9+O.ph)*9,oa=Math.min(1,(time-O.b)*1.2),ow=O.r&&time<O.r;if(ow)oa=.2+.45*Math.max(0,Math.min(1,(time-O.b)/(O.r-O.b)));
+    if(!ow&&subs.some(function(S5){return Math.hypot(S5.x-ox,S5.y-oy)<32})){burst(ox,oy,'rgba(160,255,240,',18+CO.co*8,1+CO.co*.15);gmDay();CO.dob++;gain('ob');rings.push({x:ox,y:oy,r:6,a:.8});for(var q=0;q<8;q++)bubbles.push(mkB(ox,oy,true));var dl2=CO.dob<=5?12:CO.dob<=10?40:CO.dob<=15?90:300;O.x=50+Math.random()*(W-100);O.fy=Math.random();O.b=time;O.r=time+dl2*(.85+Math.random()*.3);continue}
     var orr=8*(1+.08*Math.sin(time*3+O.ph))*oa;cx.save();cx.globalCompositeOperation='lighter';var og=cx.createRadialGradient(ox,oy,0,ox,oy,orr*3.4);og.addColorStop(0,'rgba(150,255,235,'+.5*oa+')');og.addColorStop(1,'rgba(150,255,235,0)');cx.fillStyle=og;cx.fillRect(ox-orr*3.4,oy-orr*3.4,orr*6.8,orr*6.8);cx.restore();
     var oc=cx.createRadialGradient(ox-orr*.35,oy-orr*.35,orr*.1,ox,oy,orr);oc.addColorStop(0,'rgba(255,255,255,.95)');oc.addColorStop(.5,'rgba(190,255,245,.55)');oc.addColorStop(1,'rgba(120,240,220,.25)');cx.fillStyle=oc;cx.beginPath();cx.arc(ox,oy,orr,0,7);cx.fill();
     cx.strokeStyle='rgba(255,255,255,'+.7*oa+')';cx.lineWidth=1;cx.stroke();
@@ -4227,13 +4228,14 @@ function frame(now){if(!alive)return;
   for(var mi2=mists.length-1;mi2>=0;mi2--){var Ms=mists[mi2];Ms.r+=18*dt;Ms.a-=dt*.5;Ms.y+=Ms.vy*dt;if(Ms.a<=0){mists.splice(mi2,1);continue}var mg=cx.createRadialGradient(Ms.x,Ms.y,0,Ms.x,Ms.y,Ms.r);mg.addColorStop(0,'rgba(240,255,252,'+Ms.a+')');mg.addColorStop(1,'rgba(240,255,252,0)');cx.fillStyle=mg;cx.fillRect(Ms.x-Ms.r,Ms.y-Ms.r,Ms.r*2,Ms.r*2)}
   // 하늘의 별 (하늘이 넓을수록 많아짐)
   var sky=curBase-TOP,nS=sky>300?4:sky>200?3:sky>130?2:sky>80?1:0;
+  gmDay();
   while(stars.length<nS&&k>=1)stars.push({x:40+Math.random()*(W-80),y:TOP+20+Math.random()*Math.max(10,sky-110),ph:Math.random()*6,b:time});
   if(stars.length>nS)stars.length=nS;
-  for(var si=stars.length-1;si>=0;si--){var st=stars[si],sx=st.x+Math.sin(time*.9+st.ph)*10,sy3=st.y+Math.cos(time*1.2+st.ph)*7,ap=Math.min(1,(time-st.b)*1.5);
+  for(var si=stars.length-1;si>=0;si--){var st=stars[si],sx=st.x+Math.sin(time*.9+st.ph)*10,sy3=st.y+Math.cos(time*1.2+st.ph)*7,ap=Math.min(1,(time-st.b)*1.5),wait=st.r&&time<st.r;st.gh=1;if(wait){var cg=Math.max(0,Math.min(1,(time-st.b)/(st.r-st.b)));ap=.55+.35*cg;st.gh=.14+.4*cg}else if(st.r&&!st.rd){st.rd=1;burst(sx,sy3,LIGHT?'rgba(255,190,60,':'rgba(255,245,200,',8,.5)}
     if(sy3>curBase-60){st.y=TOP+20+Math.random()*Math.max(10,sky-110);continue}
-    var got=boats.some(function(b){return Math.hypot(b.x-sx,b.y-20-sy3)<30});
-    if(got){burst(sx,sy3,LIGHT?'rgba(255,170,0,':'rgba(255,240,180,',16+CO.cs*8,1+CO.cs*.15);gain('st');stars.splice(si,1);continue}
-    var R=9*(1+.1*Math.sin(time*4+st.ph))*ap;cx.save();cx.translate(sx,sy3);cx.rotate(Math.sin(time+st.ph)*.25);
+    var got=!wait&&boats.some(function(b){return Math.hypot(b.x-sx,b.y-20-sy3)<30});
+    if(got){burst(sx,sy3,LIGHT?'rgba(255,170,0,':'rgba(255,240,180,',16+CO.cs*8,1+CO.cs*.15);gmDay();CO.dsk++;gain('st');var dl=CO.dsk<=10?10:CO.dsk<=20?30:CO.dsk<=30?60:300;st.x=40+Math.random()*(W-80);st.y=TOP+20+Math.random()*Math.max(10,sky-110);st.b=time;st.r=time+dl*(.85+Math.random()*.3);st.rd=0;continue}
+    var R=9*(1+.1*Math.sin(time*4+st.ph))*ap;cx.save();cx.globalAlpha=st.gh;cx.translate(sx,sy3);cx.rotate(Math.sin(time+st.ph)*.25);
     var gg=cx.createRadialGradient(0,0,0,0,0,R*3);gg.addColorStop(0,LIGHT?'rgba(255,190,40,.45)':'rgba(255,245,190,.45)');gg.addColorStop(1,'rgba(255,220,120,0)');cx.fillStyle=gg;cx.fillRect(-R*3,-R*3,R*6,R*6);
     cx.beginPath();for(var q=0;q<10;q++){var rr=q%2?R*.45:R,aa=-Math.PI/2+q*Math.PI/5;cx.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}cx.closePath();
     if(LIGHT){cx.fillStyle='#ffb300';cx.shadowColor='rgba(200,110,0,.55)';cx.shadowBlur=8;cx.fill();cx.shadowBlur=0;cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.stroke()}
@@ -4354,13 +4356,15 @@ function celebrate(t,line){var c=document.getElementById('wv_cel');c.textContent
   setTimeout(function(){c.classList.remove('wv-on')},4200)}
 (function(){var tk=new Date();MS.forEach(function(m,i){var d=m[2];if(d.getFullYear()===tk.getFullYear()&&d.getMonth()===tk.getMonth()&&d.getDate()===tk.getDate())setTimeout(function(){celebrate(i===3?'🎉 소집해제를 축하합니다!':'🎉 '+m[0]+' 진급을 축하해요!',i)},2000)})})();
 
+function hlpT(v){return v<60?v+'초':v%60?Math.floor(v/60)+'분 '+v%60+'초':v/60+'분'}
+function hlpS(n,cut,dl,unit){var i=0;while(i<cut.length&&n>=cut[i])i++;return '<small>오늘 '+n+unit+' · 지금 약 '+hlpT(dl[i])+'마다<br>'+cut.map(function(c,j){return c+unit+'부터 '+hlpT(dl[j+1])}).join(' · ')+' · 매일 초기화</small>'}
 function hlpRender(){var r=DEMO.p!=null?DEMO.p:pct(Date.now()),sub=r>=pct(MS[2][2]),cl=r>=pct(MS[1][2]);gmDay();
- var L=[['⛵','배 튕기기','배를 누르거나 밀면 튀어 올라요. 하늘의 별을 맞히면 <em>★</em>을 받아요.',1],
+ var L=[['⛵','배 튕기기','배를 누르거나 밀면 튀어 올라요. 하늘의 별을 맞히면 <em>★1</em>. 많이 모을수록 별이 천천히 다시 떠요.'+hlpS(CO.dsk,[10,20,30],[10,30,60,300],'개'),1],
  ['💧','물 만지기','물속을 누르면 물이 솟고, 물 위를 누르면 물방울이 떨어져요.',1],
  ['🪨','물수제비','수면 바로 위를 옆으로 빠르게 그어요. 오늘 목표 <em>'+gmGoal()+'번</em> 이상이면 <em>★1</em> · 오늘 '+CO.ds+'/5',1],
- ['🎯','표적 사격','가끔 떠내려오는 표적을 탭하면 배가 쏴요. 명중하면 <em>★1</em> · 오늘 '+CO.dt+'/10',1],
+ ['🎯','표적 사격','가끔 떠내려오는 표적을 탭하면 배가 쏴요. 명중하면 <em>★1</em>. 많이 맞힐수록 다음 표적이 늦게 와요.'+hlpS(CO.dt,[10,20,30],[40,90,180,360],'개'),1],
  ['🌠','유성우','별을 5개 모을 때마다 유성우가 내려요.',1],
- ['🫧','잠수함','병장부터 물속에 잠수함이 생겨요. 밀어서 물빛 구슬을 맞히면 <em class="orb">●</em>을 받아요. 구슬 5개마다 고래가 지나가요.'+'',sub],
+ ['🫧','잠수함','병장부터 물속에 잠수함이 생겨요. 밀어서 물빛 구슬을 맞히면 <em class="orb">●1</em>. 많이 모을수록 천천히 다시 생겨요. 구슬 5개마다 고래가 지나가요.'+hlpS(CO.dob,[5,10,15],[12,40,90,300],'개'),sub],
  ['🐚','조개','상병부터 바닥에 조개가 생겨요. 누르면 열려요.'+'',cl],
  ['✉️','편지','하루 한 번 병이 떠내려와요. 누르면 열리고, 위의 ✉️로 다시 볼 수 있어요.',1],
  ['⚓','정비창','모은 <em>★</em>와 <em class="orb">●</em>로 배, 도색, 깃발, 물살, 잠수함, 바다 생물을 바꿀 수 있어요.',1],
@@ -4573,7 +4577,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='4.4';APP_DATE='2026.12.11';
+APP_VER='4.4.3';APP_DATE='2026.12.11';
 
 
 
