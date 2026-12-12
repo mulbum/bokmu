@@ -4848,7 +4848,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='4.7.1';APP_DATE='2026.12.12';
+APP_VER='4.8.1';APP_DATE='2026.12.13';
 
 
 
@@ -4858,6 +4858,28 @@ render();
 </script>
 <script>
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+
+/* 비번·휴무날 휴가 등록 확인 */
+document.head.insertAdjacentHTML('beforeend','<style>.nls .nlk{width:100%;min-height:46px;margin-top:2px}.nls [data-k].nlo1,.nls [data-k].nlo2{display:flex;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);border:0;border-radius:16px;padding:13px 16px;margin-bottom:8px;cursor:pointer;min-height:62px}.nls [data-k] span{display:flex;flex-direction:column;gap:3px}.nls [data-k] b{font-size:16px;font-weight:800}.nls [data-k] small{font-size:13px;color:var(--sub)}.nls .nlo2[data-k] b{color:var(--acc)}</style>');
+function rdAsk(ds,t,go){nlClose();var d=pd(ds),h=shiftOn(d),W='일월화수목금토',f=function(x){return (x.getMonth()+1)+'/'+x.getDate()+' ('+W[x.getDay()]+')'},pv=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),half=HALF.indexOf(t)>=0,B='';
+ var o=document.createElement('div');o.id='nlo';
+ if(h===2){var night=shiftOn(pv)===1;
+  B='<div class="nlh"><b>비번날 '+esc(t)+'</b><span>'+f(d)+'</span></div><div class="nlq">'+(night?'비번날 아침 퇴근 전까지는 '+f(pv)+' 야간 근무 시간이에요. 어떻게 쓰나요?':'어떻게 쓰나요?')+'</div>'
+  +(night&&!half?'<button class="nlo2" data-k="dawn"><span><b>1일 · 전날 야간 새벽 퇴근</b><small>'+f(pv)+' 야간 출근 → 새벽 퇴근 · 이 날에 기록</small></span></button>'
+   +'<button class="nlo1" data-k="whole"><span><b>2일 · 전날 야간 통째로</b><small>야간 '+f(pv)+' + 비번 '+f(d)+'</small></span></button>':'')
+  +'<button class="nlo1" data-k="work"><span><b>이 날 근무하는 날이에요</b><small>근무를 주간으로 바꾸고 '+esc(t)+' 등록</small></span></button>'}
+ else{var y=ymOf(d),r=monthRem(y);
+  B='<div class="nlh"><b>휴무날 '+esc(t)+'</b><span>'+f(d)+'</span></div>'
+  +(r<0?'<div class="nlq">이번 달 대체휴무가 <b style="color:#e5484d">'+r+'일</b>이에요. 모자란 만큼 휴무날 출근하는 거라면 출근으로 바꾸고 등록해요.</div>'
+   :'<div class="nlq">휴무날은 원래 쉬는 날이라 휴가를 안 써도 돼요.</div>')
+  +'<button class="'+(r<0?'nlo2':'nlo1')+'" data-k="work"><span><b>이 날 근무하는 날이에요</b><small>근무를 주간으로 바꾸고 '+esc(t)+' 등록</small></span></button>'}
+ o.innerHTML='<div class="nlb"></div><div class="nls" role="dialog" aria-modal="true"><div class="grab"></div>'+B+(h===2&&night&&half?'<button class="ghost nlk" data-k="keep">이 날에 등록</button>':'')+'<button class="ghost nlc">취소</button></div>';
+ document.body.appendChild(o);o.querySelector('.nlb').onclick=nlClose;o.querySelector('.nlc').onclick=nlClose;
+ [].forEach.call(o.querySelectorAll('[data-k]'),function(b){b.onclick=function(){nlClose();var k=b.dataset.k;
+  if(k==='dawn')nlApply(dstr(pv),t,3);else if(k==='whole')nlApply(dstr(pv),t,2);else{if(k==='work')setOv(d,0);go()}}})}
+var _tgRD=toggleLeave;toggleLeave=function(t){var ds=sel,d=ds&&pd(ds),had=ds&&S.leaves.some(function(l){return l.date===ds&&l.type===t});
+ if(!had&&d){var x=dayInfo(d),h=shiftOn(d);if(x.in&&!x.tr&&!x.bo&&(h===2||h===3)){rdAsk(ds,t,function(){sel=ds;_tgRD(t)});return}}
+ _tgRD(t)};
 </script>
 </body>
 </html>
