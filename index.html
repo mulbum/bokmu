@@ -4798,7 +4798,7 @@ onRot(function(){if(!run)return;rs();geo();if(war)war.drag=null});
 NB.offer=warOffer;NB.close=nbClose;NB.war=function(){return war};
 })();
 /* 물 화면: 수평선의 적함 그림자 */
-function nbStep(dt,real){var room=curBase-TOP>130;
+function nbStep(dt,real){var room=yOf(real)-TOP>34;
  if(!MINI()&&!NB.sil&&room&&real<100){var nw=Date.now();if(!WVS.nbAt||WVS.nbAt>nw+300e3){WVS.nbAt=nw+300e3;lsSave()}if(nw>=WVS.nbAt){NB.sil={x:W+30,t:0};WVS.nbAt=nw+300e3;lsSave()}}
  if(NB.sil&&NB.sil.side==null){var bR=bottle.on&&bottle.x>W*.5;NB.sil.side=bR?-1:1;NB.sil.x=bR?-30:W+30}
  var S=NB.sil;if(!S)return;S.t+=dt;if(!room||S.t>60){if(S.t>60)toast('적함이 떠났어요');NB.sil=null;NB.t=600;return}
