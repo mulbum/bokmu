@@ -1567,7 +1567,7 @@ var _pay2=pay;pay=function(){var a=payAll();if(!a.list.length)return _pay2();
  var rows=a.list.map(function(o){var b=o.y.split('-');return '<div class="row"><button class="ghost" data-m="'+o.y+'" onclick="ym=this.dataset.m;render();scrollTo(0,0)">'+b[0]+'.'+(+b[1])+'</button><b>'+won(o.v)+' <span class="sub">'+o.k+' · '+(o.p?'지급 완료':fdw(o.d)+' 지급')+'</span></b></div>'}).join('');
  return _pay2()+'<div class="card"><h2>누적 월급</h2><div class="stats">'+stat('지금까지 받은 금액',won(a.got),'지급일이 지난 달 기준')+stat('앞으로 받을 금액',won(a.all-a.got),'소집해제까지')+'</div><div class="total"><span>복무 전체 예상</span><span>'+won(a.all)+'</span></div><div class="note">앞으로의 달은 지금 설정한 금액과 근무표로 계산해요. 봉급이 인상되면 설정에서 금액을 바꿔 주세요.</div></div><details class="card"><summary><b>월별 월급</b></summary>'+rows+'</details>'};
 var _lv3=leaves;leaves=function(){return _lv3().replace('<select id="lt">','<select id="lt" onchange="document.getElementById(\'ln\').value=HALF.indexOf(this.value)>=0?0.5:1">')};
-var _rn=render;render=function(){if(tab!=='settings'){bmsg='';bshow=false;rarm=false}_rn()};
+var _rn=render;render=function(){if(tab!=='settings'&&!(tab==='home'&&window.bkKeep)){bmsg='';bshow=false;rarm=false}_rn()};
 function z(n){return('0'+n).slice(-2)}
 function fdz(d){return d.getFullYear()+'.'+z(d.getMonth()+1)+'.'+z(d.getDate())}
 function pctVal(){var s=pd(S.start),e=endD();if(!s||!e||e<=s)return 0;return Math.min(100,Math.max(0,(Date.now()-s.getTime())/(e.getTime()-s.getTime())*100))}
@@ -2721,9 +2721,12 @@ payCard=function(){var ys=payYears();if(ys.indexOf(paySel)<0)paySel=payCurY();va
  +'<div class="note">연도별 따로 계산 · 지난 월급은 그해 금액 유지<br>2026년 자동 값: 병사 봉급 · 중식비 1일 9,000원<br>교통비: 실제 왕복 요금 직접 입력</div></div>'};
 /* ---- 백업 알림 ---- */
 if(!S.since){S.since=dstr(today());save()}
-function bkMark(){S.bkAt=dstr(today());S.bkSn='';save()}
+var BKX={bkAt:1,bkSn:1,bkFp:1,since:1,nbAt:1};
+function bkCan(v){if(v===null||typeof v!=='object')return JSON.stringify(v===undefined?null:v);if(Array.isArray(v))return '['+v.map(bkCan).join(',')+']';return '{'+Object.keys(v).filter(function(k){return !BKX[k]&&v[k]!==undefined&&typeof v[k]!=='function'}).sort().map(function(k){var c=bkCan(v[k]);return c==='{}'?'':JSON.stringify(k)+':'+c}).filter(Boolean).join(',')+'}'}
+function bkFP(){var j=bkCan(S)+'|'+(typeof PH!=='undefined'&&PH?PH.length:0),h=5381;for(var i=0;i<j.length;i++)h=((h<<5)+h+j.charCodeAt(i))|0;return String(h>>>0)}
+function bkMark(){S.bkAt=dstr(today());S.bkSn='';S.bkFp=bkFP();save()}
 function bkAge(){var b=pd(S.bkAt);return b?Math.round((today()-b)/864e5):null}
-function bkDue(){var a=bkAge(),sn=pd(S.bkSn);if(sn&&today()<sn)return false;if(a===null){var s=pd(S.since);return !!s&&(today()-s)/864e5>=7}return a>=30}
+function bkDue(){var a=bkAge(),sn=pd(S.bkSn);if(sn&&today()<sn)return false;if(a===null){var s=pd(S.since);return !!s&&(today()-s)/864e5>=7}if(a<30)return false;return !S.bkFp||bkFP()!==S.bkFp}
 function bkLater(){var d=today();S.bkSn=dstr(new Date(d.getFullYear(),d.getMonth(),d.getDate()+7));save();render()}
 function bkGo(){memOpen=false;tab='settings';setOpen['백업·복원']=true;render();setTimeout(function(){var x=[].filter.call(document.querySelectorAll('#app details.card'),function(d){return d.open&&d.textContent.indexOf('백업·복원')>=0})[0];if(x)x.scrollIntoView({block:'start',behavior:'smooth'})},50)}
 fileExport=function(){var j=JSON.stringify(PH.length?Object.assign({},S,{_photos:PH}):S),n=bkName(),ph=PH.length?' 사진 '+PH.length+'장 포함.':'';
@@ -2734,14 +2737,104 @@ backupCopy=function(){var s=JSON.stringify(S);bshow=true;function done(ok){if(ok
 var _stB=settings;settings=function(){var h=_stB(),a=bkAge();
  var line='<div class="bkst'+(bkDue()||(a===null)?' due':'')+'"><span>마지막 백업</span><b>'+(a===null?'아직 없음':fdz(pd(S.bkAt))+' · '+(a===0?'오늘':a+'일 전'))+'</b></div>';
  return h.replace('<div class="card"><h2>백업·복원</h2>','<div class="card"><h2>백업·복원</h2>'+line)};
-var _rnB=render;render=function(){_rnB();if(tab!=='home'||memOpen||!bkDue()||!pd(S.start))return;var app=document.getElementById('app'),c=app&&app.querySelector(':scope>.card');if(!c)return;var a=bkAge();
- var d=document.createElement('div');d.className='bkn';d.innerHTML='<button class="bkn-m" onclick="bkGo()"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>'+(a===null?'아직 백업한 적이 없어요':'마지막 백업 '+a+'일 전')+'</b><small>폰을 바꾸거나 앱을 지우면 기록이 사라져요</small></span></button><button class="bkn-x" onclick="bkLater()">나중에</button>';
- c.parentNode.insertBefore(d,c.nextSibling)};
+var bkJust=0,_bkM0=bkMark;bkMark=function(){_bkM0();bkJust=Date.now()};
+function bkLater1(){var d=today();S.bkSn=dstr(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1));save();render()}
+function bkCopyH(){var t=JSON.stringify(S);try{navigator.clipboard.writeText(t).then(function(){bkMark();render()},function(){bkGo()})}catch(e){bkGo()}}
+function bkStats(){var w=S.wv||{},co=w.co||{},own=(w.shop&&w.shop.own)||{},r=[];
+ var lv=(S.leaves||[]).length,wl=Object.keys(S.wlog||{}).length,it=Object.keys(own).filter(function(k){return own[k]}).length;
+ if(lv)r.push([lv+'건','휴가 기록']);if(wl)r.push([wl+'일','근무 기록']);if(co.st)r.push([Math.round(co.st).toLocaleString(),'별']);if(co.ob)r.push([Math.round(co.ob).toLocaleString(),'진주']);if(it)r.push([it+'개','배·꾸미기']);
+ if(r.length<2)r.unshift(['전부','복무·월급 설정']);return r.slice(0,4)}
+var BKI='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V5.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var BKW='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3.2L22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="currentColor"/></svg>';
+function bkCard(){var a=bkAge(),hot=a===null||a>=60;
+ return '<div class="bkx warn cmp'+(hot?' hot':'')+'" role="alert" aria-label="백업 경고"><div class="bkx-tape" aria-hidden="true"></div><div class="bkx-h"><div class="bkx-i">'+BKW+'</div><div><div class="bkx-e">'+(hot?'경고':'주의')+' · '+(a===null?'백업한 적 없음':'마지막 백업 '+a+'일 전')+'</div><div class="bkx-t">지금 기록이 사라질 수 있어요</div></div></div>'
+ +'<p class="bkx-p">브라우저 기록을 지우면 복무·월급 기록과 배·꾸미기가 <b>모두 사라지고 되돌릴 수 없어요.</b></p>'
+ +'<button class="bkx-go" onclick="fileExport()">지금 백업하기<small>파일로 저장 · 3초</small></button>'
+ +'<div class="bkx-r"><button class="bkx-c" onclick="bkCopyH()">내용 복사로 백업</button><button class="bkx-l" onclick="'+(hot?'bkLater1()':'bkLater()')+'">'+(hot?'내일 다시':'7일 뒤에')+'</button></div></div>'}
+document.head.insertAdjacentHTML('beforeend','<style>'
++'.bkx.warn{padding-top:24px;background:linear-gradient(160deg,#3a2a0c 0%,#241a10 55%,#17120d 100%);border-color:rgba(255,190,70,.35);box-shadow:0 14px 34px -14px rgba(120,80,10,.55)}'
++'.bkx.warn:before{background:radial-gradient(circle,rgba(255,184,60,.3),rgba(255,184,60,0) 70%)}'
++'.bkx.warn.hot{background:linear-gradient(160deg,#4a1412 0%,#2c0f12 55%,#1a0b0e 100%);border-color:rgba(255,90,70,.45);box-shadow:0 14px 34px -14px rgba(140,20,10,.6)}'
++'.bkx.warn.hot:before{background:radial-gradient(circle,rgba(255,80,60,.35),rgba(255,80,60,0) 70%)}'
++'.bkx-tape{position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,#ffb53a 0 10px,#1b140a 10px 20px);opacity:.95}'
++'.bkx.hot .bkx-tape{background:repeating-linear-gradient(-45deg,#ff5a44 0 10px,#1c0b0b 10px 20px)}'
++'.bkx.warn .bkx-i{color:#ffb53a;background:rgba(255,181,58,.14);box-shadow:inset 0 0 0 1px rgba(255,181,58,.5);animation:bkp 1.8s ease-in-out infinite}'
++'.bkx.warn.hot .bkx-i{color:#ff6a52;background:rgba(255,90,70,.14);box-shadow:inset 0 0 0 1px rgba(255,100,80,.55)}'
++'@keyframes bkp{0%,100%{transform:scale(1)}50%{transform:scale(1.07);filter:drop-shadow(0 0 6px rgba(255,170,60,.6))}}'
++'@media (prefers-reduced-motion:reduce){.bkx.warn .bkx-i{animation:none}}'
++'.bkx.warn .bkx-e{color:#ffb53a}.bkx.warn.hot .bkx-e{color:#ff7a62}'
++'.bkx.cmp{margin:0 0 12px;padding:18px 14px 10px;border-radius:20px}'
++'.bkx.cmp .bkx-tape{height:6px}'
++'.bkx.cmp .bkx-i{width:38px;height:38px;border-radius:12px}'
++'.bkx.cmp .bkx-e{font-size:12px}.bkx.cmp .bkx-t{font-size:17px;margin-top:1px}'
++'.bkx.cmp .bkx-p{margin-top:8px;font-size:13px;line-height:1.5}'
++'.bkx.cmp .bkx-go{min-height:50px;margin-top:10px;border-radius:14px;font-size:16px}'
++'.bkx.cmp .bkx-r{margin-top:4px;gap:4px}'
++'.bkx.cmp .bkx-c{min-height:40px;border:0;background:none;color:rgba(238,245,241,.85);font-size:13.5px;text-align:left;padding:0 6px;text-decoration:underline;text-underline-offset:3px}'
++'.bkx.cmp .bkx-l{min-height:40px;margin-left:auto}'
++'.bkx-d{position:relative;display:inline-block;margin-top:12px;padding:6px 10px;border-radius:9px;font-size:12.5px;font-weight:700;color:#ffd58a;background:rgba(255,181,58,.12);border:1px solid rgba(255,181,58,.28)}'
++'.bkx.hot .bkx-d{color:#ffb3a5;background:rgba(255,90,70,.12);border-color:rgba(255,100,80,.32)}'
++'</style>');
+function bkOk(){return '<div class="bkx ok" role="status"><div class="bkx-h"><div class="bkx-i">'+BKI+'</div><div><div class="bkx-e">백업 완료</div><div class="bkx-t">기록이 안전하게 저장됐어요</div></div></div><p class="bkx-p" style="margin-bottom:0">파일은 카톡 "나에게 보내기"나 드라이브에 한 번 더 올려 두면 폰을 바꿔도 안전해요. 기록이 바뀌고 한 달이 지나면 다시 알려드릴게요.</p></div>'}
+document.head.insertAdjacentHTML('beforeend','<style>'
++'.bkx{position:relative;overflow:hidden;margin:0 0 14px;padding:18px 18px 14px;border-radius:22px;color:#eef5f1;background:linear-gradient(160deg,#123428 0%,#0d2231 62%,#0b1a26 100%);border:1px solid rgba(255,255,255,.09);box-shadow:0 14px 34px -16px rgba(6,30,22,.6)}'
++'.bkx:before{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(246,205,110,.28),rgba(246,205,110,0) 70%);pointer-events:none}'
++'.bkx.hot{background:linear-gradient(160deg,#3a1518 0%,#24121f 60%,#170d17 100%)}.bkx.hot:before{background:radial-gradient(circle,rgba(255,120,90,.32),rgba(255,120,90,0) 70%)}'
++'.bkx.ok{background:linear-gradient(160deg,#14402c 0%,#0f2e25 100%)}'
++'.bkx-h{position:relative;display:flex;align-items:center;gap:12px}'
++'.bkx-i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#f6cd6e;background:rgba(246,205,110,.12);box-shadow:inset 0 0 0 1px rgba(246,205,110,.35)}'
++'.bkx.hot .bkx-i{color:#ff9b82;background:rgba(255,120,90,.12);box-shadow:inset 0 0 0 1px rgba(255,140,110,.4)}.bkx.ok .bkx-i{color:#7be3a8;background:rgba(123,227,168,.12);box-shadow:inset 0 0 0 1px rgba(123,227,168,.35)}'
++'.bkx-e{font-size:12px;font-weight:800;letter-spacing:.06em;color:#f6cd6e}.bkx.hot .bkx-e{color:#ff9b82}.bkx.ok .bkx-e{color:#7be3a8}'
++'.bkx-t{font-size:18px;font-weight:800;line-height:1.3;margin-top:2px}'
++'.bkx-p{position:relative;margin:12px 0 0;font-size:13.5px;line-height:1.6;color:rgba(238,245,241,.78)}.bkx-p b{color:#fff}'
++'.bkx-s{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:1px;margin-top:14px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08)}'
++'.bkx-s div{background:rgba(8,18,24,.55);padding:10px 6px;text-align:center}.bkx-s b{display:block;font-size:16px;font-weight:800;color:#fff}.bkx-s span{display:block;margin-top:2px;font-size:11.5px;color:rgba(238,245,241,.6)}'
++'.bkx-go{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:16px;font:inherit;font-size:16px;font-weight:800;color:#2b1d04;background:linear-gradient(180deg,#f9da8b,#e2ad4a);box-shadow:0 8px 20px -8px rgba(226,173,74,.7),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer}'
++'.bkx-go small{font-size:11.5px;font-weight:700;opacity:.7;margin-top:1px}.bkx-go:active{transform:scale(.985)}'
++'.bkx-r{position:relative;display:flex;align-items:center;gap:8px;margin-top:8px}'
++'.bkx-c{flex:1;min-height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef5f1;font:inherit;font-size:14px;font-weight:700}'
++'.bkx-l{flex:none;min-height:44px;padding:0 8px;border:0;background:none;color:rgba(238,245,241,.5);font:inherit;font-size:13px;font-weight:600}'
++'</style>');
+var _rnB=render;render=function(){_rnB();if(tab!=='home'||memOpen||!pd(S.start))return;var ok=bkJust&&Date.now()-bkJust<9000;if(!ok&&!bkDue())return;
+ var app=document.getElementById('app'),c=app&&app.querySelector(':scope>.card');if(!c)return;
+ var d=document.createElement('div');d.innerHTML=ok?bkOk():bkCard();c.parentNode.insertBefore(d.firstChild,c.nextSibling)};
 /* ---- 복무 시작일 미설정: 빈 화면 ---- */
 function noStart(){return '<div class="card nst"><div class="empty">설정에서 복무 시작일 입력 → 소집해제일 자동 계산</div><button class="btn" onclick="tab=\'settings\';render();scrollTo(0,0)">복무 시작일 설정하기</button></div>'}
 var _payN=pay;pay=function(){return pd(S.start)?_payN():'<h1>월급 계산</h1>'+noStart()};
 var _lvN=leaves;leaves=function(){return pd(S.start)?_lvN():'<h1>휴가 관리</h1>'+noStart()};
 var _hmN=home;home=function(){var h=_hmN();if(pd(S.start)||memOpen)return h;var i=h.indexOf('<h1>');return i<0?h:h.slice(0,h.indexOf('</h1>',i)+5)+noStart()};
+/* ---- 빈 화면에서 바로 복원 ---- */
+var bkKeep=false,rscOpen=false;
+document.head.insertAdjacentHTML('beforeend','<style>'
++'.rsc2{margin-top:14px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 28px -18px rgba(20,60,40,.35)}'
++'.rsc2-h{display:flex;align-items:center;gap:12px}'
++'.rsc2-i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}'
++'.rsc2-t{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}'
++'.rsc2-s{margin-top:2px;font-size:13px;color:var(--sub);line-height:1.45}'
++'.rsc2-b{margin-top:14px;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid var(--line)}'
++'.rsc2-r{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 14px;border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer}'
++'.rsc2-r+.rsc2-r{border-top:1px solid var(--line)}'
++'.rsc2-r:active{background:color-mix(in srgb,var(--acc) 8%,transparent)}'
++'.rsc2-r svg{flex:none;color:var(--acc)}'
++'.rsc2-r b{display:block;font-size:15px;font-weight:700}'
++'.rsc2-r small{display:block;margin-top:1px;font-size:12px;color:var(--sub);font-weight:500}'
++'.rsc2-r .ar{margin-left:auto;color:var(--sub);opacity:.6}'
++'.rsc2-m{display:block;margin:12px auto 0;border:0;background:none;font:inherit;font-size:12.5px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}'
++'.rsc2-x{margin-top:12px}.rsc2-x textarea{width:100%;box-sizing:border-box;min-height:84px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:inherit;font-size:13px;resize:vertical}'
++'.rsc2-x button{margin-top:8px;width:100%;min-height:46px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:14.5px}'
++'.rsc2 .msg{margin-top:12px}'
++'</style>');
+var RI={f:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v6m-3-3l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ c:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5H6.5A1.5 1.5 0 0 0 5 6.5v13A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 17.5 5H16" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h6M9 16.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+ h:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M3 3.5V8h4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.2l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+ a:'<svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
+function restoreCard(){return '<div class="rsc2"><div class="rsc2-h"><div class="rsc2-i">'+RI.h+'</div><div><div class="rsc2-t">전에 쓰던 기록이 있나요?</div><div class="rsc2-s">백업해 둔 기록으로 바로 되살릴 수 있어요</div></div></div>'
+ +'<div class="rsc2-b"><label class="rsc2-r">'+RI.f+'<span><b>백업 파일 불러오기</b><small>저장해 둔 .json 파일 선택</small></span>'+RI.a+'<input type="file" accept="application/json,.json,text/plain,.txt" onchange="bkKeep=true;fileImport(this)" hidden></label>'
+ +'<button class="rsc2-r" onclick="bkKeep=true;pasteRestore()">'+RI.c+'<span><b>복사한 내용 붙여넣기</b><small>복사해 둔 백업 내용 사용</small></span>'+RI.a+'</button></div>'
+ +(rscOpen?'<div class="rsc2-x"><textarea id="bin" placeholder="백업 내용을 길게 눌러 붙여넣기" aria-label="백업 내용"></textarea><button onclick="bkKeep=true;backupRestore()">이 내용으로 복원</button></div>'
+   :'<button class="rsc2-m" onclick="rscOpen=true;render()">붙여넣기가 안 되면 직접 입력하기</button>')
+ +(bmsg?'<div class="msg" role="status">'+bmsg+'</div>':'')+'</div>'}
+var _hmB=home;home=function(){var h=_hmB();return(pd(S.start)||memOpen)?h:h+restoreCard()};
 /* ---- 2029년 공휴일 + 쉬운 임시공휴일 추가 ---- */
 HOLS=HOLS.filter(function(d){return d.indexOf('2029-')!==0}).concat('2029-01-01 2029-02-12 2029-02-13 2029-02-14 2029-03-01 2029-05-01 2029-05-05 2029-05-07 2029-05-20 2029-05-21 2029-06-06 2029-07-17 2029-08-15 2029-09-21 2029-09-22 2029-09-23 2029-09-24 2029-10-03 2029-10-09 2029-12-25'.split(' '));
 isHol=function(d){var y=d.getFullYear(),k=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),ds=y+'-'+k;
