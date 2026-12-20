@@ -5429,7 +5429,17 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='4.9';APP_DATE='2026.12.14';
+APP_VER='5.0';APP_DATE='2026.12.20';
+/* 메모 칸: 글이 길어지면 칸도 같이 늘어남 */
+document.head.insertAdjacentHTML('beforeend','<style>textarea.mta,textarea.dsta{overflow-y:hidden;overflow-x:hidden;display:block;padding-top:12px;padding-bottom:12px;line-height:22px;transition:none}textarea.mta{min-height:92px}</style>');
+var TA_SEL='textarea.mta,textarea.dsta';
+function taGrow(t){if(!t||!t.isConnected)return;var h0=t.style.height,y=window.pageYOffset;t.style.height='auto';var sh=t.scrollHeight;if(!sh){t.style.height=h0;return}var cs=getComputedStyle(t),bd=(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0),pd2=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0),mn=parseFloat(cs.minHeight)||0,h=cs.boxSizing==='border-box'?sh+bd:sh-pd2;t.style.height=Math.max(mn,Math.ceil(h))+'px';if(window.pageYOffset!==y)window.scrollTo(0,y)}
+function taGrowAll(){var L=document.querySelectorAll(TA_SEL);for(var i=0;i<L.length;i++)taGrow(L[i])}
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.matches&&t.matches(TA_SEL))taGrow(t)},true);
+document.addEventListener('toggle',function(){taGrowAll()},true);
+window.addEventListener('resize',function(){taGrowAll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){taGrowAll()});
+var _rnTA=render;render=function(){_rnTA.apply(this,arguments);try{taGrowAll();requestAnimationFrame(taGrowAll)}catch(e){}};
 
 
 
