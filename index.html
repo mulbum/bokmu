@@ -5429,7 +5429,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='5.0';APP_DATE='2026.12.21';
+APP_VER='5.0';APP_DATE='2026.12.22';
 /* 메모 칸: 글이 길어지면 칸도 같이 늘어남 */
 document.head.insertAdjacentHTML('beforeend','<style>textarea.mta,textarea.dsta{overflow-y:hidden;overflow-x:hidden;display:block;padding-top:12px;padding-bottom:12px;line-height:22px;transition:none}textarea.mta{min-height:92px}</style>');
 var TA_SEL='textarea.mta,textarea.dsta';
@@ -5833,6 +5833,67 @@ var _rnHP=render;render=function(){_rnHP.apply(this,arguments);try{
   if(A&&n===A.y+'년차연가')P=A;else if(K&&n==='병가')P=K;if(!P)return;var m=b.textContent.match(/^([\d.]+)\s*\/\s*(.+)$/);if(!m)return;var u=parseFloat(m[1]);
   b.textContent=(u>0?rnd(u)+'일 ':'')+P.h+'시간 / '+m[2];
   var tot=parseFloat(m[2]);if(tot>0&&tot-u<=0&&!el.querySelector('.hrov'))el.insertAdjacentHTML('beforeend','<div class="note neg hrov" style="margin:6px 0 0">'+(P===K?'병가':P.y+'년차 연가')+'를 '+P.h+'시간 넘게 등록했어요.</div>')})
+}catch(e){}};
+/* 월별 대체휴무 목록: 휘어진 구분선 → 곧은 가는 선 */
+document.head.insertAdjacentHTML('beforeend','<style>'
++'html main .mrow{border-top:0!important}'
++'html main .mrow{position:relative}'
++'html main .mrow+.mrow::before{content:"";position:absolute;left:2px;right:2px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent)}'
++'html main .mrow.cur::before,html main .mrow.cur+.mrow::before{display:none}'
++'</style>');
+/* 월별 대체휴무: 달마다 칸 (A 진하게) */
+document.head.insertAdjacentHTML('beforeend','<style>'+"html main .monl .mrow::before{display:none!important}html main .monl .mrow{margin:0 0 8px!important;width:100%!important;padding:14px 16px!important;border-radius:16px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--ink,#000) 7.5%,transparent),color-mix(in srgb,var(--ink,#000) 4.5%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink,#000) 13%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 2px 6px -3px rgba(0,0,0,.18)!important}html main .monl .mrow.cur{background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 16%,transparent),color-mix(in srgb,var(--acc) 6%,transparent))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent),0 8px 22px -14px var(--acc)!important}html main .monl .mrow.cur .ml b::after{content:'이번 달';margin-left:8px;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:99px;background:var(--acc);color:#fff;vertical-align:2px}"+'</style>');
+/* 월급 탭: 월별 월급 · 회차별 적립 현황 고급화 */
+document.head.insertAdjacentHTML('beforeend','<style>'
+/* 월별 월급: 연도 구분 + 계급 칩 + 입금 상태 */
++'html main .monl .myr{display:flex;align-items:center;gap:10px;margin:14px 2px 10px;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--sub)}'
++'html main .monl .myr::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--ink,#000) 14%,transparent),transparent)}'
++'html main .monl .myr:first-of-type{margin-top:4px}'
++'html main .monl .mrow .ml i[data-rk]{padding:2px 8px!important;border-radius:99px!important;font-size:11px!important;font-weight:800!important;background:color-mix(in srgb,var(--rk) 15%,transparent)!important;color:var(--rk)!important}'
++'html main .monl .mrow .mr i.pst{display:inline-flex;align-items:center;gap:4px;font-size:11.5px!important;font-weight:700!important}'
++'html main .monl .mrow .mr i.pst svg{width:12px;height:12px;flex:none}'
++'html main .monl .mrow.done .mr i.pst{color:var(--acc)!important;opacity:.85}'
++'html main .monl .mrow.done .mr b{opacity:.6}'
++'html main .monl .mrow.nx{box-shadow:inset 0 0 0 1px color-mix(in srgb,#c99a06 45%,transparent),0 6px 18px -12px #c99a06!important}'
++'html main .monl .mrow.nx .mr i.pst{color:#c99a06!important}'
+/* 회차별 적립 현황: 타임라인 */
++'html main .svl .srow{position:relative;display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:12px 2px 12px 30px!important;border:0!important;margin:0!important;background:none!important;box-shadow:none!important}'
++'html main .svl .srow::before{content:"";position:absolute;left:6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;box-sizing:border-box;border:2px solid color-mix(in srgb,var(--ink,#000) 25%,transparent);background:var(--card,transparent);z-index:1}'
++'html main .svl .srow::after{content:"";position:absolute;left:11px;top:calc(50% + 6px);height:100%;width:2px;background:color-mix(in srgb,var(--ink,#000) 12%,transparent)}'
++'html main .svl .srow:last-of-type::after{display:none}'
++'html main .svl .srow.done::before{border-color:var(--acc);background:var(--acc)}'
++'html main .svl .srow.done::after{background:color-mix(in srgb,var(--acc) 55%,transparent)}'
++'html main .svl .srow.cur::before{width:16px;height:16px;margin-top:-8px;left:4px;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}'
++'html main .svl .srow.cur::after{background:color-mix(in srgb,var(--ink,#000) 12%,transparent)}'
++'html main .svl .srow.cur{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 12%,transparent),color-mix(in srgb,var(--acc) 3%,transparent))!important;border-radius:14px;margin:4px -10px!important;padding-left:40px!important;padding-right:12px!important}'
++'html main .svl .srow.cur::before{left:14px}html main .svl .srow.cur::after{left:21px}'
++'html main .svl .xst{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}'
++'html main .svl .xst b{font-size:15px;font-weight:800;letter-spacing:-.2px}'
++'html main .svl .xst .xsd{font-size:12px;font-weight:600;color:var(--sub)}'
++'html main .svl .xst .pill{margin:0!important;font-size:10.5px!important;padding:2px 7px!important}'
++'html main .svl .xss{font-size:11.5px;color:var(--sub);margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}'
++'html main .svl .xss em{font-style:normal;color:var(--acc);font-weight:700}'
++'html main .svl .xsm{min-width:0}html main .svl .xsa{text-align:right}'
++'html main .svl .xsa b{display:block;font-size:16px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}'
++'html main .svl .srow:not(.done) .xsa b{opacity:.55}'
++'html main .svl .srow.cur .xsa b{opacity:1;color:inherit}'+'html main .svl .srow{column-gap:18px!important}'+'html main .svl .xss{grid-column:1/-1;margin-top:3px!important}html main .svl .xst{min-width:0}'
++'</style>');
+var _rnPL=render;render=function(){_rnPL.apply(this,arguments);try{
+ var CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+     CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
+     RK={'이병':'#7c8a83','일병':'#0891b2','상병':'#16a05f','병장':'#c99a06'};
+ var ml=[].filter.call(document.querySelectorAll('#app details.monl'),function(d){var m=d.querySelector('summary');return m&&/월별 월급/.test(m.textContent)})[0];
+ if(ml&&!ml.dataset.pl){ml.dataset.pl=1;var ly=null,firstNx=true;
+  [].forEach.call(ml.querySelectorAll('.mrow'),function(r){var y=(r.dataset.m||'').slice(0,4);if(y&&y!==ly){r.insertAdjacentHTML('beforebegin','<div class="myr">'+y+'년</div>');ly=y}var mb=r.querySelector('.ml b');if(mb)mb.textContent=mb.textContent.replace(/^\d{4}년\s*/,'');
+   var ri=r.querySelector('.ml i');if(ri&&RK[ri.textContent.trim()]){ri.setAttribute('data-rk',1);ri.style.setProperty('--rk',RK[ri.textContent.trim()])}
+   var st=r.querySelector('.mr i');if(st){var t=st.textContent.trim();st.classList.add('pst');st.innerHTML=(r.classList.contains('done')?CHK:CAL)+t;
+    if(!r.classList.contains('done')&&firstNx&&/예정/.test(t)){r.classList.add('nx');firstNx=false}}})}
+ var sv=[].filter.call(document.querySelectorAll('#app details.card,#app .card'),function(c){var h=c.querySelector('summary,h2');return h&&/회차별 적립 현황/.test(h.textContent)})[0];
+ if(sv&&!sv.classList.contains('svl')){sv.classList.add('svl');
+  [].forEach.call(sv.querySelectorAll('.srow'),function(r){var L=r.firstElementChild,amt=r.querySelector('.samt');if(!L||!amt)return;
+   var nm=(L.querySelector('b')||{}).textContent||'',pills=[].map.call(L.querySelectorAll('.pill'),function(p){return p.outerHTML}).join(''),subs=[].map.call(L.querySelectorAll('.sub'),function(x){return x.textContent});
+   var d=subs[0]||'',pr=(subs[1]||'').replace(/^누적\s*원금\s*/,''),it=(subs[2]||'').replace(/^누적\s*이자\s*/,'');
+   r.innerHTML='<div class="xst"><b>'+nm+'</b>'+pills+'<span class="xsd">'+d+'</span></div><div class="xsa"><b>'+amt.textContent+'</b></div><div class="xss">원금 '+pr+' · 이자 <em>+'+it+'</em></div>'})}
 }catch(e){}};
 </script>
 </body>
