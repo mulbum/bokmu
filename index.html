@@ -5870,7 +5870,7 @@ document.head.insertAdjacentHTML('beforeend','<style>'
 +'html main .svl .xst{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}'
 +'html main .svl .xst b{font-size:15px;font-weight:800;letter-spacing:-.2px}'
 +'html main .svl .xst .xsd{font-size:12px;font-weight:600;color:var(--sub)}'
-+'html main .svl .xst .pill{margin:0!important;font-size:10.5px!important;padding:2px 7px!important}'
++'html main .svl .xst .pill,html main .svl .xsp .pill{margin:0!important;font-size:10.5px!important;padding:2px 7px!important;white-space:nowrap}html main .svl .srow.xp{position:relative}html main .svl .xsp{position:absolute;right:2px;bottom:9px;margin:0}html main .svl .xsp .pill{font-size:10px!important;padding:2px 7px!important}'
 +'html main .svl .xss{font-size:11.5px;color:var(--sub);margin-top:4px;white-space:nowrap;font-variant-numeric:tabular-nums}'
 +'html main .svl .xss em{font-style:normal;color:var(--acc);font-weight:700}'
 +'html main .svl .xsm{min-width:0}html main .svl .xsa{text-align:right}'
@@ -5891,9 +5891,9 @@ var _rnPL=render;render=function(){_rnPL.apply(this,arguments);try{
  var sv=[].filter.call(document.querySelectorAll('#app details.card,#app .card'),function(c){var h=c.querySelector('summary,h2');return h&&/회차별 적립 현황/.test(h.textContent)})[0];
  if(sv&&!sv.classList.contains('svl')){sv.classList.add('svl');
   [].forEach.call(sv.querySelectorAll('.srow'),function(r){var L=r.firstElementChild,amt=r.querySelector('.samt');if(!L||!amt)return;
-   var nm=(L.querySelector('b')||{}).textContent||'',pills=[].map.call(L.querySelectorAll('.pill'),function(p){return p.outerHTML}).join(''),subs=[].map.call(L.querySelectorAll('.sub'),function(x){return x.textContent});
+   var nm=(L.querySelector('b')||{}).textContent||'',pills=[].filter.call(L.querySelectorAll('.pill'),function(p){return !/매칭/.test(p.textContent)}).map(function(p){return p.outerHTML}).join(''),pm=[].filter.call(L.querySelectorAll('.pill'),function(p){return /매칭/.test(p.textContent)}).map(function(p){return p.outerHTML}).join('').replace('매칭지원금 없음','매칭 없음'),subs=[].map.call(L.querySelectorAll('.sub'),function(x){return x.textContent});
    var d=subs[0]||'',pr=(subs[1]||'').replace(/^누적\s*원금\s*/,''),it=(subs[2]||'').replace(/^누적\s*이자\s*/,'');
-   r.innerHTML='<div class="xst"><b>'+nm+'</b>'+pills+'<span class="xsd">'+d+'</span></div><div class="xsa"><b>'+amt.textContent+'</b></div><div class="xss">원금 '+pr+' · 이자 <em>+'+it+'</em></div>'})}
+   r.innerHTML='<div class="xst"><b>'+nm+'</b>'+pills+'<span class="xsd">'+d+'</span></div><div class="xsa"><b>'+amt.textContent+'</b></div><div class="xss">원금 '+pr+' · 이자 <em>+'+it+'</em></div>'+(pm?'<div class="xsp">'+pm+'</div>':'');if(pm)r.classList.add('xp')})}
 }catch(e){}};
 </script>
 </body>
