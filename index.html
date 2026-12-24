@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['a63c73d7dc',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['f4b7a0e2e6',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1546,7 +1546,7 @@ html[data-theme=dark] .zev-h b{color:var(--zevd)}@media(prefers-color-scheme:dar
 .zev-pg img{animation:none!important}
 
 /* 탭을 옮길 때 화면이 비었다 나타나지 않게: 처음부터 내용이 보이는 채로 살짝 올라오며 진해짐 */
-@media(prefers-reduced-motion:no-preference){@keyframes viewIn{from{opacity:.7;transform:translateY(8px)}to{opacity:1;transform:none}}#app.vin{animation:viewIn .3s cubic-bezier(.2,.8,.2,1)}}
+@media(prefers-reduced-motion:no-preference){@keyframes viewIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}#app.vin{animation:viewIn .32s cubic-bezier(.2,.8,.2,1)}}
 html:not(.zevL) :is(.zel,.zeh,.zeb,.zev-o,.zer){animation:none}
 </style>
 <style>.bkx.warn{padding-top:24px;background:linear-gradient(160deg,#3a2a0c 0%,#241a10 55%,#17120d 100%);border-color:rgba(255,190,70,.35);box-shadow:0 14px 34px -14px rgba(120,80,10,.55)}.bkx.warn:before{background:radial-gradient(circle,rgba(255,184,60,.3),rgba(255,184,60,0) 70%)}.bkx.warn.hot{background:linear-gradient(160deg,#4a1412 0%,#2c0f12 55%,#1a0b0e 100%);border-color:rgba(255,90,70,.45);box-shadow:0 14px 34px -14px rgba(140,20,10,.6)}.bkx.warn.hot:before{background:radial-gradient(circle,rgba(255,80,60,.35),rgba(255,80,60,0) 70%)}.bkx-tape{position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,#ffb53a 0 10px,#1b140a 10px 20px);opacity:.95}.bkx.hot .bkx-tape{background:repeating-linear-gradient(-45deg,#ff5a44 0 10px,#1c0b0b 10px 20px)}.bkx.warn .bkx-i{color:#ffb53a;background:rgba(255,181,58,.14);box-shadow:inset 0 0 0 1px rgba(255,181,58,.5);animation:bkp 1.8s ease-in-out infinite}.bkx.warn.hot .bkx-i{color:#ff6a52;background:rgba(255,90,70,.14);box-shadow:inset 0 0 0 1px rgba(255,100,80,.55)}@keyframes bkp{0%,100%{transform:scale(1)}50%{transform:scale(1.07);filter:drop-shadow(0 0 6px rgba(255,170,60,.6))}}@media (prefers-reduced-motion:reduce){.bkx.warn .bkx-i{animation:none}}.bkx.warn .bkx-e{color:#ffb53a}.bkx.warn.hot .bkx-e{color:#ff7a62}.bkx.cmp{margin:0 0 12px;padding:18px 14px 10px;border-radius:20px}.bkx.cmp .bkx-tape{height:6px}.bkx.cmp .bkx-i{width:38px;height:38px;border-radius:12px}.bkx.cmp .bkx-e{font-size:12px}.bkx.cmp .bkx-t{font-size:17px;margin-top:1px}.bkx.cmp .bkx-p{margin-top:8px;font-size:13px;line-height:1.5}.bkx.cmp .bkx-go{min-height:50px;margin-top:10px;border-radius:14px;font-size:16px}.bkx.cmp .bkx-r{margin-top:4px;gap:4px}.bkx.cmp .bkx-c{min-height:40px;border:0;background:none;color:rgba(238,245,241,.85);font-size:13.5px;text-align:left;padding:0 6px;text-decoration:underline;text-underline-offset:3px}.bkx.cmp .bkx-l{min-height:40px;margin-left:auto}.bkx-d{position:relative;display:inline-block;margin-top:12px;padding:6px 10px;border-radius:9px;font-size:12.5px;font-weight:700;color:#ffd58a;background:rgba(255,181,58,.12);border:1px solid rgba(255,181,58,.28)}.bkx.hot .bkx-d{color:#ffb3a5;background:rgba(255,90,70,.12);border-color:rgba(255,100,80,.32)}
@@ -6893,7 +6893,7 @@ function zevDark(){var t=document.documentElement.getAttribute('data-theme');ret
 function zevNow(){return !S.start||document.querySelector('.zsw,#zsw')?'':zevKind()}
 function zevGo(){var k=zevNow();ZEV.dk=zevDark();var nw=k+tab;var sn=ZEV.sn||(ZEV.sn={}),nx=nw!==ZEV.last;document.documentElement.classList.toggle('zevA',nx&&!sn[nw]);if(nx)document.documentElement.classList.toggle('zevL',!sn[nw]);sn[nw]=1;ZEV.last=nw;zevDeco(k);ZEV.ah=document.getElementById('app').offsetHeight;if(!k){ZEV.end=0;ZEV.k='';ZEV.P=[];ZEV.B=[];if(ZEV.g)ZEV.g.clearRect(0,0,ZEV.W,ZEV.H);return}
  if(ZEV.k!==k){ZEV.k=k;ZEV.P=[];ZEV.B=[];zevRun(k,k==='promo'?3500:k==='done'||k==='lib'?5500:4500)}}
-var _rnEV=render;render=function(){/* 다시 그리는 동안 화면 길이가 잠깐 줄어 위로 튀는 것 방지 */var A=document.getElementById('app');A.style.minHeight=A.offsetHeight+'px';try{_rnEV.apply(this,arguments);try{zevGo()}catch(e){console.error(e)}}finally{A.style.minHeight=''}};
+var _rnEV=render;render=function(){/* 다시 그리는 동안 화면 길이가 잠깐 줄어 위로 튀는 것 방지 */var A=document.getElementById('app');A.style.minHeight=A.offsetHeight+'px';try{_rnEV.apply(this,arguments);try{zevGo()}catch(e){console.error(e)}}finally{A.style.minHeight='';/* 앞 화면이 더 길었을 때 길이가 바뀐 걸로 착각해 소품을 두 번 그리지 않게 */if(ZEV.k)ZEV.ah=A.offsetHeight}};
 document.addEventListener('visibilitychange',function(){if(document.hidden){cancelAnimationFrame(ZEV.raf);ZEV.raf=0;ZEV.P=[];ZEV.B=[];if(ZEV.g)ZEV.g.clearRect(0,0,ZEV.W,ZEV.H)}});
 (function(){var w=innerWidth;addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;ZEV.end=0;ZEV.P=[];ZEV.B=[];try{zevDeco(zevNow())}catch(e){}}})})();
 /* 칸을 펼치거나 글꼴이 늦게 떠서 높이가 바뀌면 소품 자리를 다시 잡음 */
@@ -6930,6 +6930,9 @@ var _zdEom=zpyDet;zpyDet=function(x){var h=_zdEom(x),m=calcMonth(x.y);if(!m.eIn&
  if(m.eOut){var q=m.eOut.p,done=payDate(ymOf(q))<=today();s+=r(f(m.eOut.d)+' 비번은 '+(q.getMonth()+1)+'월에',done?'지급 완료':'지급 예정')}
  if(m.eIn)s+=r(f(m.eIn.p)+' 야간 + '+f(m.eIn.d)+' 비번','함께 지급');
  var t=document.createElement('div');t.innerHTML=h;var b=t.querySelector('.zx1');if(!b)return h;b.insertAdjacentHTML('beforeend',s);return t.innerHTML};
+/* 같은 값이면 다시 계산하지 않고 앞의 답을 씀 (탭 이동이 버벅이지 않게) */
+var _pdM={},_pdF=pd;pd=function(s){if(typeof s!=='string'||!s)return _pdF(s);var v=_pdM[s];if(v===undefined)v=_pdM[s]=_pdF(s).getTime();return new Date(v)};
+var _bdM={},_bdN=0,_bdF=bankDeps;bankDeps=function(b){var e=endD(),k=[S.start,e?+e:'',b.amt,b.day,S.savFirst,savMax()].join('|'),v=_bdM[k];if(!v){if(++_bdN>60){_bdM={};_bdN=1}v=_bdM[k]=_bdF(b)}return v.slice()};
 try{render()}catch(e){console.error(e)}
 </script>
 <script>document.documentElement.classList.remove('zboot','zsnp');
