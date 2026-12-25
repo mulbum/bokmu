@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['7cb86503b8',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['56b47b0c1c',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1584,6 +1584,7 @@ html,body,#app{overflow-anchor:none}
 .zst-g i{max-width:23px}.zst-g .n,.zst-g .p,.zst-g .f{font-size:0}.zst-g .f{position:relative}.zst-g .f::after{content:"";width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--ink) 20%,transparent)}
 .zst-g q{quotes:none}@media(max-width:350px){.zst-g q{display:none}.zst-g i{max-width:18px}.zst-w{letter-spacing:-.03em}}
 @media(max-height:660px){.zst-g{gap:4px 1px!important}.zst-b p{margin-bottom:6px}.zpk-a{padding:10px 14px 11px}.zpk-2 button{min-height:48px}.zpk-2{margin-top:12px}.zpk-l{margin-top:4px;padding:9px 20px}.zst-w{margin-top:10px}.zst-w>b{margin-bottom:0}}
+.prl.prk span{display:flex;align-items:center;gap:6px;color:var(--sub)}.prl.prk svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 /* 특별한 날 테마 */
 .zev-k{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 html body .hero>.zev.zev-d{position:absolute!important;right:17px;left:auto;margin:0!important;pointer-events:none;z-index:1}.zev-c{position:relative;height:0;z-index:3;pointer-events:none}.zev-c i,.zev-n{position:absolute;left:-8px;right:-8px;top:-9px;height:55px;box-sizing:border-box;border:0 solid transparent;border-width:0 72px;border-image-slice:0 216 fill;border-image-width:0 72px;border-image-repeat:stretch;filter:drop-shadow(0 2px 2px rgba(4,45,30,.3));pointer-events:none}
@@ -3737,6 +3738,7 @@ function payRecOpen(y){prClose();var c=Math.round(calcMonth(y).total),r=prGet(y)
 function prAct(y){var r=prGet(y);return r&&payDate(y)<=today()?r:null}
 function payRecHTML(y,compact){var r=prAct(y),c=Math.round(calcMonth(y).total),go=' onclick="payRecOpen(\''+y+'\')"';
  if(r){var d=r.a-c,dt=d===0?'계산과 같음':(d>0?'+':'−')+won(Math.abs(d)),cl=d<0?'neg':d>0?'pos':'eq';
+  if(d===0)return '<button class="prl rc prk"'+go+'><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>통장과 맞는지 확인했어요</span><b>수정<i>›</i></b></button>';
   if(compact)return '<button class="prl rc"'+go+'><span><em class="prx">실제 입금액 · </em>계산 '+won(c)+'</span><b class="'+cl+'">'+dt+'<i>›</i></b></button>';
   return '<button class="prl rc pm"'+go+'><span><em>차이 이유</em><small>'+(r.m?esc(r.m):'적어두지 않았어요')+'</small></span><b>수정<i>›</i></b></button>'}
  if(payDate(y)<=today())return '<button class="prl pn"'+go+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span><b>계산과 다르게 들어왔나요?</b><small>실제 금액을 적으면 바뀌어요</small></span><em>기록하기</em></button>';
@@ -3747,7 +3749,7 @@ var _paPR=payAll;payAll=function(){var r=_paPR();r.all=0;r.got=0;r.list.forEach(
 var _payPR=pay;pay=function(){var h=_payPR();if(tab!=='pay'||!pd(S.start))return h;var tmp=document.createElement('div');tmp.innerHTML=h;
  var mon=[].filter.call(tmp.querySelectorAll('.p2c'),function(c){var t=c.querySelector('.p2t');return t&&/근무분$/.test(t.textContent)&&!c.classList.contains('p2in')})[0];
  if(mon){var x=payRecHTML(ym,false);if(x)mon.insertAdjacentHTML('beforeend',x);var rr=prAct(ym);
-  if(rr){var cv=Math.round(calcMonth(ym).total),df=rr.a-cv,bg=mon.querySelector('.p2big'),sb=mon.querySelector('.p2sub'),br=mon.querySelector('.p2bar');
+  if(rr&&rr.a!==Math.round(calcMonth(ym).total)){var cv=Math.round(calcMonth(ym).total),df=rr.a-cv,bg=mon.querySelector('.p2big'),sb=mon.querySelector('.p2sub'),br=mon.querySelector('.p2bar');
    if(bg)bg.textContent=won(rr.a);
    if(sb)sb.innerHTML='<span class="prtag">실제 입금</span>'+(df===0?'계산과 같아요':'계산보다 <b class="'+(df<0?'neg':'pos')+'">'+won(Math.abs(df))+(df<0?' 적게':' 많이')+'</b> 들어왔어요');
    if(br)br.insertAdjacentHTML('beforebegin','<div class="prcal"><span>계산 내역</span><b>'+won(cv)+'</b></div>')}}
@@ -3760,7 +3762,7 @@ var _payPR=pay;pay=function(){var h=_payPR();if(tab!=='pay'||!pd(S.start))return
  [].forEach.call(tmp.querySelectorAll('summary .sms'),function(c){c.innerHTML=c.innerHTML.replace(/(회차) · /,'$1<span class="smx"> · ')+(/회차 · /.test(c.textContent)?'</span>':'')});
  [].forEach.call(tmp.querySelectorAll('.p2sub'),function(c){if(/연 [\d.]+% · 매칭지원금/.test(c.textContent))c.innerHTML=c.innerHTML.replace(/(연 [\d.]+%) · (매칭지원금)/,'$1<span class="nbx"> · </span><br class="nbr">$2')});
  return tmp.innerHTML};
-function prRows(){if(tab!=='pay')return;[].forEach.call(document.querySelectorAll('main .mrow[data-m]'),function(row){var y=row.getAttribute('data-m'),r2=prAct(y),it=row.querySelector('.mr i');if(!r2||!it||it.dataset.pr)return;it.dataset.pr=1;var d2=r2.a-Math.round(calcMonth(y).total);
+function prRows(){if(tab!=='pay')return;[].forEach.call(document.querySelectorAll('main .mrow[data-m]'),function(row){var y=row.getAttribute('data-m'),r2=prAct(y),it=row.querySelector('.mr i');if(!r2||!it||it.dataset.pr)return;it.dataset.pr=1;var d2=r2.a-Math.round(calcMonth(y).total);if(!d2)return;
  it.innerHTML='<span class="prtag">실제</span>'+(d2===0?'계산과 같음':'계산보다 '+(d2>0?'+':'−')+won(Math.abs(d2)))})}
 var _rnPR=render;render=function(){var r=_rnPR.apply(this,arguments);prRows();return r};
 /* 휴가 탭: 규정 한눈에 + 병가 30일 경고 */
@@ -6576,7 +6578,7 @@ function zpyWhy(a,b){var d=Math.round(b.v)-Math.round(a.v),m=calcMonth(a.y),n=ca
 function zpyRow(L,i){var x=L[i],a=L[i-1],b=L[i+1],df=function(q){return q?'<div class="zq"><b class="'+(q.d>0?'up':'')+'">'+(q.d?(q.d>0?'+':'−')+won(Math.abs(q.d)):'0원')+'</b><span>'+q.w+'</span><svg viewBox="0 0 64 14" width="64" height="14" aria-hidden="true"><path d="M2 12C14 2 48 2 61 10M62 3.5V11H54.5"/></svg></div>':'<div class="zq"></div>'};
  var ce=function(q,t){return q?'<button type="button" class="ze" data-i="'+L.indexOf(q)+'"><span>'+zpyM(q.y)+'월</span><b>'+zpyW(q.v)+'</b></button>':'<div class="ze no">'+t+'</div>'};
  return '<div class="zw">'+df(a&&zpyWhy(a,x))+df(b&&zpyWhy(x,b))+'</div><div class="zf">'+ce(a,'복무 시작')+'<div class="ze on"><span>'+zpyM(x.y)+'월</span><b>'+zpyW(x.v)+'</b></div>'+ce(b,'소집해제')+'</div>'}
-function zpyDet(x){var y=x.y,m=calcMonth(y),q=y.split('-'),d=payDate(y),dn=d<=today(),wd=m.wd,cm=Math.max(0,wd-m.dm),ct=Math.max(0,wd-m.dt),lost=cm*(+S.meal||0)+ct*(+S.trans||0),rr=prAct(y),cv=Math.round(m.total);
+function zpyDet(x){var y=x.y,m=calcMonth(y),q=y.split('-'),d=payDate(y),dn=d<=today(),wd=m.wd,cm=Math.max(0,wd-m.dm),ct=Math.max(0,wd-m.dt),lost=cm*(+S.meal||0)+ct*(+S.trans||0),rr=prAct(y),cv=Math.round(m.total);if(rr&&rr.a===cv)rr=null;
  var row=function(k,n,sub,old,v){return '<div class="zg"><i class="'+k+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ZPYI[k]+'</svg></i><span>'+n+(sub?' <small>'+sub+'</small>':'')+'</span>'+(old?'<s>'+Math.round(old).toLocaleString('ko-KR')+'</s>':'')+'<b>'+zpyW(v)+'</b></div>'};
  var h='<div class="zt"><b>'+q[0]+'년 '+(+q[1])+'월 근무분 <small>'+m.rank+' 기준</small></b><span class="'+(dn?'ok':'')+'">'+p2md(d)+(dn?' 입금 완료':' 입금')+'</span></div>';
  if(rr){var df=rr.a-cv;h+='<div class="zrec"><span class="prtag">실제 입금</span>'+(df===0?'계산과 같아요':'계산보다 <b class="'+(df<0?'neg':'pos')+'">'+won(Math.abs(df))+(df<0?' 적게':' 많이')+'</b> 들어왔어요')+'</div>'}
