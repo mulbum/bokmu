@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['4e6d96bbe4',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['7cb86503b8',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1580,6 +1580,10 @@ html,body,#app{overflow-anchor:none}
 .zst-g i{position:relative}.zst-g u{position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0}.zst-b p b{transform-origin:100% 60%}
 @media(prefers-reduced-motion:no-preference){.zst-g .h{animation:zstI .3s cubic-bezier(.2,1.5,.4,1)}.zst-g .h u{animation:zstR .5s ease-out}}@keyframes zstI{0%{transform:scale(.82) rotate(-8deg)}55%{transform:scale(1.14) rotate(-8deg)}100%{transform:rotate(-8deg)}}@keyframes zstR{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
 @media(max-height:660px){.zpk-a{padding:13px 14px 14px}.zpk-a>b{font-size:32px}.zst-b{padding:11px 14px 13px}.zst-g{gap:5px 4px}.zst-w{margin-top:12px;font-size:13px;line-height:1.5}.zpk-s .zs-sh{padding-top:16px!important}.zpo{max-height:calc(100vh - 352px)}}
+.zst-g{grid-template-columns:27px repeat(12,minmax(0,1fr))!important;gap:7px 2px!important;align-items:center}.zst-g>em{grid-column:1;justify-self:start;font-style:normal;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}.zst-g s{text-decoration:none;font-size:10px;font-weight:600;color:var(--sub);letter-spacing:-.05em;white-space:nowrap}
+.zst-g i{max-width:23px}.zst-g .n,.zst-g .p,.zst-g .f{font-size:0}.zst-g .f{position:relative}.zst-g .f::after{content:"";width:5px;height:5px;border-radius:50%;background:color-mix(in srgb,var(--ink) 20%,transparent)}
+.zst-g q{quotes:none}@media(max-width:350px){.zst-g q{display:none}.zst-g i{max-width:18px}.zst-w{letter-spacing:-.03em}}
+@media(max-height:660px){.zst-g{gap:4px 1px!important}.zst-b p{margin-bottom:6px}.zpk-a{padding:10px 14px 11px}.zpk-2 button{min-height:48px}.zpk-2{margin-top:12px}.zpk-l{margin-top:4px;padding:9px 20px}.zst-w{margin-top:10px}.zst-w>b{margin-bottom:0}}
 /* 특별한 날 테마 */
 .zev-k{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 html body .hero>.zev.zev-d{position:absolute!important;right:17px;left:auto;margin:0!important;pointer-events:none;z-index:1}.zev-c{position:relative;height:0;z-index:3;pointer-events:none}.zev-c i,.zev-n{position:absolute;left:-8px;right:-8px;top:-9px;height:55px;box-sizing:border-box;border:0 solid transparent;border-width:0 72px;border-image-slice:0 216 fill;border-image-width:0 72px;border-image-repeat:stretch;filter:drop-shadow(0 2px 2px rgba(4,45,30,.3));pointer-events:none}
@@ -7017,7 +7021,8 @@ function zPayQ(){if(!pd(S.start)||tab!=='home'||ZS.sh||ZS.w||document.hidden||do
  zPayQOpen(y,k)}
 var _zcPQ=zShClose;zShClose=function(){if(ZS.sh&&ZS.sh._lock)return;return _zcPQ.apply(this,arguments)};
 /* 월급 도장: 확인한 달은 도장, 지난달은 빈칸, 앞으로 받을 달은 점 */
-function zpkSt(now,hot){var L=payAll().list,c=0,h=L.map(function(q){var d=!!prGet(q.y),m=+q.y.split('-')[1],n=hot&&hot.indexOf(q.y);if(d)c++;return '<i data-m="'+m+'" class="'+(d?'d':q.y===now?'n':q.p?'p':'f')+(d&&hot&&n>=0?' h':'')+'"'+'>'+(d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8"/></svg>':m)+'</i>'}).join('');return '<div class="zst-b"><p><span>월급 도장</span><b>'+c+'<em> / '+L.length+'</em></b></p><div class="zst-g" style="grid-template-columns:repeat('+Math.ceil(L.length/2)+',1fr)">'+h+'</div></div>'}
+function zpkSt(now,hot){var L=payAll().list,c=0,Y={},h;L.forEach(function(q){var d=!!prGet(q.y),a=q.y.split('-'),m=+a[1],n=hot?hot.indexOf(q.y):-1;if(d)c++;(Y[a[0]]=Y[a[0]]||[]).push('<i data-m="'+m+'" style="grid-column:'+(m+1)+'" class="'+(d?'d':q.y===now?'n':q.p?'p':'f')+(d&&n>=0?' h':'')+'">'+(d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8"/></svg>':m)+'</i>')});
+ h=Object.keys(Y).sort().map(function(y){return '<em>'+y.slice(2)+'년</em>'+Y[y].join('')}).join('');return '<div class="zst-b"><p><span>확인한 달</span><b>'+c+'<em> / '+L.length+'달</em></b></p><div class="zst-g"><em></em>'+[1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){return '<s style="grid-column:'+(m+1)+'">'+m+'<q>월</q></s>'}).join('')+h+'</div></div>'}
 function zpkOk(t,hot){return '<div class="zpk-ok"><b>'+t+'</b><small>'+(payAll().list.some(function(q){return q.p&&!prGet(q.y)})?'지금까지 받은 월급':'지금까지 실제로 받은 월급')+'</small><strong>'+won(payAll().got)+'</strong>'+zpkSt('',hot)+'</div>'}
 /* 도장 모션: 도장이 내려와 칸마다 쾅 찍고 올라감. 걸리는 시간(ms)을 돌려줌 */
 function zpkGo(x,t,hot){var s=x.querySelector('.zs-s'),h0=s.offsetHeight;s.innerHTML=zpkOk(t,hot);var q=matchMedia('(prefers-reduced-motion:reduce)').matches,E=[].slice.call(s.querySelectorAll('.zst-g .h')),n=E.length;if(q||!n||!s.animate)return 0;
@@ -7042,6 +7047,8 @@ function zPayOld(L){var E={},ed=null,pen='<svg viewBox="0 0 24 24" aria-hidden="
    var i=W.querySelector('input');if(i){i.focus();i.oninput=function(){var n=+i.value.replace(/[^0-9]/g,'').slice(0,8)||0;i.value=n?zNum(n):'';if(n>=1000)E[ed]=n;else delete E[ed];var c=Object.keys(E).filter(function(k){return E[k]!==cal(k)}).length;B.textContent=c?c+'개 고치고 저장':'모두 맞아요'};i.onkeydown=function(e){if(e.key==='Enter'){ed=null;draw()}}}};draw();
   zWire(x,{ed:function(y){ed=y.length>4?y:null;draw()},all:function(){L.forEach(function(q){prGet(q.y);S.paid[q.y]={a:E[q.y]||cal(q.y),m:''}});save();render();var tm=zpkGo(x,'모두 확인했어요',L.map(function(q){return q.y}).reverse());setTimeout(function(){x._lock=false;if(ZS.sh===x)zShClose()},tm+1700)},skip:function(){S.payOld=last;save();x._lock=false;zShClose()}})})}
 if(pd(S.start))setTimeout(function(){try{zPayQ()}catch(e){console.error(e)}},1800);
+/* 다른 탭에 있다가 현황으로 와도 물어봄 */
+var _pqB=tab,_pqT=0,_pqR=render;render=function(){var r=_pqR.apply(this,arguments);if(tab!==_pqB){_pqB=tab;clearTimeout(_pqT);if(tab==='home')_pqT=setTimeout(function(){try{zPayQ()}catch(e){}},700)}return r};
 /* 앱을 끄지 않고 다시 열었을 때도 물어봄 */
 document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(function(){try{zPayQ()}catch(e){}},700)});
 
