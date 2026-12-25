@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['1268655e13',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['4e6d96bbe4',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1526,6 +1526,60 @@ html,body,#app{overflow-anchor:none}
 .zs-dl{padding:3px 16px}.zs-dl>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;padding:12px 0}.zs-dl>div+div{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
 .zs-dl p{display:flex;align-items:center;gap:7px;margin:0 0 0 auto;font-size:15px;color:var(--sub)}.zs-dl p b{font-size:16px;font-weight:700;color:var(--acc)}.zs-dl svg{width:15px;height:15px;flex:none}
 .zs-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.zs-2 .zs-b2{margin:0;padding:0 4px;font-size:15px;white-space:nowrap;letter-spacing:-.02em}
+
+/* 실제 금액 기록: 눈에 띄는 카드 */
+.prl.pn,.zph .prl.pn{gap:11px;margin-top:14px;padding:13px 12px 13px 14px;border:1.5px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:18px;background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.prl.pn>svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prl.pn span{flex:1;min-width:0}.prl.pn span b{display:block;font-size:15px;font-weight:700;color:var(--ink);white-space:normal;word-break:keep-all;line-height:1.35}
+.prl.pn small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:var(--sub);word-break:keep-all;line-height:1.4}
+.prl.pn em{flex:none;font-style:normal;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#25a566,#177a48);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap}
+@media(max-width:350px){.prl.pn{flex-wrap:wrap}.prl.pn span{flex:1 1 70%}.prl.pn em{flex:1 1 100%;text-align:center}}
+
+/* 월급 확인 창: 명세표 한 장 */
+.zpk{position:relative;border-radius:22px;background:color-mix(in srgb,var(--acc) 8%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 20%,transparent)}
+.zpk-a{padding:18px 16px 16px;text-align:center}.zpk-i{display:block;width:76px;height:62px;margin:0 auto 10px;overflow:visible}
+.zpk-a>b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:2px 0 4px;color:var(--ink);font-variant-numeric:tabular-nums}.zpk-a em{font-style:normal;font-size:19px;margin-left:2px}
+.zpk-a small{display:block;margin-top:0;font-size:13px;font-weight:500;color:var(--sub)}
+.zpk-b{position:relative;display:flex;border-top:1.5px dashed color-mix(in srgb,var(--acc) 38%,transparent);padding:14px 6px 16px}
+.zpk-b::before,.zpk-b::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--card)}.zpk-b::before{left:-9px}.zpk-b::after{right:-9px}
+.zpk-b>div{flex:1;min-width:0;text-align:center}.zpk-b>div+div{border-left:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.zpk-b small{display:block;font-size:12.5px;font-weight:600;color:var(--sub);white-space:nowrap}.zpk-b i{font-style:normal;font-weight:500;opacity:.85}.zpk-b b{display:block;margin-top:4px;font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.zpk-b .g b{color:var(--acc)}.zpk-b .b b{color:#2f6fd6}.zpk-b .y b{color:#b06a00}
+.zpk-2{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;margin-top:20px}.zpk-2 button{margin:0;min-height:58px;font-size:17px;font-weight:700}.zpk-2 .zs-b{display:flex;align-items:center;justify-content:center;gap:7px}.zpk-2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.zpk-l{display:block;margin:8px auto -6px;padding:12px 20px;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--sub)}
+.zpk-ok{padding:34px 16px 30px;text-align:center}.zpk-ok svg{width:72px;height:72px;fill:none;stroke-linecap:round;stroke-linejoin:round}.zpk-ok circle{fill:color-mix(in srgb,var(--acc) 15%,transparent);stroke:var(--acc);stroke-width:3}.zpk-ok path{stroke:var(--acc);stroke-width:5.5;stroke-dasharray:46}
+.zpk-ok b{display:block;margin-top:12px;font-size:21px;font-weight:800;color:var(--ink)}.zpk-ok small{display:block;margin-top:14px;font-size:13.5px;color:var(--sub)}.zpk-ok strong{display:block;margin-top:2px;font-size:25px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){.zpk-c{animation:zqC .75s cubic-bezier(.3,0,.4,1) .2s backwards}.zpk-ok svg{animation:zqP .35s cubic-bezier(.2,1.5,.4,1)}.zpk-ok path{animation:zqK .4s ease-out .15s backwards}}
+@keyframes zqC{0%{transform:translateY(-26px);opacity:0}55%{transform:translateY(5px);opacity:1}78%{transform:translateY(-3px)}100%{transform:none}}@keyframes zqP{from{transform:scale(.6);opacity:0}}@keyframes zqK{from{stroke-dashoffset:46}}
+.zpk-w{list-style:none;margin:18px 4px 0;padding:0;display:grid;gap:11px}.zpk-w li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:var(--sub);word-break:keep-all}.zpk-w b{color:var(--ink);font-weight:700}
+.zpk-w svg{flex:none;width:20px;height:20px;margin-top:.5px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.zpk-w span{min-width:0}
+@media(max-height:660px){.zpk-i{display:none}.zpk-a{padding-top:14px}.zpk-w{margin-top:14px;gap:8px}.zpk-w li{font-size:13.5px}.zpk-2{margin-top:15px}.zpk-2 button{min-height:52px}}
+#zss svg.zpk-i{stroke:none;stroke-width:0;fill:none}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .zpk-b .b b{color:#7fb0ff}html:not([data-theme=light]) .zpk-b .y b{color:#f2b84b}}html[data-theme=dark] .zpk-b .b b{color:#7fb0ff}html[data-theme=dark] .zpk-b .y b{color:#f2b84b}
+.zpk-s .zs-x,.zpk-s .zs-s::before{display:none}.zpk-a{padding:22px 16px 24px}.zpk-a>b{font-size:38px;margin:4px 0 0}
+.zpk-q{margin:0 4px 10px;font-size:14px;color:var(--sub)}.zpk-n{display:flex;align-items:baseline;gap:6px;padding:17px 18px;border-radius:18px;background:color-mix(in srgb,var(--acc) 8%,var(--card));box-shadow:inset 0 0 0 2px var(--acc)}
+.zpk-n input{flex:1;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0;text-align:right;font:inherit;font-size:32px!important;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}.zpk-n span{font-size:19px;font-weight:700;color:var(--ink)}
+.zpk-d{min-height:21px;margin:10px 6px 0;text-align:right;font-size:14px;font-weight:600;color:var(--sub)}.zpk-d+.zpk-2{margin-top:14px}
+.zpk-s .zs-sh::before,.zpk-s .zs-sh::after{display:none!important}.zpk-s .zs-sh{padding-top:24px!important}
+.zpo-t{margin:0 4px 12px;font-size:14.5px;color:var(--sub)}.zpo-t b{color:var(--ink);font-weight:700}
+.zpo{max-height:min(calc(100vh - 330px),336px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:20px;background:color-mix(in srgb,var(--ink) 4.5%,var(--card));padding:0 16px}
+.zpo>*{display:flex;align-items:center;gap:9px;width:100%;min-height:54px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;color:var(--ink);text-align:left}.zpo>*+*{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.zpo span{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--sub);white-space:nowrap}.zpo b{font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums}.zpo .ch b{color:#c77700}.zpo svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zpo label input{width:138px;margin:0!important;padding:8px 10px!important;border:0!important;border-radius:11px!important;outline:0;background:var(--card)!important;box-shadow:inset 0 0 0 2px var(--acc)!important;text-align:right;font:inherit;font-size:16.5px!important;font-weight:700;color:var(--ink)}.zpo i{font-style:normal;font-size:15px;font-weight:600}
+.zpo-b{margin-top:18px}
+.zpo>*{margin:0!important}
+.zst-b{position:relative;border-top:1.5px dashed color-mix(in srgb,var(--acc) 38%,transparent);padding:14px 16px 18px}.zpk .zst-b::before,.zpk .zst-b::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--card)}.zpk .zst-b::before{left:-9px}.zpk .zst-b::after{right:-9px}
+.zst-b p{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 11px;font-size:13.5px;font-weight:600;color:var(--sub)}.zst-b p b{display:inline;margin:0;font-size:16px;font-weight:800;color:var(--acc)}.zst-b em{font-style:normal;font-size:13px;font-weight:600;color:var(--sub)}
+.zst-g{display:grid;gap:8px 5px;justify-items:center}.zst-g i{display:flex;align-items:center;justify-content:center;width:100%;max-width:27px;aspect-ratio:1;border-radius:50%;font-style:normal;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.zst-g .d{background:var(--acc);color:#fff;transform:rotate(-8deg)}html:not([data-theme=light]) .zst-g .d{color:light-dark(#fff,#08331d)}.zst-g .d svg{width:72%;height:72%;margin:0;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.zst-g .d path{stroke:currentColor;stroke-width:3.4;stroke-dasharray:none;animation:none}
+.zst-g .n{box-shadow:inset 0 0 0 2px var(--acc);color:var(--acc);background:var(--card)}.zst-g .p{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent);color:var(--sub)}.zst-g .f{color:color-mix(in srgb,var(--ink) 30%,transparent);font-weight:500}
+.zst-w{margin:16px 4px 0;font-size:14px;line-height:1.55;color:var(--sub);word-break:keep-all}.zst-w b{color:var(--ink);font-weight:700}.zst-w>b{display:block;font-size:14.5px;margin-bottom:3px}.zst-w p{margin:0}
+.zpk-ok .zst-b{margin-top:22px;padding:18px 4px 4px}.zpk-ok{padding:28px 16px 22px}.zpk-ok>b{margin-top:0}.zpk-ok .zst-g svg{animation:none}
+@media(prefers-reduced-motion:no-preference){.zst-g .n{animation:zstN 1.6s ease-in-out infinite}.zst-g .h{animation:zstH .42s cubic-bezier(.3,1.5,.5,1) backwards}}@keyframes zstN{50%{box-shadow:inset 0 0 0 2px var(--acc),0 0 0 5px color-mix(in srgb,var(--acc) 20%,transparent)}}@keyframes zstH{0%{transform:scale(2.6) rotate(14deg);opacity:0}60%{transform:scale(.88) rotate(-10deg);opacity:1}100%{transform:rotate(-8deg)}}
+.zst-t{position:absolute;left:0;top:0;width:46px;height:58px;pointer-events:none;z-index:3;transform-origin:50% 95%;filter:drop-shadow(0 7px 6px rgba(0,0,0,.28))}.zst-t svg{display:block!important;width:46px!important;height:58px!important;margin:0!important;fill:none;stroke:none!important;animation:none!important}.zst-t path{stroke:none!important;animation:none!important}
+.zst-g i{position:relative}.zst-g u{position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0}.zst-b p b{transform-origin:100% 60%}
+@media(prefers-reduced-motion:no-preference){.zst-g .h{animation:zstI .3s cubic-bezier(.2,1.5,.4,1)}.zst-g .h u{animation:zstR .5s ease-out}}@keyframes zstI{0%{transform:scale(.82) rotate(-8deg)}55%{transform:scale(1.14) rotate(-8deg)}100%{transform:rotate(-8deg)}}@keyframes zstR{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
+@media(max-height:660px){.zpk-a{padding:13px 14px 14px}.zpk-a>b{font-size:32px}.zst-b{padding:11px 14px 13px}.zst-g{gap:5px 4px}.zst-w{margin-top:12px;font-size:13px;line-height:1.5}.zpk-s .zs-sh{padding-top:16px!important}.zpo{max-height:calc(100vh - 352px)}}
 /* 특별한 날 테마 */
 .zev-k{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 html body .hero>.zev.zev-d{position:absolute!important;right:17px;left:auto;margin:0!important;pointer-events:none;z-index:1}.zev-c{position:relative;height:0;z-index:3;pointer-events:none}.zev-c i,.zev-n{position:absolute;left:-8px;right:-8px;top:-9px;height:55px;box-sizing:border-box;border:0 solid transparent;border-width:0 72px;border-image-slice:0 216 fill;border-image-width:0 72px;border-image-repeat:stretch;filter:drop-shadow(0 2px 2px rgba(4,45,30,.3));pointer-events:none}
@@ -3681,7 +3735,7 @@ function payRecHTML(y,compact){var r=prAct(y),c=Math.round(calcMonth(y).total),g
  if(r){var d=r.a-c,dt=d===0?'계산과 같음':(d>0?'+':'−')+won(Math.abs(d)),cl=d<0?'neg':d>0?'pos':'eq';
   if(compact)return '<button class="prl rc"'+go+'><span><em class="prx">실제 입금액 · </em>계산 '+won(c)+'</span><b class="'+cl+'">'+dt+'<i>›</i></b></button>';
   return '<button class="prl rc pm"'+go+'><span><em>차이 이유</em><small>'+(r.m?esc(r.m):'적어두지 않았어요')+'</small></span><b>수정<i>›</i></b></button>'}
- if(payDate(y)<=today())return '<button class="prl"'+go+'><span>계산과 다르게 들어왔나요?</span><b>실제 금액 기록<i>›</i></b></button>';
+ if(payDate(y)<=today())return '<button class="prl pn"'+go+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span><b>계산과 다르게 들어왔나요?</b><small>실제 금액을 적으면 바뀌어요</small></span><em>기록하기</em></button>';
  return ''}
 /* 기록한 달은 실제 금액으로: 들어오는 돈·누적·그래프 */
 var _cashPR=cash;cash=function(y){var c=_cashPR(y),r=c&&c.py?prAct(c.py):null;if(r&&c.has){c.calc=c.inc;c.inc=r.a;c.left=r.a-(c.si?c.si.amt:0);c.real=r.a+(c.si?c.si.match:0);c.rec=true}return c};
@@ -5724,7 +5778,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='5.0';APP_DATE='2026.12.25';
+APP_VER='5.1';APP_DATE='2026.12.25';
 /* 메모 칸: 글이 길어지면 칸도 같이 늘어남 */
 document.head.insertAdjacentHTML('beforeend','<style>textarea.mta,textarea.dsta{overflow-y:hidden;overflow-x:hidden;display:block;padding-top:12px;padding-bottom:12px;line-height:22px;transition:none}textarea.mta{min-height:92px}</style>');
 var TA_SEL='textarea.mta,textarea.dsta';
@@ -6954,7 +7008,43 @@ var _bdM={},_bdN=0,_bdF=bankDeps;bankDeps=function(b){var e=endD(),k=[S.start,e?
 var _vqT=0,_vqB=tab,_vqR=render;render=function(){if(tab!==_vqB){var n=performance.now();document.getElementById('app').classList.toggle('vq',n-_vqT<450);_vqT=n;_vqB=tab}return _vqR.apply(this,arguments)};
 /* 근무 형태: 처음 바꾼 순간, 근무표 미리보기와 저장이 같이 보이게 살짝 내려줌 */
 var _svD=false,_svR=render;render=function(){var r=_svR.apply(this,arguments),d=false;try{d=tab==='settings'&&ZS.page==='work'&&(ZS.work||'fix')==='fix'&&zDirty();if(d&&!_svD)requestAnimationFrame(function(){var m=document.documentElement.scrollHeight-innerHeight,g=m-scrollY;if(g>4&&g<320)window.scrollTo({top:m,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}catch(e){}_svD=d;return r};
+/* 실제 입금이 계산과 같으면 그래프 점은 그대로 둠 (다를 때만 노란 점) */
+var _paEq=payAll;payAll=function(){var r=_paEq();r.list.forEach(function(x){if(x.rec&&x.c!=null&&Math.round(x.v)===Math.round(x.c))x.rec=false});return r};
 try{render()}catch(e){console.error(e)}
+/* 월급날 낮 12시부터 그달 말까지: 총액에 답할 때까지 물어봄 (안 들어왔다고 하면 다음 날 다시) */
+function zPayQ(){if(!pd(S.start)||tab!=='home'||ZS.sh||ZS.w||document.hidden||document.querySelector('#pro,#nlo,#dpo,#tfm,.sheet'))return;
+ var T=today(),c=cash(ymOf(T)),y=c&&c.has&&c.py;if(!y)return;var P=payDate(y),n=Math.round((T-P)/864e5);var k=y+'|'+dstr(T);if(n<0||(n===0&&new Date().getHours()<12)||prGet(y)||S.payAsk===k)return;
+ zPayQOpen(y,k)}
+var _zcPQ=zShClose;zShClose=function(){if(ZS.sh&&ZS.sh._lock)return;return _zcPQ.apply(this,arguments)};
+/* 월급 도장: 확인한 달은 도장, 지난달은 빈칸, 앞으로 받을 달은 점 */
+function zpkSt(now,hot){var L=payAll().list,c=0,h=L.map(function(q){var d=!!prGet(q.y),m=+q.y.split('-')[1],n=hot&&hot.indexOf(q.y);if(d)c++;return '<i data-m="'+m+'" class="'+(d?'d':q.y===now?'n':q.p?'p':'f')+(d&&hot&&n>=0?' h':'')+'"'+'>'+(d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.500l4 4L18 8"/></svg>':m)+'</i>'}).join('');return '<div class="zst-b"><p><span>월급 도장</span><b>'+c+'<em> / '+L.length+'</em></b></p><div class="zst-g" style="grid-template-columns:repeat('+Math.ceil(L.length/2)+',1fr)">'+h+'</div></div>'}
+function zpkOk(t,hot){return '<div class="zpk-ok"><b>'+t+'</b><small>'+(payAll().list.some(function(q){return q.p&&!prGet(q.y)})?'지금까지 받은 월급':'지금까지 실제로 받은 월급')+'</small><strong>'+won(payAll().got)+'</strong>'+zpkSt('',hot)+'</div>'}
+/* 도장 모션: 도장이 내려와 칸마다 쾅 찍고 올라감. 걸리는 시간(ms)을 돌려줌 */
+function zpkGo(x,t,hot){var s=x.querySelector('.zs-s'),h0=s.offsetHeight;s.innerHTML=zpkOk(t,hot);var q=matchMedia('(prefers-reduced-motion:reduce)').matches,E=[].slice.call(s.querySelectorAll('.zst-g .h')),n=E.length;if(q||!n||!s.animate)return 0;
+ var h1=s.offsetHeight,G=s.querySelector('.zst-b'),C=G.querySelector('p b'),c0=parseInt(C.textContent,10)-n,num=function(k){C.innerHTML=(c0+k)+C.innerHTML.slice(C.innerHTML.indexOf('<em'))},ink=E.map(function(e){return e.innerHTML}),st=n>1?Math.max(90,Math.min(190,1500/n)):0,T=430,P=function(e){var a=e.getBoundingClientRect(),g=G.getBoundingClientRect();return [a.left+a.width/2-g.left-23,a.top+a.height/2-g.top-55]};
+ num(0);E.forEach(function(e){e.className='p';e.textContent=e.dataset.m});s.animate([{height:h0+'px'},{height:h1+'px'}],{duration:300,easing:'cubic-bezier(.3,.8,.3,1)'});[].forEach.call(s.querySelectorAll('.zpk-ok>*'),function(e,i){if(e!==G)e.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:320,delay:60+i*50,easing:'ease-out',fill:'backwards'})});
+ var o=document.createElement('div');o.className='zst-t';o.innerHTML='<svg viewBox="0 0 46 58" aria-hidden="true"><ellipse cx="23" cy="11" rx="10.5" ry="9.500" fill="#d9a441"/><ellipse cx="19.500" cy="8" rx="3.600" ry="2.600" fill="#fff" fill-opacity=".45"/><path d="M18.500 18h9l2.500 17h-14z" fill="#b9822a"/><path d="M18.500 18h4l-1.500 17h-5z" fill="#fff" fill-opacity=".18"/><rect x="7" y="34" width="32" height="11" rx="4.500" fill="#1c9a5b"/><rect x="7" y="34" width="32" height="4" rx="2" fill="#fff" fill-opacity=".22"/><rect x="9.500" y="45" width="27" height="5.500" rx="2" fill="#0d5a33"/></svg>';G.appendChild(o);
+ var K=[],tot=T+(n-1)*st+420,add=function(ms,p,dy,sc,op){K.push({offset:Math.min(1,ms/tot),transform:'translate('+p[0]+'px,'+(p[1]+dy)+'px) scale('+sc+')',opacity:op,easing:'ease-in-out'})};E.forEach(function(e,i){var p=P(e),t=T+i*st;if(!i){add(0,p,-70,1.25,0);add(T-190,p,-46,1.15,1)}else if(st>=60)add(t-st/2,[(P(E[i-1])[0]+p[0])/2,(P(E[i-1])[1]+p[1])/2],-15,1.04,1);add(t,p,0,.94,1);if(i===n-1){add(t+90,p,0,.96,1);add(tot,p,-52,1.12,0)}});K[0].offset=0;K[K.length-1].offset=1;o.animate(K,{duration:tot,fill:'both'});
+ E.forEach(function(e,i){setTimeout(function(){e.className='d h';e.innerHTML=ink[i]+'<u></u>';num(i+1);C.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:240,easing:'ease-out'});if(n===1||i===n-1)G.animate([{transform:'translateY(4px)'},{transform:'translateY(-2px)'},{transform:'none'}],{duration:210,easing:'ease-out'})},T+i*st)});setTimeout(function(){o.remove()},tot+40);return tot}
+function zPayQOpen(y,k){var P=payDate(y),v=Math.round(calcMonth(y).total),M=+y.split('-')[1],dt=(P.getMonth()+1)+'/'+P.getDate()+' ('+'일월화수목금토'[P.getDay()]+')';
+ var A='<div class="zpk"><div class="zpk-a"><small>'+M+'월 근무분 · '+dt+' · 앱 계산</small><b>'+zNum(v)+'<em>원</em></b></div>'+zpkSt(y)+'</div><div class="zst-w"><b>왜 확인하나요?</b><p>앱이 계산한 금액이라 통장과 다를 수 있어요.</p><p>다르면 <b>지금까지 받은 돈</b>과 <b>전체 금액</b>도 틀리게 나와요.</p></div><div class="zpk-2"><button type="button" class="zs-b2" data-z="no">달라요</button><button type="button" class="zs-b" data-z="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>맞아요</button></div><button type="button" class="zpk-l" data-z="later">아직 안 들어왔어요</button>',
+ B='<p class="zpk-q">'+M+'월 근무분 · '+dt+'에 들어온 금액</p><label class="zpk-n"><input id="zpki" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="실제로 들어온 총액"><span>원</span></label><p class="zpk-d" id="zpkd"></p><div class="zpk-2"><button type="button" class="zs-b2" data-z="back">뒤로</button><button type="button" class="zs-b" data-z="sv" disabled>저장</button></div>';
+ zSheet('이 금액이 들어왔나요?','<div class="zpk-v">'+A+'</div>',function(x){x._lock=true;x.classList.add('zpk-s');var V=x.querySelector('.zpk-v'),H=x.querySelector('.zs-sh h4'),n=0;x.querySelector('.zs-sh').addEventListener('touchstart',function(e){e.stopImmediatePropagation()},true);
+  var fin=function(a){prGet(y);S.paid[y]={a:a,m:''};save();render();var tm=zpkGo(x,'도장 쾅! 확인했어요',[y]);setTimeout(function(){if(ZS.sh!==x)return;x._lock=false;var L=zPayOldL(y);if(L.length)zPayOld(L);else zShClose()},tm+1500)};
+  zWire(x,{ok:function(){fin(v)},sv:function(){if(n>=1000)fin(n)},back:function(){H.textContent='이 금액이 들어왔나요?';V.innerHTML=A},later:function(){S.payAsk=k;save();x._lock=false;zShClose()},no:function(){H.textContent='실제로 얼마 들어왔나요?';V.innerHTML=B;var i=V.querySelector('#zpki'),d=V.querySelector('#zpkd'),b=V.querySelector('[data-z=sv]');
+   i.oninput=function(){n=+i.value.replace(/[^0-9]/g,'').slice(0,8)||0;i.value=n?zNum(n):'';var q=n-v;b.disabled=n<1000;d.textContent=n<1000?'':q?'앱 계산보다 '+won(Math.abs(q))+(q<0?' 적어요':' 많아요'):'앱 계산과 같아요'};i.focus()}})})}
+/* 지난 월급: 답한 뒤 아직 확인 안 한 달을 한 번에. 모르면 넘어가고 다시 묻지 않음 */
+function zPayOldL(y){return payAll().list.filter(function(q){return q.p&&q.y<y&&!prGet(q.y)&&(!S.payOld||q.y>S.payOld)}).reverse()}
+function zPayOld(L){var E={},ed=null,pen='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>',cal=function(y){return Math.round(calcMonth(y).total)},last=L[0].y;
+ zSheet('지난 월급도 맞나요?','<p class="zpo-t">앱이 계산한 금액이에요. 통장과 <b>다른 달만 눌러서</b> 고쳐 주세요</p><div class="zpo"></div><button type="button" class="zs-b zpo-b" data-z="all"></button><button type="button" class="zpk-l" data-z="skip">잘 모르겠어요</button>',function(x){x._lock=true;x.classList.add('zpk-s');x.querySelector('.zs-sh').addEventListener('touchstart',function(e){e.stopImmediatePropagation()},true);var W=x.querySelector('.zpo'),B=x.querySelector('.zpo-b');
+  var draw=function(){W.innerHTML=L.map(function(q){var a=q.y.split('-'),t='<span>'+(a[0]!==String(today().getFullYear())?a[0]+'년 ':'')+(+a[1])+'월 근무분</span>';if(ed===q.y)return '<label class="on">'+t+'<input inputmode="numeric" autocomplete="off" value="'+(E[q.y]?zNum(E[q.y]):'')+'" placeholder="'+zNum(cal(q.y))+'" aria-label="실제로 들어온 총액"><i>원</i></label>';var d=E[q.y]&&E[q.y]!==cal(q.y);return '<button type="button" class="'+(d?'ch':'')+'" data-z="ed:'+q.y+'">'+t+'<b>'+zNum(E[q.y]||cal(q.y))+'원</b>'+pen+'</button>'}).join('');
+   var c=Object.keys(E).filter(function(k){return E[k]!==cal(k)}).length;B.textContent=c?c+'개 고치고 저장':'모두 맞아요';
+   var i=W.querySelector('input');if(i){i.focus();i.oninput=function(){var n=+i.value.replace(/[^0-9]/g,'').slice(0,8)||0;i.value=n?zNum(n):'';if(n>=1000)E[ed]=n;else delete E[ed];var c=Object.keys(E).filter(function(k){return E[k]!==cal(k)}).length;B.textContent=c?c+'개 고치고 저장':'모두 맞아요'};i.onkeydown=function(e){if(e.key==='Enter'){ed=null;draw()}}}};draw();
+  zWire(x,{ed:function(y){ed=y.length>4?y:null;draw()},all:function(){L.forEach(function(q){prGet(q.y);S.paid[q.y]={a:E[q.y]||cal(q.y),m:''}});save();render();var tm=zpkGo(x,'모두 확인했어요',L.map(function(q){return q.y}).reverse());setTimeout(function(){x._lock=false;if(ZS.sh===x)zShClose()},tm+1700)},skip:function(){S.payOld=last;save();x._lock=false;zShClose()}})})}
+if(pd(S.start))setTimeout(function(){try{zPayQ()}catch(e){console.error(e)}},1800);
+/* 앱을 끄지 않고 다시 열었을 때도 물어봄 */
+document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(function(){try{zPayQ()}catch(e){}},700)});
+
 </script>
 <script>document.documentElement.classList.remove('zboot','zsnp');
 /* 다음에 켤 때 바로 보여줄 현황 화면 저장 (숫자·막대·소품은 움직임이 시작되기 직전 모습으로) */
