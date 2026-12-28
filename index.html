@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['3881402443',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['3cbbb981d7',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1384,11 +1384,11 @@ button.zs-r:active{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 #zsw .zs-f{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:11px}
 /* 저장: 떠 있지 않고 항상 맨 끝에 (내용 위에 겹치지 않게) */
 .zs-sv{margin-top:22px}#app:has(.zs-sv){padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}.zs-sv:has(.zs-b[disabled])::before{display:none}
-#zss{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5)}
-#zss .zs-s{width:100%;max-width:560px;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;background:var(--card);padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
-#zss h4{font-size:20px;font-weight:800;margin:0;line-height:1.35}
-#zss .zs-c{box-shadow:none;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
-#zss .zs-f{margin-top:16px}
+:is(#zss,#zsso){position:fixed;inset:0;z-index:45;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5)}
+:is(#zss,#zsso) .zs-s{width:100%;max-width:560px;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 26px 0 0;background:var(--card);padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+:is(#zss,#zsso) h4{font-size:20px;font-weight:800;margin:0;line-height:1.35}
+:is(#zss,#zsso) .zs-c{box-shadow:none;background:color-mix(in srgb,var(--ink) 4%,var(--card))}
+:is(#zss,#zsso) .zs-f{margin-top:16px}
 .zs-df{border-radius:16px;background:color-mix(in srgb,var(--ink) 6%,transparent);padding:10px 15px;margin-bottom:14px;font-size:14.5px;color:var(--sub)}
 .zs-df div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;line-height:2}.zs-df b{color:var(--acc);font-weight:700}
 #zst{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:rgba(24,34,29,.95);color:#fff;border-radius:99px;padding:11px 18px;font-size:14.5px;font-weight:600;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
@@ -1407,7 +1407,7 @@ html main .card.zs-pm>summary{pointer-events:none}html main .card.zs-pm>summary:
 .zs textarea.zs-ta{display:block;width:100%;border:0;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.45;padding:12px;margin:0;resize:vertical}
 .zs .zs-res{background:color-mix(in srgb,var(--acc) 9%,var(--card));box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
 html main .zs label.zs-r{color:var(--ink)!important;font-size:16px;font-weight:500;margin:0!important;padding:9px 15px!important;min-height:62px}
-#zss{cursor:pointer}#zss .zs-s{cursor:auto}
+:is(#zss,#zsso){cursor:pointer}:is(#zss,#zsso) .zs-s{cursor:auto}
 .zs-sh{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px 12px;padding:20px 14px 10px 20px;background:var(--card);touch-action:none}
 .zs-sh::before{content:'';position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:color-mix(in srgb,var(--ink) 18%,transparent)}
 .zs .zs-x{flex:none;width:44px;height:44px;border:0;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
@@ -1473,7 +1473,7 @@ html[data-theme=dark] .rh{--o:#ecc05c}@media(prefers-color-scheme:dark){html:not
 .rh-5{padding-bottom:4px}.rh-5 .r{display:grid;grid-template-columns:1.08fr 1fr;align-items:end}.rh-5 .r>div{display:flex;align-items:flex-end;gap:min(9px,2vw);min-width:0}.rh-5 .r svg{flex:none}.rh-5 p{margin:0 0 1px;min-width:0}.rh-5 p span{display:block;font-size:min(12.5px,3.3vw);line-height:18px;color:var(--s)}.rh-5 p b{display:block;font-size:min(15px,3.8vw);font-weight:800;line-height:20px;color:var(--g)}.rh-5 .o p b{color:var(--o)}
 .rh svg{display:block}.rhg{fill:color-mix(in srgb,var(--acc) 9%,transparent);stroke:var(--acc);stroke-opacity:.5;stroke-width:1}.rht{fill:color-mix(in srgb,var(--acc) 14%,var(--card));stroke-opacity:.8}.rho{fill:color-mix(in srgb,#dda733 15%,transparent);stroke:#c8921a}.rht.rho{fill:color-mix(in srgb,#dda733 24%,var(--card))}
 #app button:is([aria-label="이전 달"],[aria-label="다음 달"],[aria-label="이전 해"],[aria-label="다음 해"]){position:relative}#app button:is([aria-label="이전 달"],[aria-label="다음 달"],[aria-label="이전 해"],[aria-label="다음 해"])::after{content:"";position:absolute;inset:-6px -9px}
-.zcv{position:relative;overflow:hidden}.zct{position:absolute;inset:0;will-change:transform}.zct>.calg>.dw{visibility:hidden}.zcv>.zch{pointer-events:none;grid-template-rows:auto}
+.zcv{position:relative}.zcl{position:absolute;inset:0 0 -9px;overflow:hidden}.zct{position:absolute;inset:0;will-change:transform}.zct>.calg>.dw{visibility:hidden}.zcv>.zch{pointer-events:none;grid-template-rows:auto}
 
 /* 미니 달력: '오늘' 단추가 생겨도 제목 줄 높이는 그대로 */
 html body .mch .mct{margin-top:-4px;margin-bottom:-4px}
@@ -1513,7 +1513,7 @@ html,body,#app{overflow-anchor:none}
 .zpa{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;margin:0 0 12px;padding:12px 16px;border:0;border-radius:20px;background:color-mix(in srgb,var(--acc) 12%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .zpa:active{opacity:.75}.zpa i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink)}.zpa svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .zpa span{min-width:0}.zpa b{display:block;font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}.zpa small{display:block;margin-top:2px;font-size:13px;color:var(--sub);word-break:keep-all}
-#zss .zpn{display:block;box-sizing:border-box;width:100%;height:54px;padding:0 16px!important;border-radius:16px;font-size:17px;background:color-mix(in srgb,var(--ink) 5%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
+:is(#zss,#zsso) .zpn{display:block;box-sizing:border-box;width:100%;height:54px;padding:0 16px!important;border-radius:16px;font-size:17px;background:color-mix(in srgb,var(--ink) 5%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
 
 .zs-d1,.zs-dl{border-radius:20px;background:color-mix(in srgb,var(--ink) 4.5%,var(--card));margin-bottom:16px}
 .zs-d1{padding:15px 16px 16px;text-align:center}.zs-d1 small,.zs-dl small{font-size:13.5px;font-weight:600;color:var(--sub)}
@@ -1554,7 +1554,7 @@ html,body,#app{overflow-anchor:none}
 .zpk-w{list-style:none;margin:18px 4px 0;padding:0;display:grid;gap:11px}.zpk-w li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5;color:var(--sub);word-break:keep-all}.zpk-w b{color:var(--ink);font-weight:700}
 .zpk-w svg{flex:none;width:20px;height:20px;margin-top:.5px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.zpk-w span{min-width:0}
 @media(max-height:660px){.zpk-i{display:none}.zpk-a{padding-top:14px}.zpk-w{margin-top:14px;gap:8px}.zpk-w li{font-size:13.5px}.zpk-2{margin-top:15px}.zpk-2 button{min-height:52px}}
-#zss svg.zpk-i{stroke:none;stroke-width:0;fill:none}
+:is(#zss,#zsso) svg.zpk-i{stroke:none;stroke-width:0;fill:none}
 @media(prefers-color-scheme:dark){html:not([data-theme=light]) .zpk-b .b b{color:#7fb0ff}html:not([data-theme=light]) .zpk-b .y b{color:#f2b84b}}html[data-theme=dark] .zpk-b .b b{color:#7fb0ff}html[data-theme=dark] .zpk-b .y b{color:#f2b84b}
 .zpk-s .zs-x,.zpk-s .zs-s::before{display:none}.zpk-a{padding:22px 16px 24px}.zpk-a>b{font-size:38px;margin:4px 0 0}
 .zpk-q{margin:0 4px 10px;font-size:14px;color:var(--sub)}.zpk-n{display:flex;align-items:baseline;gap:6px;padding:17px 18px;border-radius:18px;background:color-mix(in srgb,var(--acc) 8%,var(--card));box-shadow:inset 0 0 0 2px var(--acc)}
@@ -1587,6 +1587,27 @@ html,body,#app{overflow-anchor:none}
 .prl.prk span{display:flex;align-items:center;gap:6px;color:var(--sub)}.prl.prk svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
 .cwdh{font-size:12.5px;font-weight:700;color:var(--sub);margin:8px 2px 0}.cwdn{background:none;border:1px solid var(--line);padding:9px 12px}.cwdn .cwa{width:30px;height:30px;font-size:13px;background:var(--tile);color:var(--sub)}.cwdn .cwn b,.cwdn .cwo{color:var(--sub)}.cwdn .cwn em{font-weight:600}
+
+.zreg>p{margin:-4px 0 12px;font-size:13.5px;color:var(--sub)}.zreg-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.zreg-g button{display:flex;flex-direction:column;align-items:center;margin:0;padding:11px 1px 10px;border:0;border-radius:16px;background:color-mix(in srgb,var(--ink) 4%,var(--card));color:var(--ink);font:inherit;min-width:0}
+.zreg-g i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));margin-bottom:7px}.zreg-g svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.zreg-g b{font-size:13px;font-weight:700;line-height:1.3;white-space:nowrap;letter-spacing:-.03em}.zreg-g small{font-size:11px;line-height:1.35;color:var(--sub);white-space:nowrap;letter-spacing:-.04em;margin-top:1px}
+.zreg-h{padding:15px 16px;border-radius:18px;background:color-mix(in srgb,var(--c) 11%,var(--card))}.zreg-h b{display:block;font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.02em;color:color-mix(in srgb,var(--c) 82%,var(--ink))}.zreg-h span{display:block;margin-top:3px;font-size:14px;color:var(--sub);line-height:1.45}
+.zreg-s h5{margin:20px 4px 8px;font-size:14px;font-weight:700;color:var(--sub)}.zreg-l{border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,var(--card));padding:0 15px}
+.zreg-l>div{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:50px}.zreg-l>div+div{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.zreg-l p{margin:0;flex:1;min-width:0}.zreg-l b{display:block;font-size:15px;font-weight:700;line-height:1.4}.zreg-l small{display:block;font-size:13px;line-height:1.45;color:var(--sub);margin-top:1px}
+.zreg-l em{flex:none;font-style:normal;font-size:15px;font-weight:800;white-space:nowrap;color:color-mix(in srgb,var(--c) 82%,var(--ink))}
+.zreg-n{margin:9px 5px 0;font-size:13px;line-height:1.55;color:var(--sub)}.zreg-n b{color:var(--ink)}
+.zreg-s h5.w{color:var(--warn)}.zreg-w{list-style:none;margin:0;padding:13px 15px;border-radius:18px;background:color-mix(in srgb,var(--warn) 8%,var(--card));display:grid;gap:9px;font-size:14px;line-height:1.5}.zreg-w li{padding-left:13px;position:relative}.zreg-w li::before{content:'';position:absolute;left:1px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--warn)}
+.zreg-f{margin:18px 5px 0;font-size:11.5px;line-height:1.55;color:var(--sub)}
+.zreg-t{display:flex;align-items:center;justify-content:space-between}.zreg-go{flex:none;position:relative;display:flex;align-items:center;gap:6px;height:34px;margin:-4px -4px -4px 0;padding:0 13px 0 5px;border:0;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.72));box-shadow:inset 0 0 0 1px rgba(16,90,55,.08),inset 0 1px 0 #fff,0 4px 10px -7px rgba(10,80,48,.32);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1;transition:transform .16s,box-shadow .16s}
+.zreg-go::after{content:'';position:absolute;inset:-6px -4px}.zreg-go:active{transform:scale(.95);box-shadow:inset 0 0 0 1px rgba(16,90,55,.12),0 2px 5px -3px rgba(10,80,48,.4)}
+.zreg-go i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}.zreg-go svg{width:15.5px;height:15.5px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.zreg-go svg .f{fill:color-mix(in srgb,currentColor 16%,transparent)}
+:root[data-theme=dark] .zreg-go{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px -8px rgba(0,0,0,.8)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .zreg-go{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px -8px rgba(0,0,0,.8)}}
+.zreg.hit{animation:zregHit 1.5s .35s ease-out}@keyframes zregHit{0%,60%{outline:2px solid var(--acc);outline-offset:-2px}100%{outline:2px solid transparent;outline-offset:-2px}}
+#zsso{pointer-events:none;overflow:hidden}.zs-s{will-change:transform}
+@media(prefers-reduced-motion:no-preference){#zss.in{animation:zssB .3s ease-out}#zss.in .zs-s{animation:zssU .42s cubic-bezier(.22,1,.32,1)}}@keyframes zssB{from{background-color:transparent}}@keyframes zssU{from{transform:translateY(100%)}}
+#zss{touch-action:none}#zss .zs-s{touch-action:pan-y;overscroll-behavior:none}
 /* 특별한 날 테마 */
 .zev-k{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 html body .hero>.zev.zev-d{position:absolute!important;right:17px;left:auto;margin:0!important;pointer-events:none;z-index:1}.zev-c{position:relative;height:0;z-index:3;pointer-events:none}.zev-c i,.zev-n{position:absolute;left:-8px;right:-8px;top:-9px;height:55px;box-sizing:border-box;border:0 solid transparent;border-width:0 72px;border-image-slice:0 216 fill;border-image-width:0 72px;border-image-repeat:stretch;filter:drop-shadow(0 2px 2px rgba(4,45,30,.3));pointer-events:none}
@@ -1948,7 +1969,7 @@ home=function(){var s=pd(S.start),e=endD(),t=today();
  var m=calcMonth(hm),a=hm.split('-'),lc=lvCount(hm),sv=sav(),eom=new Date(t.getFullYear(),t.getMonth()+1,0);
  return '<h1>사회복무요원 복무 현황</h1><div class="card hero"><div class="hl" style="margin-top:0"><b class="place">'+esc(S.place||'근무지를 설정에서 입력하세요')+'</b></div>'
  +'<div class="hl"><span class="badge">'+ri.r+'</span><b>'+ri.h+'호봉</b><span>· '+won(+S.pay[ri.r]||0)+'</span></div>'
- +'<div class="hl sub">'+fdz(s)+' - '+fdz(e)+' · '+(today()<s?'복무 시작 '+dd(s):'복무 '+ri.n+'개월차')+'</div>'
+ +'<div class="hl sub">'+fdz(s)+' - '+fdz(e)+' · '+(today()<s?'복무 시작 '+dd(s):'복무 '+servTx())+'</div>'
  +'<div class="track"><div class="fill" id="pctFill" style="width:'+p+'%"></div>'+st+'<div class="train" id="pctTrain" style="left:'+p+'%"></div></div>'
  +'<div class="dp"><b>'+String(dd(e)).replace(/^D-/,'<span class="dpp">D</span><i class="dpm"></i>').replace(/^D\+/,'<span class="dpp">D+</span>')+'</b><span id="pctNow">'+p.toFixed(7)+'%</span></div>'
  +tri([['총 근무일',days],['현재 근무일',done],['남은 근무일',days-done]])+'</div>'
@@ -2911,7 +2932,7 @@ function doneSummary(){var A=payAll(),sv=sav(),liv=A.all-(sv&&sv.N?sv.P:0),T=liv
 var _hmD=home;home=function(){if(!isDone())return _hmD();var h=_hmD(),s=pd(S.start),e=endD(),t=today();
  var a=h.indexOf('<div class="card hero">');if(a<0)return h;var tri=h.indexOf('<div class="tri">',a),end=h.indexOf('</div></div></div>',tri)+18;
  var hero=h.slice(a,tri).replace(/<div class="hl"><span class="badge">[^]*?<\/div>/,'<div class="hl"><span class="badge">'+rankInfo(e).r+'</span><b>소집해제 완료</b></div>')
-  .replace(/ · 복무 \d+개월차/,'').replace(/<div class="dp">[^]*?<\/div>/,'<div class="dp"><b>복무 완료</b><span>소집해제 후 '+Math.round((t-e)/864e5)+'일</span></div>');
+  .replace(/ · 복무 \d+(개월|일)/,'').replace(/<div class="dp">[^]*?<\/div>/,'<div class="dp"><b>복무 완료</b><span>소집해제 후 '+Math.round((t-e)/864e5)+'일</span></div>');
  var wc=workCnt(),days=Math.round((e-s)/864e5)+1,mons=payAll().list.length;
  hero='<div class="card hero hdone" onclick="cele(true)">'+hero.slice('<div class="card hero">'.length)+'<div class="tris"><div class="tri"><div><div class="k">총 복무일</div><div class="v">'+days.toLocaleString('ko-KR')+'</div></div><div><div class="k">실근무일</div><div class="v">'+wc.a.toLocaleString('ko-KR')+'</div></div><div><div class="k">복무 기간</div><div class="v">'+(+S.months||21)+'개월</div></div></div></div>'
   +'<div class="hthx">수고 많으셨습니다 <span>🎉</span></div></div>';
@@ -5788,7 +5809,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='5.1.2';APP_DATE='2026.12.28';
+APP_VER='5.2';APP_DATE='2026.12.28';
 /* 메모 칸: 글이 길어지면 칸도 같이 늘어남 */
 document.head.insertAdjacentHTML('beforeend','<style>textarea.mta,textarea.dsta{overflow-y:hidden;overflow-x:hidden;display:block;padding-top:12px;padding-bottom:12px;line-height:22px;transition:none}textarea.mta{min-height:92px}</style>');
 var TA_SEL='textarea.mta,textarea.dsta';
@@ -6290,9 +6311,21 @@ function zPop(){}
 addEventListener('popstate',function(){if(!ZS.push)return;ZS.push=false;if(document.getElementById('dpo')){dpClose();if(ZS.page||ZS.w||ZS.sh)zPush();return}if(ZS.sh){zShClose();if(ZS.page||ZS.w)zPush();return}if(ZS.w){zwBack();if(ZS.w)zPush();return}if(ZS.page){zBack();if(ZS.page||ZS.sh)zPush()}});
 function zToast(t){var o=document.getElementById('zst');if(o)o.remove();o=document.createElement('div');o.id='zst';o.setAttribute('role','status');o.textContent=t;document.body.appendChild(o);setTimeout(function(){if(o.parentNode)o.remove()},1700)}
 /* 아래에서 올라오는 창 */
-function zSheet(t,h,after){zShClose();var o=document.createElement('div');o.id='zss';o.className='zs';o.innerHTML='<div class="zs-s" role="dialog" aria-modal="true"><div class="zs-sh"><h4>'+t+'</h4><button type="button" class="zs-x" aria-label="닫기">'+zsv('x')+'</button></div>'+h+'</div>';o.addEventListener('click',function(e){if(e.target===o)zShClose()});o.querySelector('.zs-x').onclick=function(){zShClose()};zDrag(o);document.body.appendChild(o);ZS.sh=o;zPush();if(after)after(o)}
-function zDrag(o){var b=o.querySelector('.zs-s'),h=o.querySelector('.zs-sh'),y=null,d=0;h.addEventListener('touchstart',function(e){y=e.touches[0].clientY;d=0;b.style.transition='none'},{passive:true});h.addEventListener('touchmove',function(e){if(y===null)return;d=Math.max(0,e.touches[0].clientY-y);b.style.transform='translateY('+d+'px)'},{passive:true});var f=function(){if(y===null)return;y=null;b.style.transition='transform .18s';if(d>80&&ZS.sh===o)zShClose();else b.style.transform=''};h.addEventListener('touchend',f);h.addEventListener('touchcancel',f)}
-function zShClose(){if(ZS.sh){ZS.sh.remove();ZS.sh=null}if(!ZS.page&&!ZS.w)zPop()}
+function zSheet(t,h,after){zShClose();var g=document.querySelectorAll('#zsso'),o=document.createElement('div');[].forEach.call(g,function(e){e.remove()});o.id='zss';o.className='zs'+(g.length?'':' in');o.innerHTML='<div class="zs-s" role="dialog" aria-modal="true"><div class="zs-sh"><h4>'+t+'</h4><button type="button" class="zs-x" aria-label="닫기">'+zsv('x')+'</button></div>'+h+'</div>';o.addEventListener('click',function(e){if(e.target===o)zShClose()});o.querySelector('.zs-x').onclick=function(){zShClose()};zDrag(o);document.body.appendChild(o);ZS.sh=o;zPush();if(after)after(o)}
+/* 창 끌어내려 닫기: 윗바는 언제나, 내용은 맨 위까지 올라와 있을 때 아래로 당기면 창이 따라 내려옴 */
+function zDrag(o){var b=o.querySelector('.zs-s'),h=o.querySelector('.zs-sh'),on=0,hd=false,y0=0,x0=0,d=0,H=1,ly=0,lt=0,v=0;
+ function top(t){for(var e=t;e&&e.nodeType===1;e=e.parentElement){if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY))return false;if(e===b)break}return true}
+ b.addEventListener('touchstart',function(e){if(on===2)return;on=0;if(e.touches.length>1||o._lock)return;var t=e.target;if(t.closest('input,textarea,select,.zs-x'))return;hd=h.contains(t);if(!hd&&!top(t))return;on=1;y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+ b.addEventListener('touchmove',function(e){if(!on||e.touches.length>1)return;var y=e.touches[0].clientY,dy=y-y0,dx=Math.abs(e.touches[0].clientX-x0);
+  if(on===1){if(Math.abs(dy)<5&&dx<5)return;if(dy<=0||dx>dy||!e.cancelable){if(!hd)on=0;return}on=2;y0=y;d=v=0;ly=y;lt=e.timeStamp;H=b.offsetHeight||1;o.classList.remove('in');b.style.transition=o.style.transition='none'}
+  if(e.cancelable)e.preventDefault();d=Math.max(0,y-y0);var dt=e.timeStamp-lt;if(dt>0){v=v*.4+(y-ly)/dt*.6;ly=y;lt=e.timeStamp}
+  b.style.transform='translateY('+d+'px)';o.style.backgroundColor='rgba(0,0,0,'+(.5*(1-Math.min(1,d/H))).toFixed(3)+')'},{passive:false});
+ function end(e){if(on!==2){on=0;return}if(e.touches.length)return;on=0;if(e.timeStamp-lt>90)v=0;
+  if(e.type!=='touchcancel'&&ZS.sh===o&&(d>Math.min(110,H*.28)||(v>.45&&d>20))){zShClose();return}
+  b.style.transition='transform .3s cubic-bezier(.22,1,.32,1)';o.style.transition='background-color .3s';b.style.transform='none';o.style.backgroundColor=''}
+ b.addEventListener('touchend',end);b.addEventListener('touchcancel',end)}
+/* 닫을 때: 지금 자리에서 아래로 미끄러져 내려간 뒤 지움 */
+function zShClose(){var o=ZS.sh;if(o){ZS.sh=null;var b=o.querySelector('.zs-s');if(b&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var a=document.activeElement;if(a&&o.contains(a))a.blur();b.style.transition='none';b.style.transform=getComputedStyle(b).transform;o.style.backgroundColor=getComputedStyle(o).backgroundColor;o.classList.remove('in');o.id='zsso';void b.offsetWidth;b.style.transition='transform .28s cubic-bezier(.4,0,.7,.4)';b.style.transform='translateY(105%)';o.style.transition='background-color .28s linear';o.style.backgroundColor='transparent';setTimeout(function(){o.remove()},290)}else o.remove()}if(!ZS.page&&!ZS.w)zPop()}
 function zOpts(t,L,cur,cb){zSheet(t,'<div class="zs-c">'+L.map(function(x,i){return '<button type="button" class="zs-r'+(String(x[0])===String(cur)?' on':'')+'" data-i="'+i+'"><span class="zs-t"><b>'+x[1]+'</b>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</span><span class="zs-rd"></span></button>'}).join('')+'</div>',function(o){[].forEach.call(o.querySelectorAll('.zs-r'),function(b){b.onclick=function(){zShClose();cb(L[+b.dataset.i][0])}})})}
 function zNumSheet(t,v,u,mn,mx,cb,dec,sub){zSheet(t,(sub?'<div class="zs-d" style="margin:-6px 4px 6px">'+sub+'</div>':'')+'<div class="zs-in"><input class="zs-n" type="number" inputmode="'+(dec?'decimal':'numeric')+'" aria-label="'+t+'" value="'+v+'"><span>'+u+'</span></div><div class="zs-f"><button type="button" class="zs-b">확인</button></div>',function(o){var i=o.querySelector('input'),go=function(){var n=dec?Math.round(+i.value*100)/100:Math.round(+i.value);if(i.value===''||isNaN(n)||n<mn||n>mx){zToast(zNum(mn)+'~'+zNum(mx)+u+' 사이로 넣어 주세요');return}zShClose();cb(n)};i.addEventListener('keydown',function(e){if(e.key==='Enter')go()});o.querySelector('.zs-b').onclick=go})}
 /* 날짜 고르기(연·월·일 돌리기) */
@@ -6663,7 +6696,7 @@ function zcOpen(){var g=document.querySelector('#app .calg');if(tab!=='cal'||!g|
  document.documentElement.style.overflowAnchor='none';
  var v=document.createElement('div');v.className='zcv';v.style.cssText='margin:'+gs.marginTop+' -'+pr+'px '+gs.marginBottom+' -'+pl+'px;height:'+r.height+'px';g.replaceWith(v);
  var hd=g.cloneNode(false);[].slice.call(g.children,0,7).forEach(function(e){hd.appendChild(e.cloneNode(true))});hd.className+=' zch';
- var t=document.createElement('div');t.className='zct';t.appendChild(g);v.appendChild(t);v.appendChild(hd);
+ var t=document.createElement('div');t.className='zct';t.appendChild(g);var cl=document.createElement('div');cl.className='zcl';cl.appendChild(t);v.appendChild(cl);v.appendChild(hd);
  [g,hd].forEach(function(e){e.style.cssText+=';position:absolute;margin:0;top:0;left:'+pl+'px;width:'+W+'px;transition:none;transform:none;opacity:1'});
  return ZC={v:v,t:t,g:g,W:W,h:r.height,x:0,y0:cym,old:old}}
 function zcShut(o){if(ZC!==o)return;ZC=null;if(o.old===null)o.g.removeAttribute('style');else o.g.setAttribute('style',o.old);if(o.v.isConnected)o.v.replaceWith(o.g);zhaOff();setTimeout(function(){if(!ZC)document.documentElement.style.overflowAnchor=''},120)}
@@ -6760,11 +6793,12 @@ var zdyRn=render;render=function(){zdyRn.apply(this,arguments);if(tab!=='cal'||t
 
 /* 아래에서 올라온 창이 떠 있는 동안 뒤 화면이 따라 움직이지 않게: 창 안에서 더 밀 곳이 있을 때만 스크롤 */
 (function(){var y0=0,x0=0,OV='#zss,#tfm,#zsw,.sheet,.sbd,#dpo,#nlo,#dso,#pro,#weo,#cwo';
+ function side(t){for(var e=t;e&&e.nodeType===1&&e.id!=='zss';e=e.parentElement)if(e.scrollWidth>e.clientWidth+1&&/auto|scroll/.test(getComputedStyle(e).overflowX))return true;return false}
  function can(t,dy){var o=t.closest&&t.closest(OV);if(!o)return !document.querySelector('#zss,#tfm');
   for(var e=t;e&&e.nodeType===1;e=e.parentElement){if(e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY)&&(dy<0?e.scrollTop>0:e.scrollTop+e.clientHeight<e.scrollHeight-1))return true;if(e===o)break}return false}
  document.addEventListener('touchstart',function(e){if(e.touches.length===1){y0=e.touches[0].clientY;x0=e.touches[0].clientX}},{passive:true,capture:true});
  document.addEventListener('touchmove',function(e){if(e.touches.length>1||!e.cancelable||!document.querySelector(OV))return;var t=e.target,dy=y0-e.touches[0].clientY,dx=x0-e.touches[0].clientX;if(!dy&&!dx)return;if(t.closest&&t.closest('input,textarea,.phimg'))return;
-  if(Math.abs(dx)>Math.abs(dy)&&t.closest&&t.closest(OV))return;if(!can(t,dy))e.preventDefault()},{passive:false,capture:true});
+  if(Math.abs(dx)>Math.abs(dy)&&t.closest&&t.closest(OV)&&!(t.closest('#zss')&&!side(t)))return;if(!can(t,dy))e.preventDefault()},{passive:false,capture:true});
  document.addEventListener('wheel',function(e){if(document.querySelector('#zss,#tfm')&&e.cancelable&&!can(e.target,e.deltaY))e.preventDefault()},{passive:false,capture:true})})();
 
 /* ---- 근무지 검색: 시·군·구청, 도청, 교육청 (2026년 7월 1일 행정구역 기준) ---- */
@@ -7027,6 +7061,45 @@ var _svD=false,_svR=render;render=function(){var r=_svR.apply(this,arguments),d=
 /* 업무 일지: 위 목록은 퇴근 6시간 뒤(주간 밤 12시 · 야간 비번 날 오후 3시)까지 유지, 지난 기록에는 퇴근하고 3시간쯤 뒤(주간 밤 9시 · 야간 낮 12시)부터 보임 */
 wlKey=function(){var d=new Date(),k0=new Date(d.getFullYear(),d.getMonth(),d.getDate()),y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),h=shiftOn(k0);return d.getHours()<15&&shiftOn(y)===1&&h!==0&&h!==1?dstr(y):dstr(k0)};
 function wlShown(k){return k<dstr(today())?new Date().getHours()>=12:shiftOn(today())!==1&&new Date().getHours()>=21}
+/* 휴가 · 복무 규정: 상황별 버튼 → 아래 창 (병역법 시행령 제59조 2026.12.10 · 복무관리 규정 제2206호 2026.4.23 대조) */
+var ZREG=[
+['sick','아플 때','병가 30일','#a855f7','<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/>','아플 때 · 병가','30일까지','복무기간 통틀어 · 공무상 병가는 따로 계산',[
+ ['낼 서류',[['1일 미만','병가 지각 · 병가 조퇴','없음'],['3일 이하','진료확인서 · 처방전 · 소견서','하나만'],['3일 초과','입원했으면 입·퇴원 확인서도','진단서']],'3일 이하 병가는 복무기간 통틀어 <b>6일까지 서류 없이</b> 쓸 수 있어요<br>1일 미만은 <b>안 내도 돼요</b> · 그래도 진료확인서나 처방전을 챙겨 두면 담당자가 물을 때 서로 편해요'],
+ ['이럴 땐',[['당일 갑자기 아프면','바로 담당자에게 전화 · 서류는 나중에',''],['직접 신청하기 어려우면','가족이 대신 신청 · 대리 신청서와 위임장',''],['아파서 지각·조퇴·외출','쓴 시간을 모두 더해서','8시간 = 1일'],['서류로 인정되는 기간','진료확인서 당일 · 처방전 1~3일 · 소견서는 적힌 기간','']]]],
+ ['30일을 넘긴 날은 <b>그만큼 더 복무</b>하고 월급도 없어요','허위 서류는 복무이탈로 처리되어 <b>경고(5일 연장)</b>를 받을 수 있어요','기관장이 서류와 상태를 보고 허가해요 · 증빙이 안 되면 연가로 바뀔 수 있어요']],
+['year','연가','28일','#e5484d','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>','쉬고 싶을 때 · 연가','28일','21개월 복무 기준 · 1년차 15일 + 2년차 13일',[
+ ['쓰는 법',[['반일로 쓰기','오후 2시를 기준으로 오전 · 오후','2번 = 1일'],['다 못 쓰면','다음 해로 안 넘어가요 (불가피한 경우 제외)','소멸'],['1년차를 다 썼으면','복학 · 복직처럼 불가피할 때만 2년차 연가를 미리','당겨쓰기']]],
+ ['더 받을 수 있어요',[['공무 외 병가를 안 썼으면','','+5일'],['2일 이내로 썼으면','','+2일']],'소집일부터 소집해제 30일 전까지 기준 · 결근이나 복무이탈이 없어야 하고 기관장이 정해요']],[]],
+['late','지각·조퇴','8시간=1일','#d97706','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','지각 · 조퇴 · 외출','8시간 = 1일','지각 · 조퇴 · 외출한 시간을 모두 더해서',[
+ ['어디서 빠지나',[['개인 사유','','연가 1일'],['아파서','','병가 1일']]],
+ ['이럴 땐',[['미리 알았으면','먼저 허가받기',''],['갑자기 생긴 일이면','나중에라도 꼭 허가받기',''],['기관 사정으로 초과근무','모두 더해 8시간이면 하루 쉬게 해 줄 수 있어요','기관 재량']]]],
+ ['허가 없이 하면 <b>무단지각 · 무단조퇴 · 무단결근</b>이에요','연가 · 병가를 다 쓴 뒤에는 <b>그만큼 더 복무</b>해요 (결근은 토요일 · 공휴일도 포함)']],
+['pub','공가','필요한 만큼','#2f62d9','<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/>','나랏일 · 검진 · 공가','필요한 만큼','연가 · 병가에서 안 빠져요',[
+ ['이럴 때 써요',[['투표','법률에 따른 투표',''],['건강검진','건강진단 · 국민건강보험 검진 · 결핵검진',''],['헌혈','',''],['병무청 신체검사','병역판정 · 입영판정 · 재신체검사 등',''],['공무로 불려갈 때','국회 · 법원 등에서 소환',''],['출근할 수 없을 때','천재지변 · 교통 두절',''],['감염병 예방접종 · 검사','제1급 감염병 관련',''],['그 밖에','재지정된 기관으로 이동 · 병무청 협약 기관 상담 · 올림픽 같은 국가 행사 참가','']],'확인할 수 있는 서류를 내면 필요한 시간이나 날만큼 허가해요']],[]],
+['fam','경조사','청원휴가','#db4c8b','<path d="M12 20S4 15 4 9.5A4 4 0 0 1 12 8a4 4 0 0 1 8 1.5C20 15 12 20 12 20z"/>','경조사 · 가족 · 청원휴가','사유마다 달라요','연가에서 안 빠져요',[
+ ['결혼 · 출산',[['본인 결혼','','5일'],['배우자 출산','쌍둥이 이상이면 25일','20일'],['배우자 유산 · 사산','','3일'],['임신한 배우자 검진 동행','','10일'],['난임 시술','정자 채취일','1일']]],
+ ['장례',[['배우자 · 부모','배우자의 부모도','5일'],['조부모 · 외조부모','배우자 쪽도','3일'],['형제자매','배우자 쪽도','3일'],['자녀','','3일']]],
+ ['돌봄 · 재난',[['자녀 · 가족 돌봄','휴교 · 학교 행사 · 자녀 병원 · 가족 간호 (가족 간호는 본인만 돌볼 수 있을 때)','연 10일'],['육아시간','8세 이하 또는 초2 이하 자녀 · 하루 4시간은 근무','하루 2시간'],['재난 피해','대규모 재난이면 10일','5일']],'적힌 날수는 최대예요 · 청첩장, 사망진단서, 가족관계증명서, 병원 확인서처럼 사유를 확인할 서류가 필요해요']],[]],
+['spc','특별휴가','연 5~10일','#0891b2','<path d="M12 3.5l2.6 5.300 5.9.9-4.300 4.100 1 5.800L12 16.9l-5.200 2.700 1-5.800L3.5 9.700l5.9-.9z"/>','특별휴가','연 5~10일','기관장이 계획을 세워 허가해요',[
+ ['받을 수 있는 경우',[['사회복지시설 · 특수교육 지원','여기서 근무하는 경우','연 10일'],['근무성적이 아주 우수','','연 5일'],['선행으로 표창','','연 5일'],['근무 여건이 힘든 곳','위로가 필요한 경우','연 5일']],'적힌 날수는 최대예요 · 해당돼도 자동으로 나오지 않아서 담당자에게 확인하세요']],[]],
+['trip','해외여행','허가 필요','#0a8f55','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','해외여행','병무청 허가 필요','연가 · 특별휴가 · 청원휴가 날수 안에서',[
+ ['순서',[['1. 휴가 먼저 허가받기','복무기관',''],['2. 추천서 신청하기','복무기관',''],['3. 국외여행 허가받기','지방병무청','']],'쉬는 날이나 공휴일이 여행에 끼면 그날도 허가 기간에 넣어야 해요']],[]],
+['warn','경고','5일 연장','#d0405b','<path d="M12 4 2.5 20h19zM12 10v4M12 17v.01"/>','이건 꼭 피하세요','경고 1번 = 5일','경고받을 때마다 5일 더 복무해요',[
+ ['무단결근 · 복무이탈',[['통틀어 7일까지','결근한 날의 5배만큼 더 복무','5배 연장'],['통틀어 8일부터','3년 이하 징역','고발']]],
+ ['경고가 쌓이면',[['무단지각 · 무단조퇴 · 근무지 이탈','1년 이하 징역','8번부터 고발'],['허가 없는 알바 · 겸직, 정치 운동, 가혹행위','복무기관 이용자를 학대하면 3번부터','4번부터 고발'],['남의 개인정보 몰래 보기','1년 이하 징역','2번부터 고발'],['개인정보를 퍼뜨리거나 이용','5년 이하 징역 또는 벌금','바로 고발'],['근무 중 음주 · 도박','','경고']],'연장복무 기간에는 공휴일도 포함돼요']],[]]];
+/* 현황: 다 채운 개월 수 (7개월 21일 → 7개월) */
+function servTx(){var s=pd(S.start),t=today(),k=(t.getFullYear()-s.getFullYear())*12+t.getMonth()-s.getMonth();while(k>0&&addM(s,k)>t)k--;return k>0?k+'개월':Math.round((t-s)/864e5)+1+'일'}
+function zregSvg(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
+function zregOpen(k){var x=ZREG.filter(function(r){return r[0]===k})[0];if(!x)return;
+ zSheet(x[5],'<div class="zreg-s" style="--c:'+x[3]+'"><div class="zreg-h"><b>'+x[6]+'</b><span>'+x[7]+'</span></div>'
+ +x[8].map(function(g){return '<h5>'+g[0]+'</h5><div class="zreg-l">'+g[1].map(function(r){return '<div><p><b>'+r[0]+'</b>'+(r[1]?'<small>'+r[1]+'</small>':'')+'</p>'+(r[2]?'<em>'+r[2]+'</em>':'')+'</div>'}).join('')+'</div>'+(g[2]?'<div class="zreg-n">'+g[2]+'</div>':'')}).join('')
+ +(x[9].length?'<h5 class="w">조심하세요</h5><ul class="zreg-w">'+x[9].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')
+ +'<div class="zreg-f">병역법 시행령 제59조(2026.12.10 시행) · 사회복무요원 복무관리 규정(2026.4.23) · 병무청 안내 · 2026.12.28 확인<br>최종 기준은 복무기관 담당자에게 확인하세요</div></div>')}
+lvRuleCard=function(){return ''};
+function zregCard(){return '<div class="card zreg"><h2>휴가 · 복무 규정</h2><p>궁금한 상황을 누르면 바로 알려줘요</p><div class="zreg-g">'+ZREG.map(function(x){return '<button type="button" onclick="zregOpen(\''+x[0]+'\')" style="--c:'+x[3]+'"><i>'+zregSvg(x[4])+'</i><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')+'</div></div>'}
+function zregGo(){var e=document.querySelector('.zreg');if(!e)return;e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}
+var _lvZR=leaves;leaves=function(){var h=_lvZR();if(!pd(S.start))return h;var t=document.createElement('div');t.innerHTML=h;var f=t.querySelector('h1');
+ t.insertAdjacentHTML('beforeend',zregCard());if(f&&/남은 휴가/.test(t.textContent)){f.classList.add('zreg-t');f.insertAdjacentHTML('beforeend','<button type="button" class="zreg-go" onclick="zregGo()" aria-label="휴가 · 복무 규정 보기">'+'<i>'+zregSvg('<path class="f" d="M12 6.8C10.2 5.400 7.600 4.800 4.200 4.900a.7.7 0 0 0-.7.7v11.600c0 .4.3.7.7.7 3.300 0 5.900.6 7.800 2 1.900-1.400 4.500-2 7.800-2 .4 0 .7-.3.7-.7V5.600a.7.7 0 0 0-.7-.7c-3.400-.1-6 .5-7.800 1.900z"/><path d="M12 6.800v13.100M6.600 8.700c1.100.1 2.100.3 3 .7M6.600 12.200c1.100.1 2.100.3 3 .7M17.400 8.700c-1.100.1-2.100.3-3 .7M17.400 12.200c-1.100.1-2.100.3-3 .7"/>'.replace(/00/g,''))+'</i>'+'규정</button>')}return t.innerHTML};
 /* 실제 입금이 계산과 같으면 그래프 점은 그대로 둠 (다를 때만 노란 점) */
 var _paEq=payAll;payAll=function(){var r=_paEq();r.list.forEach(function(x){if(x.rec&&x.c!=null&&Math.round(x.v)===Math.round(x.c))x.rec=false});return r};
 try{render()}catch(e){console.error(e)}
