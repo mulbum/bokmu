@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['6bf85cc554',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['3881402443',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1585,6 +1585,8 @@ html,body,#app{overflow-anchor:none}
 .zst-g q{quotes:none}@media(max-width:350px){.zst-g q{display:none}.zst-g i{max-width:18px}.zst-w{letter-spacing:-.03em}}
 @media(max-height:660px){.zst-g{gap:4px 1px!important}.zst-b p{margin-bottom:6px}.zpk-a{padding:10px 14px 11px}.zpk-2 button{min-height:48px}.zpk-2{margin-top:12px}.zpk-l{margin-top:4px;padding:9px 20px}.zst-w{margin-top:10px}.zst-w>b{margin-bottom:0}}
 .prl.prk span{display:flex;align-items:center;gap:6px;color:var(--sub)}.prl.prk svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+.cwdh{font-size:12.5px;font-weight:700;color:var(--sub);margin:8px 2px 0}.cwdn{background:none;border:1px solid var(--line);padding:9px 12px}.cwdn .cwa{width:30px;height:30px;font-size:13px;background:var(--tile);color:var(--sub)}.cwdn .cwn b,.cwdn .cwo{color:var(--sub)}.cwdn .cwn em{font-weight:600}
 /* 특별한 날 테마 */
 .zev-k{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 html body .hero>.zev.zev-d{position:absolute!important;right:17px;left:auto;margin:0!important;pointer-events:none;z-index:1}.zev-c{position:relative;height:0;z-index:3;pointer-events:none}.zev-c i,.zev-n{position:absolute;left:-8px;right:-8px;top:-9px;height:55px;box-sizing:border-box;border:0 solid transparent;border-width:0 72px;border-image-slice:0 216 fill;border-image-width:0 72px;border-image-repeat:stretch;filter:drop-shadow(0 2px 2px rgba(4,45,30,.3));pointer-events:none}
@@ -3842,13 +3844,15 @@ function cwAsk(c,ds,cb){nlClose();var d=pd(ds),n=nlNext(ds),W='일월화수목�
  [].forEach.call(o.querySelectorAll('[data-n]'),function(b){b.onclick=function(){nlClose();cb(+b.dataset.n)}});
  dragClose(o.querySelector('.nls'),o.querySelector('.nlb'),nlClose)}
 function cwDday(c){if(!c.e)return '';var e=pd(c.e),t=today(),n=Math.round((new Date(e.getFullYear(),e.getMonth(),e.getDate())-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);return n>0?'D-'+n:n===0?'D-day':'소집해제'}
-function cwCard(){var M=+cym.slice(5),ym=cym,L=cwL(),offN=0;
- var rows=L.map(function(c,i){return{c:c,i:i}}).sort(function(a,b){return (a.c.e||'9')<(b.c.e||'9')?-1:1}).map(function(o){var c=o.c,ds=(c.off||[]).filter(function(d){return d.slice(0,7)===ym});offN+=ds.length;
+function cwOut(c,ds){return !!c.e&&ds>c.e}
+function cwCard(){var T=dstr(today()),nOut=cwL().filter(function(c){return cwOut(c,T)}).length,hd=0;var M=+cym.slice(5),ym=cym,L=cwL(),offN=0;
+ var rows=L.map(function(c,i){return{c:c,i:i}}).sort(function(a,b){var p=cwOut(a.c,T),q=cwOut(b.c,T);return p!==q?(p?1:-1):(a.c.e||'9')<(b.c.e||'9')?-1:1}).map(function(o){var c=o.c,ds=(c.off||[]).filter(function(d){return d.slice(0,7)===ym});offN+=ds.length;
   var dd=cwDday(c);
+  if(cwOut(c,T))return (hd++?'':'<div class="cwdh">소집해제 '+nOut+'명</div>')+'<button class="cwr cwdn" onclick="cwEdit('+o.i+')"><span class="cwa">'+esc(String(c.n).charAt(0))+'</span><span class="cwb"><span class="cwn"><b>'+cwNm(c)+'</b><em class="dn">'+cwF(c.e)+'</em></span>'+(ds.length?'<span class="cwo">'+M+'월 쉼 · '+ds.map(function(d){return +d.slice(8)+'일'}).join(' · ')+'</span>':'')+'</span><span class="cwg">›</span></button>';
   return '<button class="cwr" onclick="cwEdit('+o.i+')"><span class="cwa">'+esc(String(c.n).charAt(0))+'</span><span class="cwb"><span class="cwn"><b>'+cwNm(c)+'</b>'+(dd?'<em'+(dd==='소집해제'?' class="dn"':'')+'>'+dd+'</em>':'')+'</span>'
    +'<span class="cwl">'+(c.e?'소집해제 '+cwF(c.e)+(c.ea?' <i>예상</i>':''):'소집해제일 미입력')+'</span>'
    +'<span class="cwo">'+(ds.length?M+'월 쉼 · '+ds.map(function(d){return +d.slice(8)+'일'}).join(' · '):M+'월 쉬는 날 없음')+'</span></span><span class="cwg">›</span></button>'}).join('');
- var sub=L.length?L.length+'명 · '+M+'월 쉼 '+offN+'일':'같이 일하는 요원의 쉬는 날을 달력에 표시';
+ var sub=L.length?(L.length>nOut?L.length-nOut+'명 · ':'')+(L.length===nOut?'소집해제 '+nOut+'명 · ':'')+M+'월 쉼 '+offN+'일':'같이 일하는 요원의 쉬는 날을 달력에 표시';
  var IC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.5" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.8 14.5c2.3 0 4.1 1.3 4.7 3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
  return '<summary><span class="mti">'+IC+'</span><span class="mth"><b>동료 요원</b><small>'+sub+'</small></span></summary>'
   +(rows?'<div class="cwls">'+rows+'</div>':'<div class="tde">동료를 추가한 뒤, 달력에서 날짜를 눌러 쉬는 동료를 체크하세요</div>')
@@ -3861,13 +3865,13 @@ var _lgCW=legend;legend=function(){var h=_lgCW();if(!cwL().length)return h;retur
 var cwShT='me',cwShFor=null;
 var _shCW=sheet;sheet=function(){var h=_shCW();if(!h||!sel||!cwL().length)return h;
  if(cwShFor!==sel){cwShFor=sel;cwShT='me'}
- var ch=cwL().map(function(c,i){var on=(c.off||[]).indexOf(sel)>=0;return '<button class="'+(on?'on':'')+'" onclick="cwTog('+i+')" aria-pressed="'+on+'"><i></i>'+cwNm(c)+'</button>'}).join(''),ons=cwL().filter(function(c){return (c.off||[]).indexOf(sel)>=0}),hint=ons.length===1?esc(ons[0].n)+(cwSf(ons[0])?' 요원':'')+' 쉬는 날':ons.length?ons.length+'명 쉬는 날':'';
+ var ch=cwL().map(function(c,i){var on=(c.off||[]).indexOf(sel)>=0;if(!on&&cwOut(c,sel))return '';return '<button class="'+(on?'on':'')+'" onclick="cwTog('+i+')" aria-pressed="'+on+'"><i></i>'+cwNm(c)+'</button>'}).join(''),ons=cwL().filter(function(c){return (c.off||[]).indexOf(sel)>=0}),hint=ons.length===1?esc(ons[0].n)+(cwSf(ons[0])?' 요원':'')+' 쉬는 날':ons.length?ons.length+'명 쉬는 날':'';
  var d=pd(sel),W='일월화수목금토',dl=(d.getMonth()+1)+'/'+d.getDate()+' ('+W[d.getDay()]+')';
  var seg='<div class="cwseg" role="tablist"><button role="tab" class="'+(cwShT==='me'?'on':'')+'" onclick="cwShT=\'me\';render()">내 근무 · 휴가</button><button role="tab" class="'+(cwShT==='cw'?'on':'')+'" onclick="cwShT=\'cw\';render()">동료 쉬는 날'+(ons.length?'<em>'+ons.length+'</em>':'')+'</button></div>';
  h=h.replace('<div class="og">',seg+'<div class="og">');
  if(cwShT==='me')return h;
  h=h.replace(/<div class="og">[\s\S]*?<\/div>/,'').replace(/<button class="ghost"[^>]*>[^<]*<\/button>/g,'').replace(/<div class="sub" style="margin-top:10px">[\s\S]*?<\/div>(?=<\/div><\/div>\s*$)/,'');
- return h.replace('<button class="btn" onclick="closeSheet()">','<div class="cwsh cwtab"><div class="qh"><b>'+dl+' 쉬는 동료</b>'+(hint?'<span class="on">'+hint+'</span>':'')+'</div><div class="qc">'+ch+'</div><div class="cwnt">쉬는 동료 이름만 누르면 돼요 · 연가·병가 같은 종류는 고르지 않아요</div></div><button class="btn" onclick="closeSheet()">')};
+ return h.replace('<button class="btn" onclick="closeSheet()">','<div class="cwsh cwtab"><div class="qh"><b>'+dl+' 쉬는 동료</b>'+(hint?'<span class="on">'+hint+'</span>':'')+'</div><div class="qc">'+ch+'</div><div class="cwnt">'+(ch?'쉬는 동료 이름만 누르면 돼요 · 연가·병가 같은 종류는 고르지 않아요':'이날은 모두 소집해제한 뒤예요')+'</div></div><button class="btn" onclick="closeSheet()">')};
 function cwClose(){var o=document.getElementById('cwo');if(o)o.remove();CW=null}
 function cwEdit(i){cwClose();var c=i>=0?cwL()[i]:null;CW={i:i,n:c?String(c.n).replace(/\s*요원$/,''):'',s:c?c.s||'':'',e:c?c.e||'':'',sa:c?!!c.sa:false,ea:c?!!c.ea:false,del:false,sf:c&&(c.sf===true||c.sf===false)?c.sf:null};
  var o=document.createElement('div');o.id='cwo';
@@ -5784,7 +5788,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='5.1.1';APP_DATE='2026.12.28';
+APP_VER='5.1.2';APP_DATE='2026.12.28';
 /* 메모 칸: 글이 길어지면 칸도 같이 늘어남 */
 document.head.insertAdjacentHTML('beforeend','<style>textarea.mta,textarea.dsta{overflow-y:hidden;overflow-x:hidden;display:block;padding-top:12px;padding-bottom:12px;line-height:22px;transition:none}textarea.mta{min-height:92px}</style>');
 var TA_SEL='textarea.mta,textarea.dsta';
