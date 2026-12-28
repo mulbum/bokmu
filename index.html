@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['ff7c6caab4',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['1566a5f306',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -6464,7 +6464,7 @@ function zWorkPg(){var w=ZS.work||'fix',f=wmCard(),i=f.indexOf('<div class="ahd"
  var h=zNav('근무 형태','설정')+'<h3>무엇을 바꿀까요?</h3><div class="zs-d">지금 설정 · '+ZS.r0+'</div>'+'<div class="zs-gap">'+zCard('wk:fix',w==='fix','m',ZP,'근무표가 안 맞아요','오늘 근무만 다시 고르면 맞춰져요')+zCard('wk:chg',w==='chg','cal',ZB,'중간에 근무가 바뀌었어요','바뀐 날부터만 적용돼요')+'</div>';
  h+=w==='fix'?'<div style="margin-top:18px">'+zWorkHTML(true)+'</div>':'<div class="zs-h">바뀐 기록</div><div class="card zs-wl">'+L+'</div>';
  return h+'<div class="zs-sv"><button type="button" class="zs-b" data-z="save"'+(zDirty()?'':' disabled')+'>저장</button></div>'}
-function zOff(){var T=S.types||[];return zNav('식비·교통비','월급 금액')+'<h3>휴가 쓴 날 식비·교통비</h3><div class="zs-d">근무지에서 다르게 줄 때만 바꾸세요 · 누르면 바뀌어요</div><div class="zs-c zs-tb"><div class="zs-tr hd"><b>휴가</b><span>식비</span><span>교통비</span></div>'+T.map(function(t,i){return '<div class="zs-tr"><b>'+esc(t.n)+'</b><button type="button" class="'+(t.m?'x':'')+'" data-z="ox:'+i+'m" aria-label="'+esc(t.n)+' 식비">'+(t.m?'빠짐':'나옴')+'</button><button type="button" class="'+(t.t?'x':'')+'" data-z="ox:'+i+'t" aria-label="'+esc(t.n)+' 교통비">'+(t.t?'빠짐':'나옴')+'</button></div>'}).join('')+'</div>'
+function zOff(){var T=S.types||[];return zNav('식비·교통비','월급 금액')+'<h3>휴가 쓴 날 식비·교통비</h3><div class="zs-d">근무지에서 다르게 줄 때만 바꾸세요 · 누르면 바뀌어요<br>야간에 출근한 뒤 새벽 퇴근한 날은 2일분 그대로 나와요</div><div class="zs-c zs-tb"><div class="zs-tr hd"><b>휴가</b><span>식비</span><span>교통비</span></div>'+T.map(function(t,i){return '<div class="zs-tr"><b>'+esc(t.n)+'</b><button type="button" class="'+(t.m?'x':'')+'" data-z="ox:'+i+'m" aria-label="'+esc(t.n)+' 식비">'+(t.m?'빠짐':'나옴')+'</button><button type="button" class="'+(t.t?'x':'')+'" data-z="ox:'+i+'t" aria-label="'+esc(t.n)+' 교통비">'+(t.t?'빠짐':'나옴')+'</button></div>'}).join('')+'</div>'
  +(ZS.oa?'<div class="zs-h">연가 일수에서 빼기</div><div class="zs-c zs-tb">'+T.map(function(t,i){return '<div class="zs-tr" style="grid-template-columns:1fr 80px"><b>'+esc(t.n)+'</b><button type="button" class="'+(t.a?'':'x')+'" data-z="ox:'+i+'a" aria-label="'+esc(t.n)+' 연가 차감">'+(t.a?'빼요':'안 빼요')+'</button></div>'}).join('')+'</div>':'')+'<button type="button" class="zs-u" data-z="ofa">'+(ZS.oa?'접기':'연가 일수에서 빼는 휴가 바꾸기')+'</button>'}
 /* ---- 나머지 설정 화면 ---- */
 function zBox(sm,b,r){return '<div class="zs-res"><span><small>'+sm+'</small><b>'+b+'</b></span>'+(r?'<span class="zs-tag">'+r+'</span>':'')+'</div>'}
@@ -7061,6 +7061,10 @@ var _svD=false,_svR=render;render=function(){var r=_svR.apply(this,arguments),d=
 /* 업무 일지: 위 목록은 퇴근 6시간 뒤(주간 밤 12시 · 야간 비번 날 오후 3시)까지 유지, 지난 기록에는 퇴근하고 3시간쯤 뒤(주간 밤 9시 · 야간 낮 12시)부터 보임 */
 wlKey=function(){var d=new Date(),k0=new Date(d.getFullYear(),d.getMonth(),d.getDate()),y=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),h=shiftOn(k0);return d.getHours()<15&&shiftOn(y)===1&&h!==0&&h!==1?dstr(y):dstr(k0)};
 function wlShown(k){return k<dstr(today())?new Date().getHours()>=12:shiftOn(today())!==1&&new Date().getHours()>=21}
+/* 야간에 출근했다가 새벽 퇴근(비번 날에 휴가 1일): 야간 출근 1번 = 2일분이라 비번 날 식비·교통비도 그대로 (복무관리 규정 제41조④). 야간까지 통째로 쉬면 해당 없음 */
+var _diDawn=dayInfo;dayInfo=function(d){var x=_diDawn(d);if(!x.in||x.tr||x.bo||x.h!==2||(x.meal&&x.trans)||!x.ls||!x.ls.length)return x;
+ var p=_diDawn(new Date(d.getFullYear(),d.getMonth(),d.getDate()-1));if(!p.in||p.tr||p.bo||p.h!==1||(p.ls||[]).some(function(l){return HALF.indexOf(l.type)<0}))return x;
+ var y={};for(var k in x)y[k]=x[k];y.meal=y.trans=true;y.dawn=1;return y};
 /* 휴가 · 복무 규정: 상황별 버튼 → 아래 창 (병역법 시행령 제59조 2026.12.10 · 복무관리 규정 제2206호 2026.4.23 대조) */
 var ZREG=[
 ['sick','아플 때','병가 30일','#a855f7','<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/>','아플 때 · 병가','30일까지','복무기간 통틀어 · 공무상 병가는 따로 계산',[
