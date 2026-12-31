@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['c6c2990028',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['d904542020',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1728,6 +1728,7 @@ html,body,#app{overflow-anchor:none}
 @media(max-width:389px){.sgv-f em{font-size:12.5px;letter-spacing:-.03em}}@media(max-width:359px){.sgv-f em{font-size:11.5px}}@media(max-width:335px){.sgv-f em{font-size:11px;letter-spacing:-.04em}}
 .sgv .sgv-f em{display:flex;align-items:center;gap:4px;margin-top:1px;font-size:13px;letter-spacing:-.02em}.sgv-f em svg{width:8px;height:7px;fill:currentColor;flex:none}
 @media(max-width:359px){.sgv .sgv-f em{font-size:12.5px}}
+.zev-h{min-height:var(--znyh,0)}.znyO .zev{transition:opacity .4s ease;opacity:0!important}.znyV::view-transition-old(root),.znyV::view-transition-new(root){animation-duration:.8s;animation-timing-function:ease-in-out}
 /* 특별한 날 테마 */
 .zev-k{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
 html body .hero>.zev.zev-d{position:absolute!important;right:17px;left:auto;margin:0!important;pointer-events:none;z-index:1}.zev-c{position:relative;height:0;z-index:3;pointer-events:none}.zev-c i,.zev-n{position:absolute;left:-8px;right:-8px;top:-9px;height:55px;box-sizing:border-box;border:0 solid transparent;border-width:0 72px;border-image-slice:0 216 fill;border-image-width:0 72px;border-image-repeat:stretch;filter:drop-shadow(0 2px 2px rgba(4,45,30,.3));pointer-events:none}
@@ -5929,7 +5930,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='5.3.1';APP_DATE='2026.12.30';
+APP_VER='5.3.2';APP_DATE='2027.01.01';
 /* 메모 칸: 글이 길어지면 칸도 같이 늘어남 */
 document.head.insertAdjacentHTML('beforeend','<style>textarea.mta,textarea.dsta{overflow-y:hidden;overflow-x:hidden;display:block;padding-top:12px;padding-bottom:12px;line-height:22px;transition:none}textarea.mta{min-height:92px}</style>');
 var TA_SEL='textarea.mta,textarea.dsta';
@@ -7194,6 +7195,16 @@ function sgvTop(d,k){var x=d.D[k-1],av=function(p){return '<svg viewBox="0 0 24 
  +'<div class="sgv-u"><b>'+won(k*d.a+d.cu(k)).replace('원','<u>원</u>')+'</b><span>'+(k>1?'지난 회차보다 ':'첫 납입 ')+'<em>+'+won(d.a+d.up(k))+'</em></span></div>'}
 function sgvBot(d,k){var r=100*d.cu(k)/(k*d.a+d.cu(k)),q=r.toFixed(1);return '<div class="sgv-r" role="img" aria-label="원금 '+(100-q).toFixed(1)+'%, 이자 '+q+'%"><i></i><u style="width:'+r.toFixed(2)+'%"></u></div>'
  +[['','원금',(100-q).toFixed(1),k*d.a,d.a],['t','이자',q,d.cu(k),d.up(k)]].map(function(x){return '<div class="'+x[0]+'"><p><i></i><b>'+x[1]+'</b><small>'+x[2]+'%</small></p><strong>'+won(x[3])+'</strong><em aria-label="지난 회차보다 '+won(x[4])+' 오름"><svg viewBox="0 0 8 7" aria-hidden="true"><path d="M4 .4 7.7 6.6H.3z"/></svg>'+won(x[4])+'</em></div>'}).join('').replace(/^/,'<div class="sgv-f">')+'</div>'}
+/* 두 날이 겹치면 차례로: 기념일 먼저 → 진급 · 소집해제 축하. 기념일끼리는 개천절 → 추석처럼 큰 명절이 뒤에 남음 */
+var _zkNY=zevKind,ZNY={p:0,t:0,h:''};zevKind=function(){var k=_zkNY();ZNY.h='';if(ZEV.f||!k)return k;var ds=dstr(today()),h=k==='promo'||k==='done'?zevDay(ds):ZEMD[ds.slice(5)];if(!h||h===k)return k;ZNY.h=h;return ZNY.p?k:h};
+/* 넘어가기 전에 닫았으면 다음에 열 때는 진급 축하부터 */
+function znyMk(v){try{v?localStorage.setItem('zny',v):localStorage.removeItem('zny')}catch(e){}}
+try{if(localStorage.getItem('zny')===dstr(today())){ZNY.p=1;znyMk('')}}catch(e){}
+function znySw(){ZNY.t=0;if(ZNY.p||!ZNY.h)return;if(document.hidden||tab!=='home'||scrollY>80||document.querySelector('.mback,#zss')){ZNY.t=setTimeout(znySw,1500);return}
+ var D=document.documentElement,q=document.querySelector('.zev-h'),go=function(){ZNY.p=1;znyMk('');zevGo()};if(q)D.style.setProperty('--znyh',q.offsetHeight+'px');
+ if(document.startViewTransition){D.classList.add('znyV');var v=document.startViewTransition(go),e=function(){D.classList.remove('znyV')};v.finished.then(e,e);return}
+ D.classList.add('znyO');setTimeout(function(){try{go()}finally{D.classList.remove('znyO')}},420)}
+var _zgNY=zevGo;zevGo=function(){_zgNY();if(ZNY.h&&!ZNY.p&&!ZNY.t&&tab==='home'){znyMk(dstr(today()));ZNY.t=setTimeout(znySw,10000)}};
 /* 연가: 의무복무기간에 맞춰 자동 (병역법 시행규칙 별표 1의2, 한 달이 안 되는 날은 뺌). 직접 바꾼 사람은 그 값 그대로 */
 var AN2=[2,4,5,6,8,9,10,12,13,14,15,16],_anM={k:'',v:21};
 function anMo(){var s=pd(S.start),e=s&&endD();if(!s||!e||isNaN(+e)||e<s)return 21;var k=+s+"|"+ +e+"|"+S.months+"|"+sickOver();if(_anM.k===k)return _anM.v;
