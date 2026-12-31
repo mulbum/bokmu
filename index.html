@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['d904542020',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['bc7b88d346',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -7204,7 +7204,7 @@ function znySw(){ZNY.t=0;if(ZNY.p||!ZNY.h)return;if(document.hidden||tab!=='home
  var D=document.documentElement,q=document.querySelector('.zev-h'),go=function(){ZNY.p=1;znyMk('');zevGo()};if(q)D.style.setProperty('--znyh',q.offsetHeight+'px');
  if(document.startViewTransition){D.classList.add('znyV');var v=document.startViewTransition(go),e=function(){D.classList.remove('znyV')};v.finished.then(e,e);return}
  D.classList.add('znyO');setTimeout(function(){try{go()}finally{D.classList.remove('znyO')}},420)}
-var _zgNY=zevGo;zevGo=function(){_zgNY();if(ZNY.h&&!ZNY.p&&!ZNY.t&&tab==='home'){znyMk(dstr(today()));ZNY.t=setTimeout(znySw,10000)}};
+var _zgNY=zevGo;zevGo=function(){_zgNY();if(ZNY.h&&!ZNY.p&&!ZNY.t&&tab==='home'){znyMk(dstr(today()));ZNY.t=setTimeout(znySw,7000)}};
 /* 연가: 의무복무기간에 맞춰 자동 (병역법 시행규칙 별표 1의2, 한 달이 안 되는 날은 뺌). 직접 바꾼 사람은 그 값 그대로 */
 var AN2=[2,4,5,6,8,9,10,12,13,14,15,16],_anM={k:'',v:21};
 function anMo(){var s=pd(S.start),e=s&&endD();if(!s||!e||isNaN(+e)||e<s)return 21;var k=+s+"|"+ +e+"|"+S.months+"|"+sickOver();if(_anM.k===k)return _anM.v;
