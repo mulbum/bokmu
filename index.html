@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><style>html.zboot body>*{visibility:hidden!important}html.zsnp body{pointer-events:none}</style><script>document.documentElement.classList.add('zboot');setTimeout(function(){document.documentElement.classList.remove('zboot','zsnp')},4000);
 function zsnHash(t){var h=5381,i=t.length;while(i)h=(h*33^t.charCodeAt(--i))|0;return h+'.'+t.length}
-function zsnKey(){var d=new Date();return ['2c12c7c4ca',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
+function zsnKey(){var d=new Date();return ['286ce1404e',d.getFullYear(),d.getMonth(),d.getDate(),innerWidth,innerHeight,zsnHash(localStorage.getItem('subway-pay-v1')||'')].join('|')}
 var ZSQ=null;try{ZSQ=JSON.parse(localStorage.getItem('zsnap')||'null');if(ZSQ&&ZSQ.d===new Date().toDateString()){if(ZSQ.z)document.documentElement.setAttribute('data-zev',ZSQ.z);if(ZSQ.t)document.documentElement.setAttribute('data-theme',ZSQ.t);document.documentElement.style.cssText=ZSQ.y}}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -5934,7 +5934,7 @@ var _hcTF=histCard;histCard=function(){var h=_hcTF(),c=tfCalc();if(!h||!c||c.err
  h=h.slice(0,k)+x+h.slice(k);
  return h.replace(/복무 \d+개월 완료/,'사회복무 '+(tfDays(pd(S.start),endD())+1)+'일 완료')};
 phLoad();
-APP_VER='5.4';APP_DATE='2027.01.01';
+APP_VER='5.4';APP_DATE='2027.01.02';
 /* 메모 칸: 글이 길어지면 칸도 같이 늘어남 */
 document.head.insertAdjacentHTML('beforeend','<style>textarea.mta,textarea.dsta{overflow-y:hidden;overflow-x:hidden;display:block;padding-top:12px;padding-bottom:12px;line-height:22px;transition:none}textarea.mta{min-height:92px}</style>');
 var TA_SEL='textarea.mta,textarea.dsta';
@@ -7372,9 +7372,17 @@ window.ZEI={"bear": "data:image/webp;base64,UklGRmx7AABXRUJQVlA4WAoAAAAQAAAACwEA
 .vq-o{margin:8px 0 4px}.vq .vq-w{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 2px;text-align:left}.vq-w b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.vq-w small{display:block;margin-top:2px;font-size:12.5px;color:var(--sub)}.vq-w>i{flex:none;position:relative;width:46px;height:28px;border-radius:14px;background:color-mix(in srgb,var(--ink) 16%,var(--card));transition:background .2s}.vq-w>i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.vq-w>i.on{background:#1f9d5c}.vq-w>i.on::after{transform:translateX(18px)}
 .vq .vp-l{margin:8px 2px 0}.vq .vq-p{display:block;margin:10px auto 0;padding:8px 12px;font-size:13px;font-weight:600;color:var(--sub)}
 .vq-m{margin-top:26px}.vq-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}.vq-h b{font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}.vq-h b small{margin-right:6px;font-size:13px;font-weight:500;letter-spacing:0;color:var(--sub)}.vq-h span{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
-.vq-f{display:flex;align-items:center;gap:6px;min-height:36px;margin-top:8px}.vq-f p{flex:1;min-width:0;margin:0 2px;font-size:12.5px;line-height:1.35;color:var(--sub);word-break:keep-all}.vq-f p b{color:var(--gn);font-weight:700}.vq-f p .lo{color:var(--cw)}.vq .vq-f button{flex:none;height:36px;padding:0 13px;border-radius:12px;background:var(--sf);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}.vq .vq-f .g{background:color-mix(in srgb,var(--gn) 13%,var(--card));color:var(--gn)}
-.vq .vp-g .td b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}.vq-m:last-child{padding-bottom:24px}
+.vq-f{display:flex;align-items:center;gap:6px;min-height:36px;margin-top:8px}.vq-f p{flex:1;min-width:0;margin:0 2px;font-size:12.5px;line-height:1.35;color:var(--sub);word-break:keep-all}.vq-n .s{color:var(--gn);font-weight:700}.vq-n .s.lo{color:var(--cw)}.vq .vq-f button{flex:none;height:36px;padding:0 13px;border-radius:12px;background:var(--sf);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}.vq .vq-f .g{background:color-mix(in srgb,var(--gn) 13%,var(--card));color:var(--gn)}
+.vq .vp-g .td::after{content:"";position:absolute;inset:0 3px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--ink) 62%,transparent)}.vq-m:last-child{padding-bottom:24px}
 :root[data-theme=dark] .vq .vq-c .on{background:#3a4240}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .vq .vq-c .on{background:#3a4240}}
+.vq-d{margin:9px 2px 0;font-size:13px;line-height:1.4;color:var(--sub);word-break:keep-all}
+.vq-n{margin:10px 2px 0;font-size:13.5px;line-height:1.45;color:var(--sub);word-break:keep-all}.vq-n>b{font-size:14.5px;font-weight:600;color:var(--ink)}.vq-n b.s{font-weight:700}.vq-n ul{display:grid;gap:4px;margin:6px 0 0;padding:0;list-style:none}.vq-n li{display:flex;gap:6px}.vq-n svg{flex:none;width:15px;height:15px;margin-top:2px;fill:none;stroke:var(--gn);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.vq-n .no svg{stroke:var(--cw)}.vq-f{justify-content:flex-end}.vq-f:empty{display:none}
+.vq-k{position:sticky;top:var(--hh,80px);z-index:4;display:grid;grid-template-columns:repeat(7,1fr);margin:12px -4px 0;padding:8px 4px;background:var(--card);text-align:center}.vq-k small{font-size:12px;font-weight:600;color:var(--sub)}.vq-k .su{color:#d9544a}.vq-k .sa,.vq .vp-g .sa b{color:#3d72c9}.vq-k+.vq-m{margin-top:10px}.vq .vp-g .u.sa b{color:#fff}.vq .vp-g .u.h b{color:#fff}
+.vq-w>svg{flex:none;width:20px;height:20px;margin-right:12px;fill:none;stroke:var(--sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.vq-w[aria-expanded=true]>svg{transform:rotate(180deg)}
+.vq-al{margin:2px 0 10px;padding:4px 14px 14px;border-radius:20px;background:var(--sf)}.vq-ah{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 8px}.vq-ah p{margin:0;font-size:12.5px;color:var(--sub)}.vq-ah p b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}.vq .vq-ah button{flex:none;height:34px;padding:0 12px;border-radius:12px;background:color-mix(in srgb,var(--gn) 13%,var(--card));color:var(--gn);font-size:13px;font-weight:600}
+.vq-ag{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.vq-ag div{display:flex;align-items:center;height:42px}.vq-ag span{margin-right:auto;font-size:14.5px;font-weight:500;color:var(--ink);white-space:nowrap}.vq-ag b{min-width:20px;text-align:center;font-size:15px;font-weight:700;color:var(--yg);font-variant-numeric:tabular-nums}.vq-ag .z0{color:var(--sub);font-weight:500}.vq .vq-ag button{width:38px;height:42px;font-size:19px;color:var(--ink)}
+:root[data-theme=dark] .vq-k .sa,:root[data-theme=dark] .vq .vp-g .sa:not(.u) b{color:#84b0f5}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .vq-k .sa,:root:not([data-theme=light]) .vq .vp-g .sa:not(.u) b{color:#84b0f5}}
+@media(max-width:350px){.vq-ag{column-gap:8px}.vq .vq-ag button{width:32px}.vq-ag b{min-width:18px}}
 </style><script>
 /* 대휴는 근무가 시작된 달 것: 말일 야간이 끝난 1일 비번은 앞달 대휴로 셈 (적립도 야간 시작일 기준 2일) */
 function dhYm(ds){var d=pd(ds);if(!d)return '';if(d.getDate()===1&&shiftOn(d)===2){var p=new Date(d.getFullYear(),d.getMonth(),0);if(shiftOn(p)===1&&dayInfo(p).in&&!trainIn(p))return ymOf(p)}return ymOf(d)}
@@ -7392,6 +7400,9 @@ var VQM=null;
 function vqLs(d){var q=dayInfo(d).ls||[];if(q.length)return q;return S.leaves.filter(function(l){if(!(+l.days>1))return false;var x=pd(l.date),n=x?vpDif(d,x):-1;return n>0&&n<+l.days})}
 function vqFull(d){return vqLs(d).reduce(function(n,l){return n+(+l.days||0)},0)>=1}
 function vqFree(d){if(d<=today())return false;var q=dayInfo(d);return q.in&&!q.tr&&!q.bo&&!vqLs(d).length}
+/* 달마다 미리 정한 연가 S.vpY {달:일수}. 연차가 바뀌는 달은 날이 더 많은 쪽 */
+if(!S.vpY||typeof S.vpY!=='object')S.vpY={};
+function vqYr(ym){var a=pd(ym+'-01'),z=new Date(a.getFullYear(),a.getMonth()+1,0),b=yrRange(1).b;if(b>=z)return 1;if(b<a)return 2;if(a<today())a=today();return vpDif(b,a)+1>=vpDif(z,b)?1:2}
 /* 누른 날이 속한 묶음: 주간은 하루, 야간은 비번까지 이틀 */
 function vqUnit(d){var s=shiftOn(d);return s===0?[dstr(d)]:s===1?[dstr(d),dstr(vpAdd(d,1))]:s===2?[dstr(vpAdd(d,-1)),dstr(d)]:[]}
 function vqSolve(o){o=o||{};var Q=vq(),t=today(),e=endD(),Y=vpYms(),dh={},al={1:Math.max(0,Math.floor(aTot(1)-usedA(1))),2:Math.max(0,Math.floor(aTot(2)-usedA(2)))},P={},M={},al0={1:al[1],2:al[2]};
@@ -7399,21 +7410,24 @@ function vqSolve(o){o=o||{};var Q=vq(),t=today(),e=endD(),Y=vpYms(),dh={},al={1:
  var use=function(k){var m=dhYm(k),y=sy(pd(k));if(dh[m]>0){dh[m]--;P[k]='대체휴무'}else if(al[y]>0){al[y]--;P[k]='연가'}else return false;return true},isSet=function(y){return Q.set[y]&&y!==o.skip};
  /* 1. 직접 고친 달은 그대로 */
  Y.forEach(function(y){if(isSet(y))Q.set[y].slice().sort().forEach(function(k){if(dhYm(k)===y&&vqFree(pd(k)))use(k)})});
- /* 2. 소집해제 전 몰아쓰기: 마지막 날 전날부터 거꾸로, 남은 대휴와 연가가 될 때까지 */
- var B=null;if(Q.burn){var d=vpAdd(e,-1),b0=null,n=0,na=0;if(shiftOn(e)===2)d=vpAdd(e,-2);
+ /* 2. 달마다 정한 연가를 떼어 두고, 남은 것으로 소집해제 전에 몰아쓰기: 마지막 날 전날부터 거꾸로 */
+ var P0=Object.assign({},P),h0=Object.assign({},dh),l0=Object.assign({},al),B=null,ex={},AM=Y.slice();
+ var hold=function(){ex={};var left={1:l0[1],2:l0[2]};AM.forEach(function(y){if(isSet(y))return;var v=vqYr(y),n=Math.min(left[v],Math.max(0,+S.vpY[y]||0));if(n){ex[y]=n;left[v]-=n}})};
+ var burn=function(){B=null;for(var k in P)delete P[k];Object.assign(P,P0);Object.assign(dh,h0);al[1]=l0[1];al[2]=l0[2];for(var y in ex)al[vqYr(y)]-=ex[y];if(!Q.burn)return;
+  var d=vpAdd(e,-1),b0=null,n=0,na=0;if(shiftOn(e)===2)d=vpAdd(e,-2);
   for(;vpDif(d,t)>2;d=vpAdd(d,-1)){var q=dayInfo(d),s=shiftOn(d),k=dstr(d);if(!q.in||q.tr||q.bo)break;if(vqFull(d)||P[k]){b0=d;continue}if(s===3||s===2&&vqFull(vpAdd(d,-1)))continue;var u=vqUnit(d);if(s===1)break;if(isSet(dhYm(u[0]))||!u.every(function(x){return vqFree(pd(x))}))break;
    var m=dhYm(u[0]),y=sy(pd(u[0]));if(dh[m]+al[y]<u.length)break;u.forEach(function(x){use(x);n++;if(P[x]==='연가')na++});b0=pd(u[0]);if(u.length>1)d=vpAdd(d,-1)}
-  if(b0){var f=b0;while(shiftOn(vpAdd(f,-1))>1&&vpAdd(f,-1)>t)f=vpAdd(f,-1);if(shiftOn(f)===2)f=vpAdd(f,1)>b0?b0:f;B={a:b0,from:f,n:n,yg:na,last:e}}}
+  if(b0){var f=b0;while(shiftOn(vpAdd(f,-1))>1&&vpAdd(f,-1)>t)f=vpAdd(f,-1);if(shiftOn(f)===2)f=vpAdd(f,1)>b0?b0:f;B={a:b0,from:f,n:n,yg:na,last:e}}};
+ for(var it=0;it<6;it++){hold();burn();var am=B?Y.filter(function(y){return y<ymOf(B.a)}):Y.slice();if(am.length===AM.length)break;if(it===5)break;AM=am}
+ for(var y in ex)al[vqYr(y)]+=ex[y];
  var lim=B?B.a:vpAdd(e,0);
- /* 3. 1년차 연가: 대휴가 적은 달부터 하루씩 */
- var ex={};if(Q.y1&&al[1]>0){var r1=yrRange(1),A=Y.filter(function(y){return !isSet(y)&&y+'-01'<=dstr(r1.b)}).map(function(y){var a=pd(y+'-01'),z=new Date(a.getFullYear(),a.getMonth()+1,0),w=z>r1.b;if(a<t)a=t;if(w)z=r1.b;return{y:y,n:vpDif(z,a)+1,w:w}}).filter(function(x){return x.n>=(x.w?15:6)});for(var g=al[1];g>0&&A.length;g--){A.sort(function(p,q){return (dh[p.y]+(ex[p.y]||0))/p.n-(dh[q.y]+(ex[q.y]||0))/q.n||(p.y<q.y?-1:1)});ex[A[0].y]=(ex[A[0].y]||0)+1}}
  /* 4. 달마다 가능한 조합을 모두 만들고, 앞뒤 달까지 이어서 간격이 가장 고른 것을 고름 */
  var s0=pd(S.start),z0=s0;while(shiftOn(z0)!==0)z0=vpAdd(z0,-1);var gi=function(d){return Math.round(vpDif(d,z0)/4)},gd=function(i){return vpAdd(z0,i*4)},fx={},i;
  for(i=0;gd(i)<=e;i++){if([0,1,2].some(function(x){var d=vpAdd(gd(i),x);return vqFull(d)||P[dstr(d)]}))fx[i]=1}
  var i0=0;while(gd(i0)<pd(Y[0]+'-01'))i0++;var p0=-1;for(i=0;i<i0;i++)if(fx[i])p0=i;if(p0<0)p0=Math.max(0,i0-6);p0=Math.max(p0,i0-12);
  var md=+Q.md||0,ld=2,G=[];
  Y.forEach(function(ym){var a=pd(ym+'-01'),z=new Date(a.getFullYear(),a.getMonth()+1,0),C=[],cap=vpSr(ym)?3:2,bud=dh[ym]+(ex[ym]||0),fr=!isSet(ym);
-  for(i=i0;gd(i)<=z;i++){var d=gd(i);if(d<a)continue;var O=[[]],ok=function(d){return d<lim&&vpDif(d,t)>ld&&vqFree(d)};if(fr&&!fx[i]&&ok(d)&&(!ex[ym]||d<=yrRange(1).b)){O.push([0]);if((!ex[ym]||vpAdd(d,2)<=yrRange(1).b)&&ok(vpAdd(d,1))&&ok(vpAdd(d,2))&&ymOf(vpAdd(d,1))===ym)O.push([0,1,2])}C.push({i:i,d:d,O:O,f:!!fx[i],c:[0,1,2].map(function(x){return vpCw(dstr(vpAdd(d,x)))?1:0})})}
+  for(i=i0;gd(i)<=z;i++){var d=gd(i);if(d<a)continue;var O=[[]],ok=function(d){return d<lim&&vpDif(d,t)>ld&&vqFree(d)};if(fr&&!fx[i]&&ok(d)&&(!ex[ym]||(vqYr(ym)===1?d<=yrRange(1).b:sy(d)===2))){O.push([0]);if((!ex[ym]||vqYr(ym)===2||vpAdd(d,2)<=yrRange(1).b)&&ok(vpAdd(d,1))&&ok(vpAdd(d,2))&&ymOf(vpAdd(d,1))===ym)O.push([0,1,2])}C.push({i:i,d:d,O:O,f:!!fx[i],c:[0,1,2].map(function(x){return vpCw(dstr(vpAdd(d,x)))?1:0})})}
   var K=C.length,cur=[],R={},all=[];(function go(k,n){if(n>bud)return;if(k<K){C[k].O.forEach(function(x){cur[k]=x;go(k+1,n+x.length)});return}
    var h=(bud-n)*1e12,t1=0,rs=0,f=-1,l=-1,w=0;for(var j=0;j<K;j++){var c=cur[j].length;if(!c&&!C[j].f)continue;if(c){for(var x=0;x<c;x++)h+=C[j].c[x]*1e9;if(c===1)t1++;rs+=c===1?3:6}if(f<0)f=C[j].i;else{var gp=C[j].i-l;if(gp===1)h+=1e7;if(md===2)h+=Math.abs(gp-2)*1e6;else w+=gp*gp}l=C[j].i}
    h+=Math.max(0,t1-cap)*1e8+(md===1?t1*1e5:-rs*1e4);all.push({h:h,w:w,f:f,l:l,c:cur.slice(0,K)})})(0,0);
@@ -7424,11 +7438,11 @@ function vqSolve(o){o=o||{};var Q=vq(),t=today(),e=endD(),Y=vpYms(),dh={},al={1:
  var nx=en;for(var n=best.n;n&&n.g;n=n.p){n.g.x=n.x;n.g.a=n.a;n.g.nx=nx;if(n.x.f>=0)nx=n.x.f}
  G.forEach(function(g){var L=[];g.x.c.forEach(function(x,j){x.forEach(function(q){L.push(dstr(vpAdd(g.C[j].d,q)))})});L.sort().forEach(use)});
  for(var k in P){var y=dhYm(k);if(M[y])M[y].L.push(k)}Y.forEach(function(y){M[y].L.sort();M[y].lost=dh[y];M[y].set=!!isSet(y)});
- return{Y:Y,M:M,P:P,B:B,G:G,al:al,al0:al0,ex:ex}}
+ return{Y:Y,M:M,P:P,B:B,G:G,al:al,al0:al0,ex:ex,AM:AM}}
 /* 다른 날짜: 쉬는 양은 같고 날짜가 절반 넘게 안 겹치는 일정을 차례로 */
 function vqAlts(g){var D=function(x){var o=[];x.c.forEach(function(c,j){c.forEach(function(q){o.push(j*4+q)})});return o},W=function(x){return x.w+(x.f<0?0:Math.pow(x.f-g.a,2)+Math.pow(g.nx-x.l,2)+(x.f-g.a===1||g.nx-x.l===1?1e7:0))},o=[g.x],E=[D(g.x)];
  g.all.filter(function(x){return Math.abs(x.h-g.x.h)<5e3}).sort(function(p,q){return W(p)-W(q)}).forEach(function(x){if(o.length>5)return;var d=D(x);if(d.length&&E.every(function(y){return y.filter(function(k){return d.indexOf(k)>=0}).length<=d.length/2})){o.push(x);E.push(d)}});return o}
-function vqPlan(){var Q=vq(),key=JSON.stringify([S.leaves,S.cw,S.start,S.months,S.ov,S.cyc,S.cycShift,S.annual1,S.annual2,S.boeun,S.trainDays,Q,dstr(today())]);if(VQM&&VQM.key===key)return VQM;
+function vqPlan(){var Q=vq(),key=JSON.stringify([S.leaves,S.cw,S.start,S.months,S.ov,S.cyc,S.cycShift,S.annual1,S.annual2,S.boeun,S.trainDays,S.vpY,Q,dstr(today())]);if(VQM&&VQM.key===key)return VQM;
  var r=vqSolve(),F={},n=0;r.G.forEach(function(g){var A=vqAlts(g);r.M[g.ym].na=A.length;var i=+Q.alt[g.ym]||0;if(i&&A.length>1&&!r.M[g.ym].set){F[g.ym]=A[i%A.length];n++}});
  if(n){var na={};r.Y.forEach(function(y){na[y]=r.M[y].na});r=vqSolve({force:F});r.Y.forEach(function(y){r.M[y].na=na[y]})}r.key=key;return VQM=r}
 /* 쉬는 덩어리: 야간 끝난 비번부터 새로 시작, 휴가가 든 것만 */
@@ -7439,40 +7453,61 @@ function vqMet(r,y){var L=r.M[y].L,a=pd(y+'-01'),z=new Date(a.getFullYear(),a.ge
  var l=null,nx=0,gp=0;S.leaves.filter(function(x){return +x.days>=1}).map(function(x){return dstr(vpAdd(pd(x.date),+x.days-1))}).concat(Object.keys(r.P)).sort().forEach(function(k){if(l){var g=vpDif(pd(k),l);if(g>1&&(L.indexOf(k)>=0||dhYm(k)>=y&&l<=z&&l>=a||k.slice(0,7)>y&&l<a)){gp=Math.max(gp,g-1);if(g<=4&&shiftOn(l)!==3)nx++}}l=pd(k)});
  return{rest:n,ov:L.filter(vpCw).length,lost:r.M[y].lost,yg:L.filter(function(k){return r.P[k]==='연가'}).length,nx:nx,gp:gp}}
 function vqScore(r,y){var b=vqMet(vqSolve({skip:y}),y),m=vqMet(r,y),D=[],c=function(n,t){if(n>0)D.push([Math.round(n),t])},x=function(k){return Math.max(0,m[k]-b[k])},rs=Math.max(0,b.rest-m.rest);c(rs*6,rs+'일 덜 쉬어요');c(x('ov')*10,'동료와 '+m.ov+'일 겹쳐요');c(x('lost')*8,'대휴 '+m.lost+'일이 사라져요');c(x('nx')*4,'휴가끼리 붙어 있어요');c(Math.min(10,x('gp')/2),'휴가 없는 기간이 '+m.gp+'일이에요');D.sort(function(p,q){return q[0]-p[0]});return{s:Math.max(0,100-D.reduce(function(n,d){return n+d[0]},0)),D:D}}
+function vqLi(W,n){var f=function(x,o){return '<li class="'+(o?'':'no')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(o?'M5 12.500l4.500 4.500L19 7.500':'M12 6v7M12 17v.5')+'"/></svg>'+x+'</li>'};return W.length||n?'<ul>'+W.map(function(x){return f(x,1)}).join('')+(n?f(n,0):'')+'</ul>':''}
 function vqMd(d){return d.getMonth()+1+'월 '+d.getDate()+'일'}
 function vqGrid(ym,r,U,past){var a=pd(ym+'-01'),z=new Date(a.getFullYear(),a.getMonth()+1,0),t=today(),h='',ext=0,i;if(!past)while(ext<2&&r.P[dstr(vpAdd(z,ext+1))]&&dhYm(dstr(vpAdd(z,ext+1)))===ym)ext++;
  var e=endD();if(!past&&z>e){z=e;ext=0}var st=function(d){var k=dstr(d);return !past&&r.P[k]?[2,r.P[k]]:dayInfo(d).in&&vqLs(d)[0]?[1,vqLs(d)[0].type]:[0,'']};
  for(i=-a.getDay();i<z.getDate()+ext;i++){if(i<0){h+='<i></i>';continue}var d=vpAdd(a,i),k=dstr(d),q=dayInfo(d),w=d.getDay(),x=st(d),u=U[k],c=[],e0=!i||!w,e1=w===6||i===z.getDate()+ext-1,p=e0?[0,'']:st(vpAdd(d,-1)),n=e1?[0,'']:st(vpAdd(d,1));
-  if(u)c.push('r',u&1||e0?'a':'',u&2||e1?'z':'');if(x[0])c.push(x[0]===2||past||d<t?'u':'o',p[0]===x[0]?'':'la',n[0]===x[0]?'':'lz');if(!q.in||d<t&&!past&&!x[0])c.push('p');if(isHol(d))c.push('h');if(q.in&&vpCw(k))c.push('cw');if(k===dstr(t))c.push('td');
+  if(u)c.push('r',u&1||e0?'a':'',u&2||e1?'z':'');if(x[0])c.push(x[0]===2||past||d<t?'u':'o',p[0]===x[0]?'':'la',n[0]===x[0]?'':'lz');if(!q.in||d<t&&!past&&!x[0])c.push('p');if(isHol(d)||!w)c.push('h');else if(w===6)c.push('sa');if(q.in&&vpCw(k))c.push('cw');if(k===dstr(t))c.push('td');
   h+='<i data-vp="d:'+k+'" class="'+c.join(' ')+'"'+(x[0]?' style="--c:'+(x[1]==='연가'?'var(--yg)':x[1]==='대체휴무'?'var(--dh)':lc(x[1]))+'"':'')+'><b>'+d.getDate()+'</b><u>'+(i>=z.getDate()?d.getMonth()+1+'월':q.in?'주야비휴'[shiftOn(d)]:'')+'</u></i>'}
  return '<div class="vp-g">'+h+'</div>'}
-function vqNote(r,y){if(!r.M[y].L.length&&Q0(y))return '달력에 넣었어요';var m=r.M[y],Y=r.Y,i=Y.indexOf(y),mo=+y.slice(5),nm=Y[i+1]&&r.M[Y[i+1]];if(m.set){var q=vqScore(r,y);return '<b class="'+(q.s<70?'lo':'')+'">'+q.s+'점</b> '+(q.D.length?q.D.slice(0,2).map(function(d){return d[1]}).join(', '):'추천만큼 좋아요')}
- if(r.B&&m.L.some(function(k){return pd(k)>=r.B.a}))return ymOf(r.B.from)===y?vqMd(r.B.from)+'부터 쭉 쉬어요':'마지막 날만 출근해요';
+function vqNote(r,y){if(!r.M[y].L.length&&Q0(y))return '달력에 넣었어요';var m=r.M[y],Y=r.Y,i=Y.indexOf(y),mo=+y.slice(5),nm=Y[i+1]&&r.M[Y[i+1]];if(m.set){var q=vqScore(r,y);return '<b class="s'+(q.s<70?' lo':'')+'">'+q.s+'점</b> '+(q.D.length?q.D.slice(0,2).map(function(d){return d[1]}).join(', '):'추천만큼 좋아요')}
+ if(r.B&&m.L.some(function(k){return pd(k)>=r.B.a}))return ymOf(r.B.from)===y?'<b>'+vqMd(r.B.from)+'부터 쭉 쉬어요</b>'+vqLi(['실제로는 '+vpDif(r.B.last,r.B.from)+'일 먼저 끝나는 셈이에요']):'<b>마지막 날만 출근해요</b>';
  if(!m.L.length)return m.dh?'넣을 자리가 없어요':'대휴가 없는 달이에요';if(m.lost)return '대휴 '+m.lost+'일은 넣을 자리가 없어요';
- if(nm&&!nm.dh&&!nm.L.length&&+m.L[m.L.length-1].slice(8)>=16)return +Y[i+1].slice(5)+'월엔 대휴가 없어 뒤쪽에 뒀어요';var ov=m.L.filter(vpCw).length;return ov?'동료와 '+ov+'일 겹쳐요':''}
+ /* 이 날짜가 왜 좋은지: 실제 날짜로 확인되는 것만, 두 가지까지 */
+ var W=[],ov=m.L.filter(vpCw).length,zero=function(q){return q&&!r.M[q].dh&&!r.M[q].L.length&&!Q0(q)},a=pd(y+'-01'),z=new Date(a.getFullYear(),a.getMonth()+1,0),U=vqRuns(vpAdd(a,-4),vpAdd(z,6),r.P),R=[],c=null;
+ for(var d=vpAdd(a,-4);d<=vpAdd(z,6);d=vpAdd(d,1)){var k=dstr(d);if(!U[k])continue;if(U[k]&1)c=[];if(c)c.push(d);if(U[k]&2){if(c&&c.some(function(x){return m.L.indexOf(dstr(x))>=0}))R.push(c);c=null}}
+ if(zero(Y[i-1])&&+m.L[0].slice(8)<=8)W.push(+Y[i-1].slice(5)+'월 내내 일한 뒤 바로 쉴 수 있어요');
+ if(zero(Y[i+1])&&+m.L[m.L.length-1].slice(8)>=16)W.push('휴가 없는 '+(+Y[i+1].slice(5))+'월이 오기 전에 쉬어둬요');
+ var lg=R.filter(function(x){return x.length>=6})[0];if(lg)W.push((ymOf(lg[0])===y?lg[0].getDate()+'일':vqMd(lg[0]))+'부터 '+lg.length+'일 이어 쉬어서 여행 가기 좋아요');
+ var wk=R.filter(function(x){return x.some(function(d,i){return d.getDay()===6&&x[i+1]})}).length;if(wk)W.push(wk>1?'주말이 '+wk+'번 통째로 껴 있어요':'주말이 통째로 껴서 약속 잡기 좋아요');
+ if(!ov&&cwL().some(function(c){return (c.off||[]).some(function(k){return k.slice(0,7)===y})}))W.push('동료와 안 겹쳐서 말 꺼내기 편해요');
+ var g=vqGaps(r,y);g.shift();g.sort(function(a,b){return a-b});if(g.length&&g[g.length-1]<=16)W.push('길어도 '+g[g.length-1]+'일만 일하면 또 쉬어요');
+ return '<b>'+m.L.length+'일 쓰고 '+vqMet(r,y).rest+'일 쉬어요</b>'+vqLi((ov?W.slice(0,1):W.slice(0,2)),ov?'동료와 '+ov+'일 겹치니 먼저 말해 두세요':'')}
+/* 이 달 휴가마다 바로 앞 휴가와의 사이 날수 */
+function vqGaps(r,y){var A=S.leaves.filter(function(x){return +x.days>=1}).map(function(x){return dstr(vpAdd(pd(x.date),+x.days-1))}).concat(Object.keys(r.P)).sort(),o=[];for(var i=1;i<A.length;i++){var g=vpDif(pd(A[i]),pd(A[i-1]))-1;if(g>0&&r.M[y].L.indexOf(A[i])>=0)o.push(g)}return o}
+/* 알아서 나누기: 대휴가 적은 달부터 하루씩 (1년차는 다, 2년차는 5일까지) */
+function vqAuto(r,v){var t=today(),b=yrRange(v).b,A=r.AM.filter(function(y){return vqYr(y)===v&&!r.M[y].set}).map(function(y){var a=pd(y+'-01'),z=new Date(a.getFullYear(),a.getMonth()+1,0);if(a<t)a=t;if(z>b)z=b;S.vpY[y]=0;return{y:y,d:r.M[y].dh,n:vpDif(z,a)+1}}).filter(function(x){return x.n>=10});for(var g=v===1?r.al0[1]:Math.min(5,r.al0[2]);g>0&&A.length;g--){A.sort(function(p,q){return (p.d+S.vpY[p.y])/p.n-(q.d+S.vpY[q.y])/q.n||(p.y<q.y?-1:1)});S.vpY[A[0].y]++}}
+function vqAl(r){var h='<div class="vq-al">';[1,2].forEach(function(v){var A=r.AM.filter(function(y){return vqYr(y)===v});if(!A.length||!r.al0[v])return;var n=A.reduce(function(n,y){return n+(r.ex[y]||0)},0),le=r.al0[v]-A.reduce(function(n,y){return n+(r.M[y].set?r.M[y].L.filter(function(k){return r.P[k]==='연가'}).length:r.ex[y]||0)},0);
+ h+='<div class="vq-ah"><p><b>'+v+'년차 '+le+'일 남음</b>'+(v===1?vqMd(yrRange(1).b)+'까지 써야 해요':vq().burn?'남기면 끝에 몰아 써요':vqMd(endD())+'까지')+'</p><button type="button" data-vp="'+(n?'az':'au')+':'+v+'">'+(n?'모두 0일':'알아서 나누기')+'</button></div><div class="vq-ag">'+A.map(function(y){var c=r.M[y].set?r.M[y].L.filter(function(k){return r.P[k]==='연가'}).length:r.ex[y]||0;return '<div><span>'+(+y.slice(5))+'월</span><button type="button" data-vp="ay:'+y+',-1" aria-label="'+(+y.slice(5))+'월 연가 빼기"'+(c?'':' disabled')+'>−</button><b class="'+(c?'':'z0')+'">'+c+'</b><button type="button" data-vp="ay:'+y+',1" aria-label="'+(+y.slice(5))+'월 연가 더하기"'+(le>0?'':' disabled')+'>+</button></div>'}).join('')+'</div>'});return h+'</div>'}
 function Q0(y){return (vq().put[y]||[]).some(function(p){return S.leaves.some(function(l){return l.date===p[0]&&l.type===p[1]})})}
 function vqBody(){var r=vqPlan(),Q=vq(),t=today(),e=endD(),U=vqRuns(vpAdd(t,-40),e,r.P),r1=yrRange(1),h='';
- h+='<div class="vq-c" role="group">'+['고르게','한 당무씩','모아서'].map(function(n,i){return '<button type="button" data-vp="md:'+i+'" aria-pressed="'+(+Q.md===i)+'" class="'+(+Q.md===i?'on':'')+'">'+n+'</button>'}).join('')+'</div>';
+ h+='<div class="vq-c" role="group">'+['고르게','한 당무씩','모아서'].map(function(n,i){return '<button type="button" data-vp="md:'+i+'" aria-pressed="'+(+Q.md===i)+'" class="'+(+Q.md===i?'on':'')+'">'+n+'</button>'}).join('')+'</div><p class="vq-d">'+['가장 많이, 비슷한 간격으로 쉬어요','주·야·비를 한 번에 쉬어 덜 빠져요','몰아 쉬고, 그다음은 길게 일해요'][+Q.md]+'</p>';
  var sw=function(k,on,a,b){return '<button type="button" class="vq-w" data-vp="sw:'+k+'" role="switch" aria-checked="'+!!on+'"><span><b>'+a+'</b><small>'+b+'</small></span><i class="'+(on?'on':'')+'"></i></button>'};
- h+='<div class="vq-o">'+sw('burn',Q.burn,'소집해제 전에 몰아 쓰기',Q.burn?r.B?vqMd(r.B.from)+'부터 쉬고 '+vqMd(e)+'만 출근해요':'몰아 쓸 휴가가 없어요':'연가를 아껴서 일찍 끝내요')+(t<=r1.b&&r.al0[1]>0?sw('y1',Q.y1,'1년차 연가 '+r.al0[1]+'일 나눠 쓰기',vqMd(r1.b)+'이 지나면 사라져요'):'')+'</div>';
+ h+='<div class="vq-o">'+sw('burn',Q.burn,'소집해제 전에 몰아 쓰기',Q.burn?r.B?vqMd(r.B.from)+'부터 쉬고 '+vqMd(e)+'만 출근해요':'몰아 쓸 휴가가 없어요':'연가를 아껴서 일찍 끝내요')+(r.AM.length&&r.al0[1]+r.al0[2]?'<button type="button" class="vq-w" data-vp="al" aria-expanded="'+VQA+'"><span><b>연가 미리 배분</b><small>'+(Object.keys(r.ex).length?Object.keys(r.ex).length+'개월에 '+Object.keys(r.ex).reduce(function(n,y){return n+r.ex[y]},0)+'일 나눠 뒀어요':t<=r1.b&&r.al0[1]?'1년차 '+r.al0[1]+'일은 '+vqMd(r1.b)+'이 지나면 사라져요':'달마다 몇 일 쓸지 정해요')+'</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'+(VQA?vqAl(r):''):'')+'</div>';
  h+='<div class="vp-l"><span class="dh"><i></i>대휴</span><span class="yg"><i></i>연가</span>'+(cwL().length?'<span class="cw"><i></i>동료 쉼</span>':'')+'<em>날짜를 눌러 넣고 빼기</em></div>';
  var b=pd(S.start),pm=[];for(var a=new Date(b.getFullYear(),b.getMonth(),1);ymOf(a)<ymOf(t);a=new Date(a.getFullYear(),a.getMonth()+1,1))pm.push(ymOf(a));
  if(pm.length){h+='<button type="button" class="vq-p" data-vp="past">'+(VQP?'지난 달 접기':'지난 달 보기')+'</button>';if(VQP){var V=vqRuns(b,vpAdd(t,8),{});pm.forEach(function(y){var n=S.leaves.reduce(function(n,l){return n+(dhYm(l.date)===y?+l.days||0:0)},0);h+='<section class="vq-m"><div class="vq-h"><b>'+(+y.slice(5))+'월</b><span>'+(n?'쓴 휴가 '+rnd(n)+'일':'쓴 휴가 없음')+'</span></div>'+vqGrid(y,r,V,1)+'</section>'})}}
+ h+='<div class="vq-k">'+'일월화수목금토'.split('').map(function(w,i){return '<small class="'+(i?i===6?'sa':'':'su')+'">'+w+'</small>'}).join('')+'</div>';
  r.Y.forEach(function(y,i){var m=r.M[y],yg=m.L.filter(function(k){return r.P[k]==='연가'}).length,dn=m.L.length-yg,nt=vqNote(r,y),put=Q0(y);
   h+='<section class="vq-m" data-m="'+y+'"><div class="vq-h"><b>'+(y.slice(5)==='01'&&i||i===0?'<small>'+y.slice(0,4)+'</small>':'')+(+y.slice(5))+'월</b><span>'+(m.dh?'대휴 '+dn+'/'+m.dh:'')+(yg?(m.dh?' · ':'')+'연가 '+yg:'')+'</span></div>'+vqGrid(y,r,U)
-  +'<div class="vq-f"><p>'+nt+'</p>'+(m.set&&(m.L.length||!put)?'<button type="button" data-vp="re:'+y+'">추천대로</button>':m.L.length&&m.na>1?'<button type="button" data-vp="alt:'+y+'">다른 날짜</button>':'')+(m.L.length?'<button type="button" class="g" data-vp="put:'+y+'">'+m.L.length+'일 넣기</button>':put?'<button type="button" data-vp="un:'+y+'">되돌리기</button>':'')+'</div></section>'});
+  +(nt?'<div class="vq-n">'+nt+'</div>':'')+'<div class="vq-f">'+(m.set&&(m.L.length||!put)?'<button type="button" data-vp="re:'+y+'">추천대로</button>':m.L.length&&m.na>1?'<button type="button" data-vp="alt:'+y+'">다른 날짜</button>':'')+(m.L.length?'<button type="button" class="g" data-vp="put:'+y+'">'+m.L.length+'일 넣기</button>':put?'<button type="button" data-vp="un:'+y+'">되돌리기</button>':'')+'</div></section>'});
  return h}
-var VQP=false;
-function vpOpen(){zSheet('휴가 추천','<div class="vp vq">'+vqBody()+'</div>',function(o){o._hd=1;o.classList.add('vqs')})}
+var VQP=false,VQA=false;
+function vpOpen(){zSheet('휴가 추천','<div class="vp vq">'+vqBody()+'</div>',function(o){o._hd=1;o.classList.add('vqs');o.querySelector('.zs-s').style.setProperty('--hh',(o.querySelector('.zs-sh').offsetHeight-1)+'px')})}
 function vqDraw(){var c=document.querySelector('#zss .vq'),s=document.querySelector('#zss .zs-s');if(!c)return;var t=s.scrollTop;c.innerHTML=vqBody();s.scrollTop=t}
 function vpRow(){return '<button type="button" class="card vp-e" data-vp="open"><span class="xic" style="--ic:#d08a00"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>휴가 추천</b><small>소집해제까지 한 번에</small><svg class="vp-a" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-vp]');if(!b||b.disabled)return;var i=b.dataset.vp.indexOf(':'),a=i<0?b.dataset.vp:b.dataset.vp.slice(0,i),v=i<0?'':b.dataset.vp.slice(i+1),Q=vq();if(a==='open'){VQP=false;return vpOpen()}var r=vqPlan();
  if(a==='md'){Q.md=+v;Q.alt={}}
  else if(a==='sw'){Q[v]=Q[v]?0:1;Q.alt={}}
+ else if(a==='al'){VQA=!VQA;return vqDraw()}
+ else if(a==='au')vqAuto(r,+v);
+ else if(a==='az')r.AM.forEach(function(y){if(vqYr(y)===+v){delete S.vpY[y];if(r.M[y].set)delete Q.set[y]}});
+ else if(a==='ay'){var p=v.split(','),n=r.M[p[0]].set?r.M[p[0]].L.filter(function(k){return r.P[k]==='연가'}).length:r.ex[p[0]]||0;S.vpY[p[0]]=Math.max(0,n+ +p[1]);delete Q.set[p[0]];delete Q.alt[p[0]]}
  else if(a==='past'){VQP=!VQP;return vqDraw()}
  else if(a==='alt')Q.alt[v]=((+Q.alt[v]||0)+1)%r.M[v].na;
  else if(a==='re'){delete Q.set[v];delete Q.alt[v]}
- else if(a==='put'){var D=[];r.M[v].L.forEach(function(k){if(S.leaves.some(function(l){return l.date===k}))return;S.leaves.push({date:k,type:r.P[k],days:1});D.push([k,r.P[k]])});Q.put[v]=(Q0(v)?Q.put[v]:[]).concat(D);Q.set[v]=[];save();render();zToast(+v.slice(5)+'월 휴가 '+D.length+'일을 달력에 넣었어요');return vqDraw()}
+ else if(a==='put'){var D=[];r.M[v].L.forEach(function(k){if(S.leaves.some(function(l){return l.date===k}))return;S.leaves.push({date:k,type:r.P[k],days:1});D.push([k,r.P[k]])});Q.put[v]=(Q0(v)?Q.put[v]:[]).concat(D);Q.set[v]=[];delete S.vpY[v];save();render();zToast(+v.slice(5)+'월 휴가 '+D.length+'일을 달력에 넣었어요');return vqDraw()}
  else if(a==='un'){var U=Q.put[v]||[];S.leaves=S.leaves.filter(function(l){return !U.some(function(p){return p[0]===l.date&&p[1]===l.type})});Q.set[v]=U.map(function(p){return p[0]});delete Q.put[v];save();render();zToast('달력에서 다시 뺐어요');return vqDraw()}
  else if(a==='d'){var d=pd(v),q=dayInfo(d),s=shiftOn(d);if(!q.in)return;if(d<=today())return;if(vqLs(d).length)return zToast('이미 달력에 넣은 휴가예요');if(q.tr||q.bo)return zToast('교육이 있는 날이에요');if(s===3)return zToast('원래 쉬는 날이에요');
   if(v===dstr(endD())&&!r.P[v])return zToast('소집해제일은 출근하는 날로 뒀어요');var u=vqUnit(d),m=dhYm(u[0]),L=r.M[m]?r.M[m].L.slice():[],on=u.every(function(k){return r.P[k]});
