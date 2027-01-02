@@ -7388,6 +7388,7 @@ window.ZEI={"bear": "data:image/webp;base64,UklGRmx7AABXRUJQVlA4WAoAAAAQAAAACwEA
 .vq .vq-t{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-bottom:12px;padding:13px 16px;border-radius:18px;background:var(--sf);text-align:left}.vq-t b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.vq-t small{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);word-break:keep-all}.vq-t em{flex:none;font-style:normal;font-size:13.5px;font-weight:600;color:var(--gn)}
 html,body{overscroll-behavior-x:none}
 html body :is(.sheet,.sh-in,.sbd,#nlo,#dso,#pro,#weo,#cwo,#dpo,#nlo .nls,#dso .nls,#pro .nls,#weo .nls,#cwo .nls,#dpo .dps){touch-action:pan-y;overscroll-behavior-x:none}
+#zul{position:fixed;inset:0;z-index:2147481000;overflow:hidden}.zul-p{position:absolute;inset:0;overflow:hidden;will-change:transform}.zul-s{position:absolute;inset:0;overflow:hidden}.zul-d{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}.zul-d+.zul-p{box-shadow:-6px 0 24px rgba(0,0,0,.14)}#zul nav#nav{display:flex!important}#zul *,#zul *::before,#zul *::after{animation:none!important}
 </style><script>
 /* 대휴는 근무가 시작된 달 것: 말일 야간이 끝난 1일 비번은 앞달 대휴로 셈 (적립도 야간 시작일 기준 2일) */
 function dhYm(ds){var d=pd(ds);if(!d)return '';if(d.getDate()===1&&shiftOn(d)===2){var p=new Date(d.getFullYear(),d.getMonth(),0);if(shiftOn(p)===1&&dayInfo(p).in&&!trainIn(p))return ymOf(p)}return ymOf(d)}
@@ -7542,20 +7543,30 @@ zPush=function(){if(!busy)p0()};
 addEventListener('popstate',function(){if(busy){busy=false;if(open())zPush()}});
 var tidy=function(){clearTimeout(T);T=setTimeout(function(){if(busy||!ZS.push||open())return;busy=true;ZS.push=false;try{history.back()}catch(e){busy=false}setTimeout(function(){if(busy){busy=false;if(open())zPush()}},1000)},400)};
 ['click','touchend','keyup'].forEach(function(n){document.addEventListener(n,tidy,{passive:true})});tidy()})();
-/* 아이폰: 왼쪽 끝에서 오른쪽으로 밀어 뒤로 가기. 설정 안쪽 화면과 처음 설정 화면만 손가락을 따라 밀려나고, 닫을 것이 없으면 아무 일도 없음 */
-function zEdge(){var on=0,x0=0,y0=0,d=0,f=null,m=null,W=1,lx=0,lt=0,v=0,wait=false,g=function(i){return document.getElementById(i)},q=function(s){return document.querySelector(s)};
- /* [움직일 것, 뒤로 가는 일, 종류] 종류 1 설정 화면(고정 단추가 튀지 않게 left로). 아래에서 올라온 창은 밀어서 닫지 않음: X나 끌어내리기로만 */
- var what=function(){if(ZS.sh||q('#wvOv,#tfm,#dpo,#phv,#nlo,#dso,#pro,#weo,#cwo,#zss,#sbd'))return null;if(ZS.w)return[g('zsw'),zwBack,0];if(tab==='settings'&&ZS.page)return[g('app'),zBack,1];return null};
- var put=function(x,t){if(!m)return;var s=m[0].style;if(m[2]===1){s.position='relative';s.transition=t?'left '+t:'none';s.left=x+'px'}else{s.animation='none';s.transition=t?'transform '+t:'none';s.transform='translateX('+x+'px)'}};
- var clr=function(e){['animation','transition','transform','left','position','visibility'].forEach(function(k){e.style[k]=''});document.documentElement.style.overflowX=''};
- var back=function(){var e=m;on=0;if(!e)return;put(0,'.25s cubic-bezier(.22,1,.32,1)');wait=true;setTimeout(function(){clr(e[0]);wait=false},260);m=null};
- document.addEventListener('touchstart',function(e){if(on===2){back();return}on=0;if(wait||e.touches.length!==1)return;var t=e.touches[0];if(t.clientX>24)return;f=what();if(!f||!f[0])return;on=1;x0=t.clientX;y0=t.clientY;d=0},{passive:true,capture:true});
- document.addEventListener('touchmove',function(e){if(!on)return;if(e.touches.length!==1){if(on===2)back();on=0;return}var t=e.touches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
-  if(on===1){if(dx<8&&dy<8)return;if(dx<=dy*1.2||!e.cancelable||!f[0].isConnected){on=0;return}on=2;m=f;x0=t.clientX;dx=0;W=innerWidth;v=0;lx=t.clientX;lt=e.timeStamp;if(m[2]===1)document.documentElement.style.overflowX='hidden'}
-  if(e.cancelable)e.preventDefault();e.stopPropagation();d=Math.max(0,dx);var k=e.timeStamp-lt;if(k>0){v=v*.4+(t.clientX-lx)/k*.6;lx=t.clientX;lt=e.timeStamp}put(d,'')},{passive:false,capture:true});
- var end=function(e){if(on!==2){on=0;return}if(e.timeStamp-lt>90)v=0;if(e.type!=='touchend'||!(d>W*.35||v>.45&&d>24)){back();return}
-  var c=m;on=0;wait=true;put(W,'.2s cubic-bezier(.3,.6,.4,1)');m=null;setTimeout(function(){var x=c[0],a=document.activeElement;if(a&&a.blur&&/INPUT|TEXTAREA/.test(a.tagName))a.blur();try{c[1]()}finally{clr(x);wait=false}},200)};
- document.addEventListener('touchend',end,{capture:true});document.addEventListener('touchcancel',end,{capture:true})}
+/* 아이폰: 왼쪽 끝에서 오른쪽으로 밀어 뒤로 가기. 설정 안쪽 화면만 (처음 설정 화면은 날짜 바퀴가 잘못 맞춰질 수 있어 뺌). 뒤에 이전 화면을 깔고 지금 화면이 손가락을 따라감.
+   아래에서 올라온 창은 밀어서 닫지 않음: X나 끌어내리기로만 */
+function zEdge(){var busy=false,ZL=null,fin=null,q=function(s){return document.querySelector(s)},g=function(i){return document.getElementById(i)};
+ var what=function(){if(busy||ZS.sh||q('#wvOv,#tfm,#dpo,#phv,#nlo,#dso,#pro,#weo,#cwo,#zss,#sbd'))return 0;if(ZS.w)return 0;return tab==='settings'&&ZS.page?1:0};
+ var cp=function(e){var c=e.cloneNode(true),a=e.querySelectorAll('input,textarea,select'),b=c.querySelectorAll('input,textarea,select');for(var i=0;i<a.length;i++)if(a[i].type!=='file')b[i].value=a[i].value;return c};
+ /* 화면 한 장 베끼기 */
+ var shot=function(n,y){var o=document.createElement('div'),c=document.createElement('div');o.className='zul-p';c.className='zul-s';o.appendChild(c);n.forEach(function(x){c.appendChild(x)});o._y=y;return o};
+ var go0=zGo;zGo=function(){if(tab==='settings'&&!ZS.page)ZL=[cp(g('app')),cp(g('nav'))];return go0.apply(this,arguments)};
+ var prev=function(){var y=scrollY,o=null;
+  var p=ZS.page,f=ZS.f,sub=p==='off'||p==='fare'&&f.m!=='grid';if(ZS.snap===null&&!q('#app input,#app textarea')||sub&&ZS.snap===null){try{if(p==='off')ZS.page='amt';else if(sub)ZS.f=Object.assign({},f,{m:'grid'});else ZS.page=null;render();o=[cp(g('app'))];if(!ZS.page)o.push(cp(g('nav')))}finally{ZS.page=p;ZS.f=f;render();scrollTo(0,y)}return shot(o,0)}
+  return sub||!ZL?null:shot([ZL[0].cloneNode(true),ZL[1].cloneNode(true)],0)};
+ document.addEventListener('touchstart',function(e){if(fin)fin();if(e.touches.length!==1||e.touches[0].clientX>24)return;var k=what();if(!k)return;
+  var T=e.target,x0=e.touches[0].clientX,y0=e.touches[0].clientY,on=1,d=0,v=0,lx=0,lt=0,W=innerWidth,box=null,A=null,B=null,sh=null;
+  var off=function(){T.removeEventListener('touchmove',mv);T.removeEventListener('touchend',en);T.removeEventListener('touchcancel',en)};
+  var put=function(x,t){var p=x/W,s=t?'.26s cubic-bezier(.25,.8,.3,1)':'';B.style.transition=A?A.style.transition=s&&'transform '+s:s&&'transform '+s;B.style.transform='translate3d('+x+'px,0,0)';if(A)A.style.transform='translate3d('+(-(1-p)*W*.28)+'px,0,0)';sh.style.transition=s&&'opacity '+s;sh.style.opacity=(1-p)*.16};
+  var open=function(){var y=scrollY,cs=getComputedStyle(document.body);A=prev();B=shot([cp(g('app'))],y);box=document.createElement('div');box.id='zul';sh=document.createElement('div');sh.className='zul-d';[A,B].forEach(function(p){if(!p)return;p.style.backgroundColor=getComputedStyle(document.documentElement).backgroundColor;p.firstChild.style.backgroundImage=cs.backgroundImage;p.firstChild.style.backgroundRepeat='no-repeat'});if(A)box.appendChild(A);box.appendChild(sh);box.appendChild(B);document.body.appendChild(box);B.firstChild.scrollTop=y};
+  /* 마무리 움직임 중에 또 밀면 기다리지 않고 바로 끝냄 */
+  var done=function(f){var tm=setTimeout(function(){fin&&fin()},270);fin=function(){clearTimeout(tm);fin=null;if(box)box.remove();busy=false;if(f)f()}};
+  var mv=function(e){if(!on)return;if(e.touches.length!==1){if(on===2){put(0,1);done()}on=0;off();return}var t=e.touches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
+   if(on===1){if(dx<8&&dy<8)return;if(dx<=dy*1.2||!e.cancelable||what()!==k){on=0;off();return}on=2;busy=true;x0=t.clientX;dx=0;lx=x0;lt=e.timeStamp;try{open()}catch(x){console.error(x);on=0;off();if(box)box.remove();busy=false;return}}
+   if(e.cancelable)e.preventDefault();e.stopPropagation();d=Math.max(0,dx);var m=e.timeStamp-lt;if(m>0){v=v*.4+(t.clientX-lx)/m*.6;lx=t.clientX;lt=e.timeStamp}put(d,0)};
+  var en=function(e){off();if(on!==2){on=0;return}on=0;if(e.timeStamp-lt>90)v=0;var ok=e.type==='touchend'&&(d>W*.35||v>.45&&d>24),bk=zBack;
+   var ask=ok&&k===1&&(ZS.page==='svc'||ZS.page==='work')&&zDirty();void box.offsetWidth;if(ok&&!ask){put(W,1);done(bk)}else{put(0,1);done(ask?bk:null)}};
+  T.addEventListener('touchmove',mv,{passive:false});T.addEventListener('touchend',en);T.addEventListener('touchcancel',en)},{passive:true,capture:true})}
 if(tab==='leaves')render();
 </script>
 </body>
