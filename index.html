@@ -7532,6 +7532,14 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
  else return;
  save();vqDraw()});
 var _vpR=render;render=function(){var r=_vpR.apply(this,arguments);try{if(tab==='leaves'&&pd(S.start)&&endD()>=today()){if(!document.querySelector('#app .vp-e')){var c=[].filter.call(document.querySelectorAll('#app>.card'),function(e){return /^\s*휴가 등록/.test((e.querySelector('h2')||{}).textContent||'')})[0];if(c)c.insertAdjacentHTML('afterend',vpRow())}}}catch(e){console.error(e)}return r};
+/* 뒤로 가기 기록: 아이폰은 뒤로 가기 버튼이 없고 가장자리를 쓸면 빈 뒤로 가기가 되므로 아예 만들지 않음. 갤럭시는 창이 닫히면 남은 기록을 바로 지움 */
+(function(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1,T=0,busy=false,open=function(){return !!(ZS.page||ZS.w||ZS.sh||document.getElementById('dpo'))},p0=zPush;
+if(ios){zPush=function(){};ZS.push=false;return}
+try{history.scrollRestoration='manual';if(history.state&&history.state.zs)ZS.push=true}catch(e){}
+zPush=function(){if(!busy)p0()};
+addEventListener('popstate',function(){if(busy){busy=false;if(open())zPush()}});
+var tidy=function(){clearTimeout(T);T=setTimeout(function(){if(busy||!ZS.push||open())return;busy=true;ZS.push=false;try{history.back()}catch(e){busy=false}setTimeout(function(){if(busy){busy=false;if(open())zPush()}},1000)},400)};
+['click','touchend','keyup'].forEach(function(n){document.addEventListener(n,tidy,{passive:true})});tidy()})();
 if(tab==='leaves')render();
 </script>
 </body>
