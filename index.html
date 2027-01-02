@@ -7386,6 +7386,8 @@ window.ZEI={"bear": "data:image/webp;base64,UklGRmx7AABXRUJQVlA4WAoAAAAQAAAACwEA
 .vq-ag i{width:38px}.vq-ax{margin:4px 0 0;font-size:12.5px;color:var(--sub)}@media(max-width:350px){.vq-ag i{width:32px}}
 .vq-wk{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 2px;padding-left:2px}.vq-wk>span{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}.vq-wk .vq-c{flex:0 0 196px;padding:3px;border-radius:13px}.vq .vq-wk .vq-c button{height:32px;border-radius:10px;font-size:13px}
 .vq .vq-t{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-bottom:12px;padding:13px 16px;border-radius:18px;background:var(--sf);text-align:left}.vq-t b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.vq-t small{display:block;margin-top:3px;font-size:12.5px;color:var(--sub);word-break:keep-all}.vq-t em{flex:none;font-style:normal;font-size:13.5px;font-weight:600;color:var(--gn)}
+html,body{overscroll-behavior-x:none}
+html body :is(.sheet,.sh-in,.sbd,#nlo,#dso,#pro,#weo,#cwo,#dpo,#nlo .nls,#dso .nls,#pro .nls,#weo .nls,#cwo .nls,#dpo .dps){touch-action:pan-y;overscroll-behavior-x:none}
 </style><script>
 /* 대휴는 근무가 시작된 달 것: 말일 야간이 끝난 1일 비번은 앞달 대휴로 셈 (적립도 야간 시작일 기준 2일) */
 function dhYm(ds){var d=pd(ds);if(!d)return '';if(d.getDate()===1&&shiftOn(d)===2){var p=new Date(d.getFullYear(),d.getMonth(),0);if(shiftOn(p)===1&&dayInfo(p).in&&!trainIn(p))return ymOf(p)}return ymOf(d)}
@@ -7534,12 +7536,26 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 var _vpR=render;render=function(){var r=_vpR.apply(this,arguments);try{if(tab==='leaves'&&pd(S.start)&&endD()>=today()){if(!document.querySelector('#app .vp-e')){var c=[].filter.call(document.querySelectorAll('#app>.card'),function(e){return /^\s*휴가 등록/.test((e.querySelector('h2')||{}).textContent||'')})[0];if(c)c.insertAdjacentHTML('afterend',vpRow())}}}catch(e){console.error(e)}return r};
 /* 뒤로 가기 기록: 아이폰은 뒤로 가기 버튼이 없고 가장자리를 쓸면 빈 뒤로 가기가 되므로 아예 만들지 않음. 갤럭시는 창이 닫히면 남은 기록을 바로 지움 */
 (function(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1,T=0,busy=false,open=function(){return !!(ZS.page||ZS.w||ZS.sh||document.getElementById('dpo'))},p0=zPush;
-if(ios){zPush=function(){};ZS.push=false;return}
+if(ios){zPush=function(){};ZS.push=false;zEdge();return}
 try{history.scrollRestoration='manual';if(history.state&&history.state.zs)ZS.push=true}catch(e){}
 zPush=function(){if(!busy)p0()};
 addEventListener('popstate',function(){if(busy){busy=false;if(open())zPush()}});
 var tidy=function(){clearTimeout(T);T=setTimeout(function(){if(busy||!ZS.push||open())return;busy=true;ZS.push=false;try{history.back()}catch(e){busy=false}setTimeout(function(){if(busy){busy=false;if(open())zPush()}},1000)},400)};
 ['click','touchend','keyup'].forEach(function(n){document.addEventListener(n,tidy,{passive:true})});tidy()})();
+/* 아이폰: 왼쪽 끝에서 오른쪽으로 밀어 뒤로 가기. 설정 안쪽 화면과 처음 설정 화면만 손가락을 따라 밀려나고, 닫을 것이 없으면 아무 일도 없음 */
+function zEdge(){var on=0,x0=0,y0=0,d=0,f=null,m=null,W=1,lx=0,lt=0,v=0,wait=false,g=function(i){return document.getElementById(i)},q=function(s){return document.querySelector(s)};
+ /* [움직일 것, 뒤로 가는 일, 종류] 종류 1 설정 화면(고정 단추가 튀지 않게 left로). 아래에서 올라온 창은 밀어서 닫지 않음: X나 끌어내리기로만 */
+ var what=function(){if(ZS.sh||q('#wvOv,#tfm,#dpo,#phv,#nlo,#dso,#pro,#weo,#cwo,#zss,#sbd'))return null;if(ZS.w)return[g('zsw'),zwBack,0];if(tab==='settings'&&ZS.page)return[g('app'),zBack,1];return null};
+ var put=function(x,t){if(!m)return;var s=m[0].style;if(m[2]===1){s.position='relative';s.transition=t?'left '+t:'none';s.left=x+'px'}else{s.animation='none';s.transition=t?'transform '+t:'none';s.transform='translateX('+x+'px)'}};
+ var clr=function(e){['animation','transition','transform','left','position','visibility'].forEach(function(k){e.style[k]=''});document.documentElement.style.overflowX=''};
+ var back=function(){var e=m;on=0;if(!e)return;put(0,'.25s cubic-bezier(.22,1,.32,1)');wait=true;setTimeout(function(){clr(e[0]);wait=false},260);m=null};
+ document.addEventListener('touchstart',function(e){if(on===2){back();return}on=0;if(wait||e.touches.length!==1)return;var t=e.touches[0];if(t.clientX>24)return;f=what();if(!f||!f[0])return;on=1;x0=t.clientX;y0=t.clientY;d=0},{passive:true,capture:true});
+ document.addEventListener('touchmove',function(e){if(!on)return;if(e.touches.length!==1){if(on===2)back();on=0;return}var t=e.touches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
+  if(on===1){if(dx<8&&dy<8)return;if(dx<=dy*1.2||!e.cancelable||!f[0].isConnected){on=0;return}on=2;m=f;x0=t.clientX;dx=0;W=innerWidth;v=0;lx=t.clientX;lt=e.timeStamp;if(m[2]===1)document.documentElement.style.overflowX='hidden'}
+  if(e.cancelable)e.preventDefault();e.stopPropagation();d=Math.max(0,dx);var k=e.timeStamp-lt;if(k>0){v=v*.4+(t.clientX-lx)/k*.6;lx=t.clientX;lt=e.timeStamp}put(d,'')},{passive:false,capture:true});
+ var end=function(e){if(on!==2){on=0;return}if(e.timeStamp-lt>90)v=0;if(e.type!=='touchend'||!(d>W*.35||v>.45&&d>24)){back();return}
+  var c=m;on=0;wait=true;put(W,'.2s cubic-bezier(.3,.6,.4,1)');m=null;setTimeout(function(){var x=c[0],a=document.activeElement;if(a&&a.blur&&/INPUT|TEXTAREA/.test(a.tagName))a.blur();try{c[1]()}finally{clr(x);wait=false}},200)};
+ document.addEventListener('touchend',end,{capture:true});document.addEventListener('touchcancel',end,{capture:true})}
 if(tab==='leaves')render();
 </script>
 </body>
