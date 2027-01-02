@@ -7543,7 +7543,7 @@ zPush=function(){if(!busy)p0()};
 addEventListener('popstate',function(){if(busy){busy=false;if(open())zPush()}});
 var tidy=function(){clearTimeout(T);T=setTimeout(function(){if(busy||!ZS.push||open())return;busy=true;ZS.push=false;try{history.back()}catch(e){busy=false}setTimeout(function(){if(busy){busy=false;if(open())zPush()}},1000)},400)};
 ['click','touchend','keyup'].forEach(function(n){document.addEventListener(n,tidy,{passive:true})});tidy()})();
-/* 아이폰: 왼쪽 끝에서 오른쪽으로 밀어 뒤로 가기. 설정 안쪽 화면만 (처음 설정 화면은 날짜 바퀴가 잘못 맞춰질 수 있어 뺌). 뒤에 이전 화면을 깔고 지금 화면이 손가락을 따라감.
+/* 아이폰: 오른쪽으로 밀어 뒤로 가기. 설정 안쪽 화면만 (처음 설정 화면은 날짜 바퀴가 잘못 맞춰질 수 있어 뺌). 뒤에 이전 화면을 깔고 지금 화면이 손가락을 따라감.
    아래에서 올라온 창은 밀어서 닫지 않음: X나 끌어내리기로만 */
 function zEdge(){var busy=false,ZL=null,fin=null,q=function(s){return document.querySelector(s)},g=function(i){return document.getElementById(i)};
  var what=function(){if(busy||ZS.sh||q('#wvOv,#tfm,#dpo,#phv,#nlo,#dso,#pro,#weo,#cwo,#zss,#sbd'))return 0;if(ZS.w)return 0;return tab==='settings'&&ZS.page?1:0};
@@ -7554,17 +7554,19 @@ function zEdge(){var busy=false,ZL=null,fin=null,q=function(s){return document.q
  var prev=function(){var y=scrollY,o=null;
   var p=ZS.page,f=ZS.f,sub=p==='off'||p==='fare'&&f.m!=='grid';if(ZS.snap===null&&!q('#app input,#app textarea')||sub&&ZS.snap===null){try{if(p==='off')ZS.page='amt';else if(sub)ZS.f=Object.assign({},f,{m:'grid'});else ZS.page=null;render();o=[cp(g('app'))];if(!ZS.page)o.push(cp(g('nav')))}finally{ZS.page=p;ZS.f=f;render();scrollTo(0,y)}return shot(o,0)}
   return sub||!ZL?null:shot([ZL[0].cloneNode(true),ZL[1].cloneNode(true)],0)};
- document.addEventListener('touchstart',function(e){if(fin)fin();if(e.touches.length!==1||e.touches[0].clientX>24)return;var k=what();if(!k)return;
-  var T=e.target,x0=e.touches[0].clientX,y0=e.touches[0].clientY,on=1,d=0,v=0,lx=0,lt=0,W=innerWidth,box=null,A=null,B=null,sh=null;
+ document.addEventListener('touchstart',function(e){if(fin)fin();if(e.touches.length!==1)return;var k=what();if(!k)return;
+  /* 필름 때문에 끝이 잘 안 눌려서 화면 어디서든 시작. 끝이 아니면 더 뚜렷하게 옆으로 밀 때만, 글 적는 칸 안에서는 안 함 */
+  var ty=[].some.call(document.querySelectorAll('#app textarea,#app input'),function(i){return !/^(file|checkbox|radio|hidden)$/.test(i.type)&&i.value!==i.defaultValue}),edge=e.touches[0].clientX<=40,tg=e.target;if(!edge&&tg.closest&&tg.closest('input,textarea,select'))return;
+  var T=e.target,x0=e.touches[0].clientX,y0=e.touches[0].clientY,sx=e.touches[0].clientX,ts=e.timeStamp,px=sx,on=1,d=0,v=0,lx=0,lt=0,W=innerWidth,box=null,A=null,B=null,sh=null;
   var off=function(){T.removeEventListener('touchmove',mv);T.removeEventListener('touchend',en);T.removeEventListener('touchcancel',en)};
   var put=function(x,t){var p=x/W,s=t?'.26s cubic-bezier(.25,.8,.3,1)':'';B.style.transition=A?A.style.transition=s&&'transform '+s:s&&'transform '+s;B.style.transform='translate3d('+x+'px,0,0)';if(A)A.style.transform='translate3d('+(-(1-p)*W*.28)+'px,0,0)';sh.style.transition=s&&'opacity '+s;sh.style.opacity=(1-p)*.16};
   var open=function(){var y=scrollY,cs=getComputedStyle(document.body);A=prev();B=shot([cp(g('app'))],y);box=document.createElement('div');box.id='zul';sh=document.createElement('div');sh.className='zul-d';[A,B].forEach(function(p){if(!p)return;p.style.backgroundColor=getComputedStyle(document.documentElement).backgroundColor;p.firstChild.style.backgroundImage=cs.backgroundImage;p.firstChild.style.backgroundRepeat='no-repeat'});if(A)box.appendChild(A);box.appendChild(sh);box.appendChild(B);document.body.appendChild(box);B.firstChild.scrollTop=y};
   /* 마무리 움직임 중에 또 밀면 기다리지 않고 바로 끝냄 */
   var done=function(f){var tm=setTimeout(function(){fin&&fin()},270);fin=function(){clearTimeout(tm);fin=null;if(box)box.remove();busy=false;if(f)f()}};
   var mv=function(e){if(!on)return;if(e.touches.length!==1){if(on===2){put(0,1);done()}on=0;off();return}var t=e.touches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
-   if(on===1){if(dx<8&&dy<8)return;if(dx<=dy*1.2||!e.cancelable||what()!==k){on=0;off();return}on=2;busy=true;x0=t.clientX;dx=0;lx=x0;lt=e.timeStamp;try{open()}catch(x){console.error(x);on=0;off();if(box)box.remove();busy=false;return}}
-   if(e.cancelable)e.preventDefault();e.stopPropagation();d=Math.max(0,dx);var m=e.timeStamp-lt;if(m>0){v=v*.4+(t.clientX-lx)/m*.6;lx=t.clientX;lt=e.timeStamp}put(d,0)};
-  var en=function(e){off();if(on!==2){on=0;return}on=0;if(e.timeStamp-lt>90)v=0;var ok=e.type==='touchend'&&(d>W*.35||v>.45&&d>24),bk=zBack;
+   if(on===1){if(dx<6&&dy<6&&dx>-6)return;if(dx<=dy*(edge?1.1:1.7)||!e.cancelable||what()!==k){on=0;off();return}on=2;busy=true;x0=t.clientX;dx=0;lx=x0;lt=e.timeStamp;try{open()}catch(x){console.error(x);on=0;off();if(box)box.remove();busy=false;return}}
+   if(e.cancelable)e.preventDefault();e.stopPropagation();d=Math.max(0,dx);px=t.clientX;var m=e.timeStamp-lt;if(m>0){v=v*.4+(t.clientX-lx)/m*.6;lx=t.clientX;lt=e.timeStamp}put(d,0)};
+  var en=function(e){off();if(on!==2){on=0;return}on=0;if(e.timeStamp-lt>90)v=0;var ok=e.type==='touchend'&&(d>W*(ty?.45:.25)||!ty&&(v>.3&&d>20||v>-.05&&px-sx>40&&e.timeStamp-ts<500&&(px-sx)/Math.max(1,e.timeStamp-ts)>.15)),bk=zBack;
    var ask=ok&&k===1&&(ZS.page==='svc'||ZS.page==='work')&&zDirty();void box.offsetWidth;if(ok&&!ask){put(W,1);done(bk)}else{put(0,1);done(ask?bk:null)}};
   T.addEventListener('touchmove',mv,{passive:false});T.addEventListener('touchend',en);T.addEventListener('touchcancel',en)},{passive:true,capture:true})}
 if(tab==='leaves')render();
